@@ -78,6 +78,13 @@ canvas.pad{width:100%;height:140px;touch-action:none;border:2px dashed var(--ac)
 .bnav button.on .ico{opacity:1;transform:scale(1.12)}
 .bnav button.on{color:var(--ac2)}
 .bnav button.on span{background:var(--soft)}
+#busy{position:fixed;inset:0;z-index:200;background:rgba(58,36,48,.35);display:flex;align-items:center;justify-content:center;padding:24px}
+#busy .bx{background:#fff;border-radius:22px;padding:26px 22px;text-align:center;width:100%;max-width:320px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+#busy .spin{width:56px;height:56px;margin:0 auto 14px;border-radius:50%;border:6px solid var(--soft);border-top-color:var(--ac2);animation:sp .9s linear infinite}
+#busy b{font-size:18px}
+#busy .bar{height:8px;border-radius:9px;background:var(--soft);overflow:hidden;margin:16px 0 10px}
+#busy .bar i{display:block;height:100%;width:40%;border-radius:9px;background:var(--ac2);animation:bar 1.3s ease-in-out infinite}
+@keyframes sp{to{transform:rotate(360deg)}}@keyframes bar{0%{margin-left:-40%}100%{margin-left:100%}}
 </style>
 </head>
 <body>
@@ -115,7 +122,7 @@ var REDEN={wonde:"🩹 Wonde",poot:"🦶 Poot",diarree:"💩 Diarree",oog:"👁�
 var BASEV=["Bravoxin","Q-koortsvaccin"];
 var BASEM=["Ceporex","Tolfine","Melovem","Remadel","Emdactilyn"];
 var SOORT={melk:"🥛 Melkgeiten",lam:"🍼 Lammeren",bok:"🐐 Bokken"};
-var OPENR="",TIPS={lam_nieuw:"<b>Stap 1:</b> typ de laatste cijfers van de moeder of tik op <b>📷 Foto</b>. Tik daarna op de juiste moeder.",lam_nieuw2:"<b>Stap 2:</b> kies geslacht en toestand. Tweeling? Tik op <b>Nog een lam</b>. Klaar? Tik op <b>Geboorte opslaan</b>.",lam_vnr:"Typ het nummer van het voorlopige oormerkje en tik op <b>Bewaar</b>.",lam_lijst:"Tik op een lam om het te wijzigen, een sanitelnummer te geven of als overleden te melden.",geit_lijst:"Tik op een geit voor acties. Tik op een pot om enkel die geiten te zien.",geit_add:"Geiten of nieuwe sanitelnummers toevoegen. Eén nummer per lijn.",med_nieuw:"<b>Stap 1:</b> typ de laatste cijfers van de geit en tik op de juiste geit.",med_nieuw2:"<b>Stap 2:</b> kies product, reden en of ze mee gemolken mag worden. Tik dan op <b>Bewaar</b>.",med_rood:"Deze geiten mogen <b>niet</b> mee gemolken worden. Tik op een geit om ze weer groen te zetten.",med_hist:"Alle behandelingen. Zoek met de laatste cijfers.",vac:"Kies het vaccin, tik op de pot(ten) en tik op <b>Bewaar vaccin</b>.",ver_nieuw:"Vul de koper in, voeg de dieren toe en tik onderaan op <b>Maak document</b>.",ver_lijst:"Tik op een document om het te bekijken of opnieuw te mailen.",ver_sig:"Teken één keer jullie handtekening met je vinger en tik op <b>Bewaar</b>."};
+var OPENR="",TIPS={lam_nieuw:"<b>Stap 1:</b> typ de laatste cijfers van de moeder of tik op <b>📷 Foto</b>. Tik daarna op de juiste moeder.",lam_nieuw2:"<b>Stap 2:</b> tik per lam op het <b>geslacht</b>. Tweeling? Tik op <b>Nog een lam</b>. Klaar? Tik op de groene knop <b>Geboorte opslaan</b>.",lam_vnr:"Typ het nummer van het voorlopige oormerkje en tik op <b>Bewaar</b>.",lam_lijst:"Tik op een lam om het te wijzigen, een sanitelnummer te geven of als overleden te melden.",geit_lijst:"Tik op een geit voor acties. Tik op een pot om enkel die geiten te zien.",geit_add:"Geiten of nieuwe sanitelnummers toevoegen. Eén nummer per lijn.",med_nieuw:"<b>Stap 1:</b> typ de laatste cijfers van de geit en tik op de juiste geit.",med_nieuw2:"<b>Stap 2:</b> kies product, reden en of ze mee gemolken mag worden. Tik dan op <b>Bewaar</b>.",med_rood:"Deze geiten mogen <b>niet</b> mee gemolken worden. Tik op een geit om ze weer groen te zetten.",med_hist:"Alle behandelingen. Zoek met de laatste cijfers.",vac:"Kies het vaccin, tik op de pot(ten) en tik op <b>Bewaar vaccin</b>.",ver_nieuw:"Vul de koper in, voeg de dieren toe en tik onderaan op <b>Maak document</b>.",ver_lijst:"Tik op een document om het te bekijken of opnieuw te mailen.",ver_sig:"Teken één keer jullie handtekening met je vinger en tik op <b>Bewaar</b>."};
 function tip(k){var t=TIPS[k];return t?'<div class="hint"><span>💡</span><div>'+t+'</div></div>':''}
 var vt="nieuw",VF,VIEW=null,EDV="",SIGTMP="";
 function resetVF(){VF={datum:today(),naam:"",adres:"",plaat:"",losplaats:"",lines:[],bulk:"",act:-1,asg:"",eigen:true,kOpen:false,kSig:"",saving:false}}
@@ -210,13 +217,14 @@ var fotoBusy=false;
 function verklein(file){return new Promise(function(ok,no){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){var s=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL("image/jpeg",0.85).split(",")[1])};im.onerror=no;im.src=u})}
 function tagNr(txt){var L=String(txt||"").split(/\n/).map(function(r){return r.toUpperCase().replace(/O/g,"0").replace(/[I|]/g,"1").replace(/\s+/g,"")});
  var i,j,m;
- for(i=0;i<L.length;i++){m=L[i].match(/BE(\d{5,})/);if(m){var d=m[1];if(d.length>=9)return d.slice(0,9);if(d.length==5){for(j=i+1;j<L.length;j++){var f=L[j].replace(/\D/g,"");if(f.length==4)return d+f}}}}
+ for(i=0;i<L.length;i++){m=L[i].match(/BE(\d{5,})/);if(m){var d=m[1];if(d.length>=9)return d.slice(0,9);d=d.slice(0,5);for(j=i+1;j<L.length;j++){var f=L[j].replace(/\D/g,"");if(f.length>=4)return d+f.slice(0,4)}}}
  var runs=[];L.forEach(function(r){var d=r.replace(/\D/g,"");if(d.length>=3)runs.push(d)});
  var nine=runs.filter(function(d){return d.length==9})[0];if(nine)return nine;
- var p5=runs.filter(function(d){return d.length==5})[0],f4=runs.filter(function(d){return d.length==4})[0];if(p5&&f4)return p5+f4;
+ var p5=runs.filter(function(d){return d.length==5||d.length==6})[0],f4=runs.filter(function(d){return d!==p5&&(d.length==4||d.length==5)})[0];if(p5&&f4)return p5.slice(0,5)+f4.slice(0,4);
  return runs.sort(function(a,b){return b.length-a.length})[0]||""}
 function fotoKand(txt){var n=tagNr(txt);return n?[n]:[]}
-async function leesFoto(file){if(fotoBusy)return;fotoBusy=true;toast("⏳ Foto wordt gelezen…");
+function busy(t){var o=$("busy");if(!t){if(o)o.remove();return}if(!o){o=document.createElement("div");o.id="busy";document.body.appendChild(o)}o.innerHTML='<div class="bx"><div class="spin"></div><b>'+t+'</b><div class="bar"><i></i></div><div class="mut">Even geduld, dit duurt enkele seconden</div></div>'}
+async function leesFoto(file){if(fotoBusy)return;fotoBusy=true;busy("📷 Oormerk wordt gelezen…");
  try{var b=await verklein(file),txt;
   try{if(navigator.onLine===false)throw 0;txt=await srv("leesOormerk",b)}
   catch(x){var fid=newId("f");await fPut(fid,b);FOTOQ.push(fid);LS.set("F",FOTOQ);sel="foto:"+fid;sex="";st="levend";draft=[];bDone="";S.ms="";render(1);showSync();toast("📴 Foto bewaard. De moeder wordt ingevuld zodra er verbinding is.");return}
@@ -227,18 +235,20 @@ async function leesFoto(file){if(fotoBusy)return;fotoBusy=true;toast("⏳ Foto w
   var best=K.slice().sort(function(a,b){return b.length-a.length})[0];
   S.ms=best.length>15?best.slice(-15):best;render(1);
   toast(M.length?"Meerdere moeders mogelijk, kies de juiste":"Gelezen: "+fmtS(S.ms)+" · controleer en tik op het nummer")}
- catch(e){toast("Foto lezen mislukt, probeer opnieuw")}finally{fotoBusy=false}}
+ catch(e){toast("Foto lezen mislukt, probeer opnieuw")}finally{fotoBusy=false;busy(0)}}
 function vNieuw(){
  if(!sel){var n=C.geiten.filter(function(k){return k.status!="weg"&&k.cat!="bok"}).length;
   return (bDone?'<div class="card" style="background:#e6f7ec;border-color:#2e9d5b"><b>'+bDone+'</b></div>':'')+'<div class="card"><label>Wie is de moeder?</label><input data-k="1" data-s="ms" inputmode="numeric" autocomplete="off" placeholder="Laatste cijfers, bv. 3054" value="'+esc(S.ms)+'"><button class="sm" data-a="foto" style="margin-top:8px;width:100%">📷 Of neem een foto van het oormerk</button><div id="res">'+rMatches()+'</div></div>'}
- var cur=(sex||st!="levend")?1:0,h='<div class="card"><div class="row sp"><span>🥛 <b>'+esc(fmtS(sel))+'</b></span><button class="sm" data-a="other">Andere moeder</button></div><label>Geslacht</label><div class="grid">';
- Object.keys(GL).forEach(function(k){h+='<button class="big'+(sex==k?" on":"")+'" data-a="sex" data-v="'+k+'">'+GL[k]+'</button>'});
- h+='</div><label>Toestand</label><div class="grid" style="grid-template-columns:1fr 1fr 1fr">';
- ["levend","doodgeboren","mummie"].forEach(function(k){h+='<button class="big'+(st==k?" on":"")+'" style="font-size:13px" data-a="st" data-v="'+k+'">'+SL[k]+'</button>'});
- h+='</div><button class="go" data-a="dadd" style="'+(cur?"":"opacity:.4")+'">➕ Nog een lam (tweeling, drieling…)</button>';
- if(draft.length)h+='<div style="margin-top:10px"><b>Deze geboorte ('+draft.length+'):</b></div>'+draft.map(function(x,i){return '<div class="r"><div class="row sp"><span>'+(GL[x.geslacht]||"geslacht onbekend")+' – '+SL[x.status]+'</span><button class="sm" data-a="ddel" data-x="'+i+'">✕</button></div></div>'}).join("");
- var tot=draft.length+cur;
- h+='<button class="go" data-a="dok" style="background:#2e9d5b;'+(tot?"":"opacity:.4")+'">✅ Geboorte opslaan'+(tot?' ('+tot+' lam'+(tot>1?'meren':'')+')':'')+'</button><div class="msg" id="msg"></div>';
+ if(!draft.length)draft=[{geslacht:"",status:"levend"}];
+ var h='<div class="card"><div class="row sp"><span>🥛 Moeder <b>'+esc(fmtS(sel))+'</b></span><button class="sm" data-a="other">Andere moeder</button></div></div>';
+ draft.forEach(function(x,i){
+  h+='<div class="card"><div class="row sp"><b style="font-size:19px">👶 Lam '+(i+1)+'</b>'+(draft.length>1?'<button class="sm bad" data-a="ddel" data-x="'+i+'">✕ Weg</button>':'')+'</div>';
+  h+='<label>Geslacht</label><div class="grid">'+[["miet","♀ Miet"],["bok","♂ Bok"]].map(function(g){return '<button class="big'+(x.geslacht==g[0]?" on":"")+'" style="font-size:19px;min-height:64px" data-a="sex2" data-x="'+i+'" data-v="'+g[0]+'">'+g[1]+'</button>'}).join("")+'</div>';
+  h+='<div class="grid" style="margin-top:8px">'+[["ki-miet","♀ KI-miet"],["ki-bok","♂ KI-bok"]].map(function(g){return '<button class="big'+(x.geslacht==g[0]?" on":"")+'" style="font-size:14px;min-height:44px" data-a="sex2" data-x="'+i+'" data-v="'+g[0]+'">'+g[1]+'</button>'}).join("")+'</div>';
+  h+='<label>Toestand</label><div class="grid" style="grid-template-columns:1fr 1fr 1fr">'+[["levend","💚 Levend"],["doodgeboren","🕯️ Dood"],["mummie","Mummie"]].map(function(k){return '<button class="big'+(x.status==k[0]?" on":"")+'" style="font-size:14px" data-a="st2" data-x="'+i+'" data-v="'+k[0]+'">'+k[1]+'</button>'}).join("")+'</div></div>'});
+ h+='<button class="sm" data-a="dadd" style="width:100%;padding:14px;font-size:16px;border-style:dashed">➕ Nog een lam (tweeling, drieling…)</button>';
+ var tot=draft.length;
+ h+='<button class="go" data-a="dok" style="background:#2e9d5b">✅ Geboorte opslaan ('+tot+' lam'+(tot>1?'meren':'')+')</button><div class="msg" id="msg"></div><div>';
  var m=C.lam.filter(function(l){return l.moeder===sel}).sort(function(a,b){return a.ts-b.ts});
  if(m.length)h+='<div class="mut" style="margin-top:10px"><b>Al eerder ingevoerd bij deze moeder:</b></div>'+m.map(function(l){return '<div class="mut">• '+(GL[l.geslacht]||"geslacht onbekend")+' – '+SL[l.status]+(l.temp?' · voorl. nr '+esc(l.temp):'')+'</div>'}).join("");
  return h+'</div>'}
@@ -468,8 +478,8 @@ document.addEventListener("click",async function(e){
  if(a=="more"){lim+=60;return render(1)}
  if(a=="cat"){S.cat=d.v;return render(1)}
  if(a=="pick"){if(d.m.length>=8&&!C.geiten.some(function(g){return g.nr===d.m}))set("geiten","k"+d.m,{nr:d.m,cat:"melk",jaar:"",geboren:"",pot:"",status:"levend",reden:"",einde:"",lam:"",ts:Date.now()});sel=d.m;sex="";st="levend";draft=[];bDone="";return render(1)}
- if(a=="other"){if(draft.length&&!sure("other"))return;sel="";S.ms="";draft=[];sex="";st="levend";return render(1)}
- if(a=="dadd"){if(!sex&&st=="levend")return toast("Kies eerst het geslacht");draft.push({geslacht:sex,status:st});sex="";st="levend";return render(1)}
+ if(a=="other"){if(draft.some(function(x){return x.geslacht||x.status!="levend"})&&!sure("other"))return;sel="";S.ms="";draft=[];sex="";st="levend";return render(1)}
+ if(a=="dadd"){draft.push({geslacht:"",status:"levend"});return render(1)}
  if(a=="ddel"){draft.splice(+d.x,1);return render(1)}
  if(a=="potf"){gt="melk";S.kp=d.v;S.kq="";lim=60;return render(1)}
  if(a=="potopen"){potOpen=!potOpen;return render(1)}
@@ -487,6 +497,8 @@ document.addEventListener("click",async function(e){
    else amb.push(tk)});
   VF.bulk=amb.join("\n");render(1);
   return toast(nadd+" nummer(s) toegevoegd"+(amb.length?" · meerdere dieren eindigen op "+amb.join(", ")+": typ meer cijfers":""))}
+ if(a=="sex2"){var dx=draft[+d.x];if(dx)dx.geslacht=dx.geslacht==d.v?"":d.v;return render(1)}
+ if(a=="st2"){var dy=draft[+d.x];if(dy)dy.status=d.v;return render(1)}
  if(a=="sex"){sex=sex==d.v?"":d.v;return render(1)}
  if(a=="st"){st=d.v;if(st!="levend")sex="";return render(1)}
  if(a=="edit"){editL=editL==i?"":i;pickL="";return render(1)}
@@ -516,7 +528,7 @@ document.addEventListener("click",async function(e){
  if(a=="newmoe"){var nr=dig($("nmoe").value);if(nr.length<8)return toast("Typ het volledige sanitelnummer");
   if(!C.geiten.some(function(g){return g.nr===nr}))await set("geiten","k"+nr,{nr:nr,cat:"melk",jaar:"",geboren:"",pot:"",status:"levend",reden:"",einde:"",lam:"",ts:Date.now()});
   sel=nr;sex="";st="levend";render(1)}
- else if(a=="dok"){if(bBusy)return;var items=draft.slice();if(sex||st!="levend")items.push({geslacht:sex,status:st});if(!items.length)return toast("Voeg eerst minstens één lam toe");
+ else if(a=="dok"){if(bBusy)return;var items=draft.slice();if(!items.length)return toast("Voeg eerst minstens één lam toe");for(var qi=0;qi<items.length;qi++){if(items[qi].status=="levend"&&!items[qi].geslacht)return toast("Kies het geslacht van lam "+(qi+1))}
   var mo=(sel.indexOf("foto:")==0&&FR[sel.slice(5)])?FR[sel.slice(5)]:sel,base=Date.now();bBusy=true;
   bDone=esc("✅ Geboorte geregistreerd bij "+fmtS(mo)+": "+items.map(function(x){return (GL[x.geslacht]||"geslacht onbekend")+(x.status!="levend"?" ("+SL[x.status].toLowerCase()+")":"")}).join(", "));
   sel="";S.ms="";draft=[];sex="";st="levend";render(1);window.scrollTo(0,0);
