@@ -23,8 +23,9 @@ header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px
 #sync{font-size:12px;font-weight:800;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.25);color:#fff;white-space:nowrap}
 #sync:empty{display:none}
 #homeb{display:none!important}
-nav{display:flex;gap:4px;margin-bottom:14px;padding:4px;background:var(--soft);border-radius:16px;overflow-x:auto}
-nav button{flex:1;white-space:nowrap;padding:11px 8px;border:0;background:transparent;color:var(--mut);border-radius:12px;font:inherit;font-size:15px;font-weight:800}
+nav{display:flex;gap:4px;margin-bottom:14px;padding:4px;background:var(--soft);border-radius:16px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:1 1 auto;white-space:nowrap;padding:11px 7px;border:0;background:transparent;color:var(--mut);border-radius:12px;font:inherit;font-size:14px;font-weight:800}
 nav button.on{background:#fff;color:var(--ac2);box-shadow:var(--sh)}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:var(--sh)}
 label{display:block;font-size:15px;font-weight:800;color:var(--tx);margin:16px 0 6px}
@@ -217,8 +218,7 @@ async function leesFoto(file){if(fotoBusy)return;fotoBusy=true;toast("⏳ Foto w
  catch(e){toast("Foto lezen mislukt, probeer opnieuw")}finally{fotoBusy=false}}
 function vNieuw(){
  if(!sel){var n=C.geiten.filter(function(k){return k.status!="weg"&&k.cat!="bok"}).length;
-  return (bDone?'<div class="card" style="background:#e6f7ec;border-color:#2e9d5b"><b>'+bDone+'</b></div>':'')+'<div class="card"><label>Wie is de moeder?</label><input data-k="1" data-s="ms" inputmode="numeric" autocomplete="off" placeholder="Laatste cijfers, bv. 3054" value="'+esc(S.ms)+'"><button class="sm" data-a="foto" style="margin-top:8px;width:100%">📷 Of neem een foto van het oormerk</button><div id="res">'+rMatches()+'</div></div>'
-  +'<div class="card"><div class="mut">'+n+' moeders in je geitenlijst.</div><label>Moeder niet in de lijst? Typ het volledige sanitelnummer om ze toe te voegen aan je geiten</label><div class="row"><input id="nmoe" data-k="1" inputmode="numeric" placeholder="056 000320723054"><button class="sm" data-a="newmoe">➕ Voeg toe</button></div></div>'}
+  return (bDone?'<div class="card" style="background:#e6f7ec;border-color:#2e9d5b"><b>'+bDone+'</b></div>':'')+'<div class="card"><label>Wie is de moeder?</label><input data-k="1" data-s="ms" inputmode="numeric" autocomplete="off" placeholder="Laatste cijfers, bv. 3054" value="'+esc(S.ms)+'"><button class="sm" data-a="foto" style="margin-top:8px;width:100%">📷 Of neem een foto van het oormerk</button><div id="res">'+rMatches()+'</div></div>'}
  var cur=(sex||st!="levend")?1:0,h='<div class="card"><div class="row sp"><span>🥛 <b>'+esc(fmtS(sel))+'</b></span><button class="sm" data-a="other">Andere moeder</button></div><label>Geslacht</label><div class="grid">';
  Object.keys(GL).forEach(function(k){h+='<button class="big'+(sex==k?" on":"")+'" data-a="sex" data-v="'+k+'">'+GL[k]+'</button>'});
  h+='</div><label>Toestand</label><div class="grid" style="grid-template-columns:1fr 1fr 1fr">';
@@ -422,12 +422,12 @@ function render(f){
  ["home","lamV","geitV","medV","vacV","verV"].forEach(function(id){var on=id=="home"?view=="home":id==view+"V"||(id=="geitV"&&view=="geit");$(id).style.display=on?"":"none"});
  $("homeb").style.display=view=="home"?"none":"";
  $("bnav").innerHTML=[["home","🏠","Start"],["lam","👶","Lammeren"],["geit","🐐","Geiten"],["med","💊","Medicatie"],["vac","💉","Vaccins"],["ver","🚚","Vervoer"]].map(function(x){return '<button class="'+(view==x[0]?"on":"")+'" data-a="'+(x[0]=="home"?"home":"go")+'" data-v="'+x[0]+'"><span>'+x[1]+'</span>'+x[2]+'</button>'}).join("");
- $("ttl").textContent={lam:"👶 Lammerseizoen",geit:"🐐 Geiten",med:"💊 Medicatie",vac:"💉 Vaccins",ver:"🚚 Vervoer"}[view]||"🐐 De Caprinehoeve";
+ $("ttl").textContent={lam:"Lammerseizoen",geit:"Geiten",med:"Medicatie",vac:"Vaccins",ver:"Vervoer"}[view]||"De Caprinehoeve";
  if(view=="lam"){var c=C.lam.filter(needs).length;$("ln").innerHTML=nav([["nieuw","✨ Nieuw"],["vnr","🔢 Voorl. nr"+(c?" ("+c+")":"")],["lijst","📋 Lijst"]],lt,"lt");$("lc").innerHTML=tip("lam_"+(lt=="nieuw"&&sel?"nieuw2":lt))+(lt=="nieuw"?vNieuw():lt=="vnr"?vVnr():vLijst())}
  if(view=="geit"){$("gn").innerHTML=nav([["opfok","🍼 Opfok"],["melk","🥛 Melk"],["bok","🐐 Bokken"],["weg","🪦 Weg"],["add","➕"]],gt,"gt");$("gc").innerHTML=tip("geit_"+(gt=="add"?"add":"lijst"))+(gt=="add"?vAdd():vGeiten())}
  if(view=="med"){var rc=C.medicatie.filter(isRed).length;$("mn").innerHTML=nav([["nieuw","➕ Nieuw"],["rood","🔴 Rood"+(rc?" ("+rc+")":"")],["hist","📋 Historiek"]],mt,"mt");$("mc").innerHTML=tip("med_"+(mt=="nieuw"&&mSel?"nieuw2":mt))+vMed()}
  if(view=="vac")$("vc").innerHTML=tip("vac")+vVac();
- if(view=="ver"){var nd=C.vervoer.length;$("vn").innerHTML=nav([["nieuw","➕ Nieuw"],["lijst","📋 Documenten"+(nd?" ("+nd+")":"")],["sig","✍️ Handtekening"]],vt,"vtab");$("vv").innerHTML=tip("ver_"+vt)+vVer();
+ if(view=="ver"){var nd=C.vervoer.length;$("vn").innerHTML=nav([["nieuw","➕ Nieuw"],["lijst","📋 Documenten"+(nd?" ("+nd+")":"")],["sig","✍️ Tekenen"]],vt,"vtab");$("vv").innerHTML=tip("ver_"+vt)+vVer();
   if(vt=="nieuw"&&VF.kOpen)sigPad("kpad",function(){return VF.kSig},function(v){VF.kSig=v});
   if(vt=="sig")sigPad("spad",function(){return SIGTMP},function(v){SIGTMP=v});
   if(vt=="lijst"&&VIEW&&VIEW.full)fitView()}
