@@ -1,8 +1,8 @@
 // Service worker: zorgt dat de app ook zonder internet opent
-var V = "cap-v3", FONTS = "cap-fonts";
+var V = "cap-v4", FONTS = "cap-fonts";
 var FILES = ["./", "index.html", "manifest.json"];
 self.addEventListener("install", function (e) {
-  e.waitUntil(caches.open(V).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
+  e.waitUntil(caches.open(V).then(function (c) { return c.addAll(FILES.map(function (f) { return new Request(f, { cache: "reload" }); })); }).then(function () { return self.skipWaiting(); }));
 });
 self.addEventListener("activate", function (e) {
   e.waitUntil(caches.keys().then(function (ks) {
@@ -17,7 +17,7 @@ self.addEventListener("fetch", function (e) {
     // eerst uit de cache (snel en offline), op de achtergrond bijwerken
     e.respondWith(caches.open(V).then(function (c) {
       return c.match(r, { ignoreSearch: true }).then(function (hit) {
-        var net = fetch(r).then(function (res) { if (res && res.ok) c.put(r, res.clone()); return res; }).catch(function () { return hit; });
+        var net = fetch(r, { cache: "no-cache" }).then(function (res) { if (res && res.ok) c.put(r, res.clone()); return res; }).catch(function () { return hit; });
         return hit || net;
       });
     }));
