@@ -1,5 +1,5 @@
 // Service worker: zorgt dat de app ook zonder internet opent
-var V = "cap-v5", FONTS = "cap-fonts";
+var V = "cap-v6", FONTS = "cap-fonts";
 var FILES = ["./", "index.html", "manifest.json"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(V).then(function (c) { return c.addAll(FILES.map(function (f) { return new Request(f, { cache: "reload" }); })); }).then(function () { return self.skipWaiting(); }));
