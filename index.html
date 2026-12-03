@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>De Caprinehoeve</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#d6457f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Caprinehoeve">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff0f6;--card:#fff;--tx:#3b2330;--mut:#8a6a79;--ac:#d6457f;--acx:#fff;--soft:#ffe0ed;--bad:#b3261e;--bd:#f6c9db;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 'Nunito',ui-rounded,system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:12px 12px 50px}
+header{display:flex;justify-content:space-between;align-items:center;margin:4px 0 12px}
+#ttl{font-size:21px;font-weight:800}
+nav{display:flex;gap:5px;margin-bottom:12px;overflow-x:auto}
+nav button{flex:1;white-space:nowrap;padding:11px 8px;border:2px solid var(--bd);background:var(--card);color:var(--tx);border-radius:14px;font:inherit;font-size:14px;font-weight:700}
+nav button.on{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+.card{background:var(--card);border:2px solid var(--bd);border-radius:18px;padding:13px;margin-bottom:10px}
+label{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:10px 0 4px}
+input,textarea,select{width:100%;padding:13px;font:inherit;font-size:17px;border:2px solid var(--bd);border-radius:12px;background:#fffafc;color:var(--tx)}
+.row{display:flex;gap:8px;align-items:center}.sp{justify-content:space-between}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.big{padding:15px 6px;font:inherit;font-size:16px;font-weight:700;border-radius:14px;border:2px solid var(--bd);background:var(--card);color:var(--tx)}
+.big.on{border-color:var(--ac);background:var(--ac);color:var(--acx)}
+.big.g.on{border-color:#2e9d5b;background:#2e9d5b}
+.big.rd.on{border-color:#d93025;background:#d93025}
+.go{width:100%;margin-top:12px;padding:16px;font:inherit;font-size:18px;font-weight:800;border:0;border-radius:14px;background:var(--ac);color:var(--acx)}
+.sm{padding:9px 11px;border-radius:11px;border:2px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-size:13px;font-weight:700;white-space:nowrap}
+.sm.bad{color:var(--bad);border-color:var(--bad)}
+.pick{width:100%;text-align:left;padding:13px;margin-top:6px;font:inherit;font-size:17px;border-radius:12px;border:2px solid var(--bd);background:var(--card);color:var(--tx)}
+.mut{color:var(--mut);font-size:13px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{padding:26px 8px;border-radius:22px;border:2px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-size:18px;font-weight:800;text-align:center}
+.tile span{display:block;font-size:42px;margin-bottom:6px}
+.r{background:var(--card);border:2px solid var(--bd);border-radius:14px;padding:9px 11px;margin-bottom:6px}
+.r1{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-weight:800}
+.r2{font-size:13px;color:var(--mut);margin-top:2px}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.tag{display:inline-block;padding:1px 8px;border-radius:99px;background:var(--soft);font-size:12px;font-weight:700}
+.dead{opacity:.55}
+.ed{margin-top:8px;padding-top:6px;border-top:2px dashed var(--bd)}
+.stat{display:flex;gap:6px;margin-bottom:8px}.stat div{flex:1;text-align:center;padding:7px 2px;background:var(--card);border:2px solid var(--bd);border-radius:12px;font-size:12px;color:var(--mut)}.stat b{display:block;font-size:19px;color:var(--tx)}
+.msg{padding:10px;border-radius:12px;background:var(--ac);color:var(--acx);margin-top:10px;display:none}
+canvas.pad{width:100%;height:130px;touch-action:none;border:2px dashed var(--bd);border-radius:12px;background:#fff;margin-top:8px;display:block}
+</style>
+</head>
+<body>
+<main>
+<header><div id="ttl">🐐 De Caprinehoeve</div><span class="row" style="gap:6px"><span id="sync" class="mut" style="font-weight:700"></span><button class="sm" id="homeb" data-a="home" style="display:none">🏠 Start</button></span></header>
+<div id="warn" class="card" style="display:none">Nog geen gegevens op deze gsm. Open de app één keer met internet (wifi of 4G); daarna werkt ze ook zonder.</div>
+
+<div id="home" class="tiles">
+<button class="tile" data-a="go" data-v="lam"><span>👶</span>Lammerseizoen</button>
+<button class="tile" data-a="go" data-v="geit"><span>🐐</span>Geiten</button>
+<button class="tile" data-a="go" data-v="med"><span>💊</span>Medicatie</button>
+<button class="tile" data-a="go" data-v="vac"><span>💉</span>Vaccins</button>
+<button class="tile" data-a="go" data-v="ver"><span>🚚</span>Vervoer</button>
+</div>
+
+<div id="lamV" style="display:none"><nav id="ln"></nav><div id="lc"></div></div>
+<div id="geitV" style="display:none"><nav id="gn"></nav><div id="gc"></div></div>
+<div id="medV" style="display:none"><nav id="mn"></nav><div id="mc"></div></div>
+<div id="vacV" style="display:none"><div id="vc"></div></div>
+<div id="verV" style="display:none"><nav id="vn"></nav><div id="vv"></div></div>
+</main>
+<input type="file" id="fotoin" accept="image/*" capture="environment" style="display:none">
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var NAMES=["lam","geiten","sanitel","medicatie","vaccins","producten","vervoer","instellingen"],C={},loaded=false,pend=0,later=false,armed="";
+NAMES.forEach(function(n){C[n]=[]});
+var S={ms:"",q:"",fl:"levend",kq:"",kp:"",pq:"",cat:"opfok",mq:"",hq:"",tq:"",tp:"",pb:"",bp:"",ap:""},lim=60;
+var view="home",lt="nieuw",gt="opfok",mt="nieuw",sel="",sex="",st="levend",editL="",pickL="",editK="",mSel="",draft=[],bDone="",mDone="",mBusy=false,bBusy=false,potOpen=false;
+var GL={"miet":"♀ Miet","bok":"♂ Bok","ki-miet":"♀ KI-miet","ki-bok":"♂ KI-bok"};
+var SL={levend:"Levend",doodgeboren:"Doodgeboren",mummie:"Mummie",overleden:"Overleden",vertrokken:"Vertrokken"};
+var POTS=["Pot 1","Pot 2","Pot 3","Pot 4","Pot 5","Pot 6"];
+var REDEN={wonde:"🩹 Wonde",poot:"🦶 Poot",diarree:"💩 Diarree",oog:"👁️ Oog",uier:"💧 Uier",overige:"📝 Overige"};
+var BASEV=["Bravoxin","Q-koortsvaccin"];
+var BASEM=["Ceporex","Tolfine","Melovem","Remadel","Emdactilyn"];
+var SOORT={melk:"🥛 Melkgeiten",lam:"🍼 Lammeren",bok:"🐐 Bokken"};
+var vt="nieuw",VF,VIEW=null,EDV="",SIGTMP="";
+function resetVF(){VF={datum:today(),naam:"",adres:"",plaat:"",losplaats:"",lines:[],bulk:"",act:-1,asg:"",eigen:true,kOpen:false,kSig:"",saving:false}}
+var MF,vf;
+function resetM(){MF={prod:"",other:"",cc:"",reden:"",kleur:"",tot:"",datum:today()}}
+function resetV(){vf={vac:"Bravoxin",other:"",pots:[],datum:today()}}
+
+function pad(n){return n<10?"0"+n:""+n}
+function today(){var d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function fmt(d){return d?String(d).split("-").reverse().join("/"):""}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function dig(s){return String(s||"").replace(/\D/g,"")}
+function fmtS(n){if(String(n).indexOf("foto")==0)return String(n).indexOf("foto?")==0?"📷 foto niet leesbaar":"📷 foto (wordt gelezen)";n=dig(n);return n.length==15?n.slice(0,3)+" "+n.slice(3):n}
+function newId(p){return p+Date.now().toString(36)+Math.floor(Math.random()*46656).toString(36)}
+function days(a,b){return Math.round((new Date(b)-new Date(a))/864e5)}
+function age(r){var n=new Date();if(r.geboren){var d=Math.max(0,days(r.geboren,today()));if(d<60)return d+" d";var m=Math.floor(d/30.44);return m<24?m+" mnd":Math.floor(m/12)+" jaar"}
+ if(r.jaar){var y=n.getFullYear()-parseInt(r.jaar,10);return y<=0?"<1 jaar":y+" jaar"}return ""}
+function opt(map,cur){var h="";Object.keys(map).forEach(function(k){h+='<option value="'+k+'"'+(k==cur?" selected":"")+'>'+esc(map[k])+'</option>'});return h}
+function nav(t,cur,a){return t.map(function(x){return '<button class="'+(x[0]==cur?"on":"")+'" data-a="'+a+'" data-v="'+x[0]+'">'+x[1]+'</button>'}).join("")}
+function toast(t){var d=document.createElement("div");d.textContent=t;d.style.cssText="position:fixed;left:12px;right:12px;bottom:calc(20px + env(safe-area-inset-bottom,0px));padding:14px;border-radius:14px;background:var(--tx);color:var(--bg);z-index:99;text-align:center;font-weight:700";document.body.appendChild(d);setTimeout(function(){d.remove()},3200)}
+function flash(t){var m=$("msg");if(!m)return;m.textContent=t;m.style.display="block";setTimeout(function(){m.style.display="none"},3000)}
+function byNr(a,b){return a.nr<b.nr?-1:1}
+function endsFirst(q){return function(a,b){var x=a.nr.slice(-q.length)==q?0:1,y=b.nr.slice(-q.length)==q?0:1;return x-y||byNr(a,b)}}
+
+var API="https://script.google.com/macros/s/AKfycbzQJIH8cf6QPVelg6gaR2KU6TkVFzdpWLDP4QZY83TQm2sniPDfq0dpaB1bKF8AjRH7/exec";
+var pinAsk=0;
+function post(o){o.pin=LS.get("pin","");return fetch(API,{method:"POST",body:JSON.stringify(o),headers:{"Content-Type":"text/plain;charset=utf-8"}}).then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json()}).then(function(j){if(j&&j.err=="PIN"){if(Date.now()-pinAsk>30000){pinAsk=Date.now();var pp=prompt("Pincode van De Caprinehoeve:");if(pp)LS.set("pin",pp.trim())}throw new Error("PIN")}if(j&&j.err)throw new Error(j.err);return j?j.res:null})}
+function call(op,n,i,d){return post({fn:"api",op:op,n:n||"",i:i||"",d:d||null})}
+var LS={get:function(k,df){try{var x=localStorage.getItem("cap_"+k);return x?JSON.parse(x):df}catch(e){return df}},set:function(k,x){try{localStorage.setItem("cap_"+k,JSON.stringify(x));return true}catch(e){return false}}};
+var Q=LS.get("Q",[]),MAILQ=LS.get("M",[]),FOTOQ=LS.get("F",[]),FR=LS.get("R",{}),syncing=false,online=navigator.onLine;
+function saveC(){if(!LS.set("C",C))toast("⚠️ Het geheugen van de gsm is vol")}
+function saveQ(){if(!LS.set("Q",Q))toast("⚠️ Het geheugen van de gsm is vol");showSync()}
+function showSync(){var s=$("sync");if(!s)return;var n=Q.length+MAILQ.length+FOTOQ.length;s.textContent=(online?"":"📴 offline")+(n?(online?"⏳ ":" · ")+n+" te versturen":(online?"☁️ ok":""))}
+function enqueue(o){Q.push(o);saveQ();flush()}
+function flush(){if(syncing)return Promise.resolve();if(!Q.length&&!MAILQ.length&&!FOTOQ.length){showSync();return Promise.resolve()}
+ if(navigator.onLine===false){online=false;showSync();return Promise.resolve()}
+ syncing=true;showSync();var b=Q.slice(0,40);
+ var p=b.length?post({fn:"batch",ops:b}).then(function(){Q.splice(0,b.length);saveQ()}):Promise.resolve();
+ return p.then(function(){online=true;return doMails()}).then(function(){return doFotos()}).then(function(){syncing=false;showSync();if(Q.length||MAILQ.length)return flush();refresh()},function(){syncing=false;online=false;showSync()})}
+function doMails(){if(!MAILQ.length)return Promise.resolve();var id=MAILQ[0];
+ return post({fn:"vervoerPdf",id:id,mail:true}).then(function(r){MAILQ.shift();LS.set("M",MAILQ);var d=C.vervoer.filter(function(x){return x.id===id})[0]||{};
+  toast(r&&r.sent?"✅ "+(d.nr||"Document")+" gemaild naar decaprinehoeve@gmail.com":"⚠️ Mailen mislukt"+(r&&r.err?": "+r.err:""));return doMails()})}
+function idb(){return new Promise(function(ok,no){var r=indexedDB.open("cap",1);r.onupgradeneeded=function(){r.result.createObjectStore("f")};r.onsuccess=function(){ok(r.result)};r.onerror=function(){no(r.error)}})}
+function fOp(mode,fn){return idb().then(function(db){return new Promise(function(ok,no){var t=db.transaction("f",mode),st=t.objectStore("f"),rq=fn(st);t.oncomplete=function(){ok(rq&&rq.result)};t.onerror=function(){no(t.error)}})})}
+function fPut(k,b){return fOp("readwrite",function(s){return s.put(b,k)})}
+function fGet(k){return fOp("readonly",function(s){return s.get(k)})}
+function fDel(k){return fOp("readwrite",function(s){return s.delete(k)}).catch(function(){})}
+function fotoNr(K){var M=C.geiten.filter(function(k){return k.status!="weg"&&k.cat!="bok"&&K.some(function(c){return c.indexOf(k.nr.slice(-5))>-1})});
+ if(M.length==1)return M[0].nr;var best=K.slice().sort(function(a,b){return b.length-a.length})[0]||"";return best.length>=8?best.slice(-15):""}
+function addMoeder(nr){if(nr&&nr.length>=8&&!C.geiten.some(function(g){return g.nr===nr}))set("geiten","k"+nr,{nr:nr,cat:"melk",jaar:"",geboren:"",pot:"",status:"levend",reden:"",einde:"",lam:"",ts:Date.now()})}
+function doFotos(){if(!FOTOQ.length)return Promise.resolve();var fid=FOTOQ[0];
+ return fGet(fid).then(function(b){return b?post({fn:"leesOormerk",b64:b}):""}).then(function(txt){
+  var nr=fotoNr(fotoKand(txt)),L=C.lam.filter(function(l){return l.moeder=="foto:"+fid});FOTOQ.shift();LS.set("F",FOTOQ);
+  if(nr){FR[fid]=nr;LS.set("R",FR);addMoeder(nr);L.forEach(function(l){upd("lam",l.id,{moeder:nr})});toast("✅ Moeder van foto gelezen: "+fmtS(nr));return fDel(fid)}
+  FR[fid]="foto?:"+fid;LS.set("R",FR);L.forEach(function(l){upd("lam",l.id,{moeder:"foto?:"+fid})});toast("⚠️ Een foto van een moeder kon niet gelezen worden. Vul ze in bij 📋 Lijst.")}).then(function(){return doFotos()})}
+function fimgs(){document.querySelectorAll("img[data-fimg]").forEach(function(im){if(im.src)return;fGet(im.dataset.fimg).then(function(b){if(b)im.src="data:image/jpeg;base64,"+b}).catch(function(){})})}
+var BEDRIJF={naam:"De Caprinehoeve",adres:"Grijspeerdstraat 89",plaats:"8830 Hooglede",btw:"BE0565993020",mail:"decaprinehoeve@gmail.com",beslag:"311384510106"},SOORT_T={melk:"Melkgeiten",lam:"Lammeren",bok:"Bokken"};
+function docLocal(d){d=d||{};var s=C.instellingen.filter(function(r){return r.id=="sig"})[0],se=(d.eigen=="1"&&s&&s.data)?s.data:"",sk=d.ksig||"",tot=0,B="border:1px solid #333;padding:6px";
+ var rows=(d.lines||[]).map(function(l){tot+=Number(l.aantal)||0;return '<tr><td style="'+B+';width:22%">'+esc(SOORT_T[l.soort]||l.soort)+'</td><td style="'+B+';width:10%;text-align:center">'+esc(l.aantal)+'</td><td style="'+B+';font-size:10px">'+esc((l.nrs||[]).map(fmtS).join(", "))+'</td></tr>'}).join("");
+ function box(t,img){return '<td style="width:33%;vertical-align:top;border:1px solid #333;padding:6px;height:110px"><div style="font-size:10px;color:#444;margin-bottom:4px">'+t+'</div>'+(img?'<img src="'+img+'" style="max-height:80px;max-width:100%">':'')+'</td>'}
+ var td='style="border:1px solid #333;padding:8px;vertical-align:top;width:50%"';
+ return '<html><body style="font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#000"><h2 style="margin:0 0 4px 0">Vervoersdocument dieren</h2><div style="margin-bottom:10px">Nr. <b>'+esc(d.nr)+'</b> &nbsp;|&nbsp; Datum: <b>'+esc(fmt(d.datum))+'</b></div><table style="width:100%;border-collapse:collapse;margin-bottom:10px"><tr><td '+td+'><b>Verkoper en vervoerder</b><br>'+esc(BEDRIJF.naam)+'<br>'+esc(BEDRIJF.adres)+'<br>'+esc(BEDRIJF.plaats)+'<br>'+esc(BEDRIJF.btw)+'<br>'+esc(BEDRIJF.mail)+'<br>Beslagnummer: <b>'+esc(BEDRIJF.beslag)+'</b></td><td '+td+'><b>Koper</b><br>'+esc(d.naam)+'<br>'+esc(d.adres)+'</td></tr></table><div style="margin-bottom:6px">Nummerplaat vervoermiddel: <b>'+esc(d.plaat)+'</b></div><div style="margin-bottom:10px">Losplaats: <b>'+esc(d.losplaats)+'</b></div><table style="width:100%;border-collapse:collapse;margin-bottom:6px"><tr style="background:#eee"><th style="'+B+';text-align:left">Soort</th><th style="'+B+'">Aantal</th><th style="'+B+';text-align:left">Sanitelnummers</th></tr>'+rows+'</table><div style="margin-bottom:16px">Totaal aantal dieren: <b>'+tot+'</b></div><table style="width:100%;border-collapse:collapse"><tr>'+box("Handtekening verkoper/vervoerder",se)+box("Handtekening koper",sk)+box("Handtekening losplaats","")+'</tr></table></body></html>'}
+function apply(n,i,op,d){var a=C[n].slice(),k=-1;a.forEach(function(o,x){if(o.id===i)k=x});
+ if(op=="delete"){if(k>=0)a.splice(k,1)}
+ else if(op=="set"){var o=Object.assign({},d,{id:i});if(k>=0)a[k]=o;else a.push(o)}
+ else if(k>=0)a[k]=Object.assign({},a[k],d);
+ C[n]=a}
+function W(n,i,op,d){apply(n,i,op,d);saveC();render();enqueue({op:op,n:n,i:i,d:d?JSON.parse(JSON.stringify(d)):null});return Promise.resolve()}
+function set(n,i,d){return W(n,i,"set",d)}
+function upd(n,i,d){return W(n,i,"update",d)}
+function del(n,i){return W(n,i,"delete",null)}
+function bulk(n,docs){var have={};C[n].forEach(function(o){have[o.id]=1});var nd=docs.filter(function(d){return !have[d.id]});
+ if(!nd.length)return Promise.resolve(0);C[n]=C[n].concat(nd);saveC();render();enqueue({op:"bulk",n:n,i:"x",d:{docs:nd}});return Promise.resolve(nd.length)}
+function bulkUpd(n,ids,patch){var s={};ids.forEach(function(x){s[x]=1});C[n]=C[n].map(function(o){return s[o.id]?Object.assign({},o,patch):o});saveC();render();enqueue({op:"bulkupd",n:n,i:"x",d:{ids:ids,patch:patch}});return Promise.resolve()}
+function tokens(t){var out=[];String(t||"").split(/[\n,;]+/).forEach(function(s){s=s.trim();if(!s)return;var p=s.split(/\s+/);if(p.length>1&&p.every(function(x){return dig(x).length<=6}))p.forEach(function(x){out.push(dig(x))});else out.push(dig(s))});
+ return out.filter(function(x,i){return x.length>=3&&out.indexOf(x)==i})}
+function medNames(){var a=BASEM.slice(),low=a.map(function(x){return x.toLowerCase()});C.producten.forEach(function(p){if(p.type=="med"&&low.indexOf(String(p.naam).toLowerCase())<0){a.push(p.naam);low.push(String(p.naam).toLowerCase())}});return a}
+function refresh(){if(Q.length||syncing)return;call("all","","",{names:NAMES}).then(function(r){if(Q.length||syncing)return;online=true;var ch=!loaded;
+ NAMES.forEach(function(n){var a=(r[n]||[]).filter(function(o){return o&&o.id!=="x"});if(JSON.stringify(a)!==JSON.stringify(C[n])){C[n]=a;ch=true}});loaded=true;if(ch){saveC();render()}showSync()}).catch(function(){online=false;showSync()})}
+
+function needs(l){return l.status=="levend"&&l.geslacht&&l.geslacht!="bok"&&!l.temp&&!l.sanitel}
+function inUse(ex){var s={};C.lam.forEach(function(l){if(l.temp&&!l.sanitel&&l.status=="levend"&&l.id!==ex)s[l.temp]=l.id});return s}
+function cnt(m){return C.lam.filter(function(l){return l.moeder===m}).length}
+function moeders(q){return C.geiten.filter(function(k){return k.status!="weg"&&k.cat!="bok"&&k.nr.indexOf(q)>-1}).sort(endsFirst(q)).slice(0,20)}
+function hl(nr,q){var f=fmtS(nr);return nr.slice(-q.length)==q?esc(f.slice(0,f.length-q.length))+'<b>'+esc(q)+'</b>':esc(f)}
+function HINT(q){return q.length<3?'<div class="mut" style="margin-top:8px">✏️ Staat het nummer er niet bij? Typ de cijfers die je kan lezen (minstens 3). Dan verschijnt een knop om het nummer zelf te gebruiken.</div>':''}
+function rMatches(){var q=dig(S.ms),h="";if(!q)return '<div class="mut" style="margin-top:8px">Typ de laatste cijfers van de moeder.</div>';
+ moeders(q).forEach(function(k){h+='<button class="pick" data-a="pick" data-m="'+k.nr+'">🥛 '+hl(k.nr,q)+' <span class="mut">· '+age(k)+' · '+cnt(k.nr)+' lam(meren)</span></button>'});
+ if(q.length>=3&&!C.geiten.some(function(k){return k.nr===q}))h+='<button class="pick" data-a="pick" data-m="'+q+'"><span class="mut">Nummer</span> '+esc(q)+' <span class="mut">gebruiken (niet in lijst)</span></button>';
+ return (h||'<div class="mut" style="margin-top:8px">Geen moeder gevonden.</div>')+HINT(q)}
+var fotoBusy=false;
+function verklein(file){return new Promise(function(ok,no){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){var s=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL("image/jpeg",0.85).split(",")[1])};im.onerror=no;im.src=u})}
+function fotoKand(txt){var out=[];String(txt||"").split(/\n/).forEach(function(r){var d=r.replace(/[Oo]/g,"0").replace(/[Il|]/g,"1").replace(/[^\d]/g,"");if(d.length>=3)out.push(d)});var all=String(txt||"").replace(/[^\d]/g,"");if(all.length>=3&&out.indexOf(all)<0)out.push(all);return out}
+async function leesFoto(file){if(fotoBusy)return;fotoBusy=true;toast("⏳ Foto wordt gelezen…");
+ try{var b=await verklein(file),txt;
+  try{if(navigator.onLine===false)throw 0;txt=await srv("leesOormerk",b)}
+  catch(x){var fid=newId("f");await fPut(fid,b);FOTOQ.push(fid);LS.set("F",FOTOQ);sel="foto:"+fid;sex="";st="levend";draft=[];bDone="";S.ms="";render(1);showSync();toast("📴 Foto bewaard. De moeder wordt ingevuld zodra er verbinding is.");return}
+  var K=fotoKand(txt);
+  if(!K.length){toast("Geen nummer gevonden op de foto. Probeer opnieuw of typ de cijfers.");return}
+  var M=C.geiten.filter(function(k){return k.status!="weg"&&k.cat!="bok"&&K.some(function(c){return c.indexOf(k.nr.slice(-5))>-1})});
+  if(M.length==1){sel=M[0].nr;sex="";st="levend";draft=[];bDone="";S.ms="";render(1);toast("✅ Moeder herkend: "+fmtS(sel));return}
+  var best=K.slice().sort(function(a,b){return b.length-a.length})[0];
+  S.ms=best.length>15?best.slice(-15):best;render(1);
+  toast(M.length?"Meerdere moeders mogelijk, kies de juiste":"Gelezen: "+fmtS(S.ms)+" · controleer en tik op het nummer")}
+ catch(e){toast("Foto lezen mislukt, probeer opnieuw")}finally{fotoBusy=false}}
+function vNieuw(){
+ if(!sel){var n=C.geiten.filter(function(k){return k.status!="weg"&&k.cat!="bok"}).length;
+  return (bDone?'<div class="card" style="background:#e6f7ec;border-color:#2e9d5b"><b>'+bDone+'</b></div>':'')+'<div class="card"><label>🍼 Laatste cijfers sanitelnummer van de moeder</label><input data-k="1" data-s="ms" inputmode="numeric" autocomplete="off" placeholder="bv. 3054" value="'+esc(S.ms)+'"><button class="sm" data-a="foto" style="margin-top:8px;width:100%">📷 Foto van het oormerk</button><div id="res">'+rMatches()+'</div></div>'
+  +'<div class="card"><div class="mut">'+n+' moeders in je geitenlijst.</div><label>Moeder niet in de lijst? Typ het volledige sanitelnummer om ze toe te voegen aan je geiten</label><div class="row"><input id="nmoe" data-k="1" inputmode="numeric" placeholder="056 000320723054"><button class="sm" data-a="newmoe">➕ Voeg toe</button></div></div>'}
+ var cur=(sex||st!="levend")?1:0,h='<div class="card"><div class="row sp"><span>🥛 <b>'+esc(fmtS(sel))+'</b></span><button class="sm" data-a="other">Andere moeder</button></div><label>Geslacht</label><div class="grid">';
+ Object.keys(GL).forEach(function(k){h+='<button class="big'+(sex==k?" on":"")+'" data-a="sex" data-v="'+k+'">'+GL[k]+'</button>'});
+ h+='</div><label>Toestand</label><div class="grid" style="grid-template-columns:1fr 1fr 1fr">';
+ ["levend","doodgeboren","mummie"].forEach(function(k){h+='<button class="big'+(st==k?" on":"")+'" style="font-size:13px" data-a="st" data-v="'+k+'">'+SL[k]+'</button>'});
+ h+='</div><button class="go" data-a="dadd" style="'+(cur?"":"opacity:.4")+'">➕ Dit lam toevoegen aan de geboorte</button>';
+ if(draft.length)h+='<div style="margin-top:10px"><b>Deze geboorte ('+draft.length+'):</b></div>'+draft.map(function(x,i){return '<div class="r"><div class="row sp"><span>'+(GL[x.geslacht]||"geslacht onbekend")+' – '+SL[x.status]+'</span><button class="sm" data-a="ddel" data-x="'+i+'">✕</button></div></div>'}).join("");
+ var tot=draft.length+cur;
+ h+='<button class="go" data-a="dok" style="background:#2e9d5b;'+(tot?"":"opacity:.4")+'">✅ Bevestig geboorte'+(tot?' ('+tot+' lam'+(tot>1?'meren':'')+')':'')+'</button><div class="msg" id="msg"></div>';
+ var m=C.lam.filter(function(l){return l.moeder===sel}).sort(function(a,b){return a.ts-b.ts});
+ if(m.length)h+='<div class="mut" style="margin-top:10px"><b>Al eerder ingevoerd bij deze moeder:</b></div>'+m.map(function(l){return '<div class="mut">• '+(GL[l.geslacht]||"geslacht onbekend")+' – '+SL[l.status]+(l.temp?' · voorl. nr '+esc(l.temp):'')+'</div>'}).join("");
+ return h+'</div>'}
+function vVnr(){var L=C.lam.filter(needs).sort(function(a,b){return a.ts-b.ts}),h='<div class="mut" style="margin-bottom:8px">Levende lammeren zonder voorlopig nummer (geen gewone bokken).</div>';
+ L.forEach(function(l){h+='<div class="card"><div class="row sp"><b>'+GL[l.geslacht]+'</b><span class="mut">🍼 '+esc(fmtS(l.moeder))+' · '+fmt(l.geboren)+'</span></div><div class="row" style="margin-top:8px"><input data-k="1" data-t="'+l.id+'" inputmode="numeric" placeholder="Voorlopig nummer"><button class="sm" data-a="savet" data-i="'+l.id+'">Bewaar</button></div></div>'});
+ return h+(L.length?"":'<div class="card">Alle lammeren hebben een voorlopig nummer 👍</div>')}
+function stats(){var A=C.lam,dg=A.filter(function(l){return l.status=="doodgeboren"}).length,mu=A.filter(function(l){return l.status=="mummie"}).length,
+ vr=A.filter(function(l){return l.status=="overleden"&&l.geboren&&l.einde&&days(l.geboren,l.einde)<21}).length,tot=A.length;
+ return {dg:dg,mu:mu,vr:vr,tot:tot,p:tot?Math.round((dg+mu+vr)/tot*1000)/10:0}}
+function rLam(){var q=S.q.trim().toLowerCase(),f=S.fl;
+ var A=C.lam.slice().sort(function(a,b){return b.ts-a.ts}).filter(function(l){
+  if(f=="levend"&&l.status!="levend")return false;if(f=="dood"&&l.status=="levend")return false;if(f=="zonder"&&!(l.status=="levend"&&!l.sanitel))return false;
+  return !q||[l.temp,l.sanitel,l.moeder].join(" ").toLowerCase().indexOf(q)>-1});
+ var h='<div class="mut" style="margin:6px 0">'+A.length+' lammeren</div>'+A.slice(0,lim).map(lamRow).join("");
+ return h+(A.length>lim?'<button class="sm" data-a="more" style="width:100%">Toon meer</button>':"")}
+function lamRow(l){var live=l.status=="levend",i=l.id;
+ var h='<div class="r'+(live?"":" dead")+'"><div class="r1">'+(l.temp?'<span>🔢 '+esc(l.temp)+'</span>':'')+(l.sanitel?'<span>🏷️ '+esc(fmtS(l.sanitel))+'</span>':'')+'<span class="tag">'+(GL[l.geslacht]||"?")+'</span><span class="tag">'+SL[l.status]+'</span></div>'
+ +'<div class="r2">🍼 '+esc(fmtS(l.moeder))+' · 📅 '+fmt(l.geboren)+' ('+age(l)+')'+(l.einde?' · 🏁 '+fmt(l.einde):'')+'</div><div class="acts">';
+ h+='<button class="sm" data-a="edit" data-i="'+i+'">✏️ Wijzig</button>';
+ if(live&&l.geslacht!="bok"&&!l.sanitel)h+='<button class="sm" data-a="pickS" data-i="'+i+'">🏷️ Sanitel</button>';
+ if(live&&l.geslacht=="bok")h+='<input type="date" data-k="1" data-vd="'+i+'" value="'+today()+'" style="width:auto;padding:7px"><button class="sm" data-a="leave" data-i="'+i+'">🚚 Vertrokken</button>';
+ h+=live?'<button class="sm bad" data-a="die" data-i="'+i+'">🪦 Overleden</button>':'<button class="sm" data-a="back" data-i="'+i+'">↩️ Herstel</button>';
+ h+='<button class="sm" data-a="del" data-i="'+i+'">🗑️</button></div>';
+ if(pickL===i)h+='<div class="ed"><label>Laatste cijfers van het nieuwe sanitelnummer</label><input data-k="1" data-s="pq" inputmode="numeric" placeholder="bv. 3054" value="'+esc(S.pq)+'"><div id="pr">'+rPool()+'</div></div>';
+ if(editL===i)h+='<div class="ed"><label>Moeder (sanitelnummer)</label>'+(String(l.moeder).indexOf("foto?:")==0?'<img data-fimg="'+esc(l.moeder.slice(6))+'" style="max-width:100%;border-radius:12px;margin-bottom:6px">':'')+'<input data-k="1" data-e="moeder" data-eid="'+i+'" inputmode="numeric" value="'+esc(String(l.moeder||"").indexOf("foto")==0?"":l.moeder)+'"><label>Geslacht</label><select data-k="1" data-e="geslacht" data-eid="'+i+'">'+opt(GL,l.geslacht)+'</select><label>Toestand</label><select data-k="1" data-e="status" data-eid="'+i+'">'+opt(SL,l.status)+'</select><label>Geboortedatum</label><input type="date" data-k="1" data-e="geboren" data-eid="'+i+'" value="'+esc(l.geboren)+'"><label>Datum overleden / vertrokken</label><input type="date" data-k="1" data-e="einde" data-eid="'+i+'" value="'+esc(l.einde)+'"><label>Voorlopig nummer</label><input data-k="1" data-e="temp" data-eid="'+i+'" inputmode="numeric" value="'+esc(l.temp)+'"><label>Sanitelnummer</label><input data-k="1" data-e="sanitel" data-eid="'+i+'" inputmode="numeric" value="'+esc(l.sanitel)+'"><button class="go" data-a="esave" data-i="'+i+'">💾 Opslaan</button></div>';
+ return h+'</div>'}
+function vLijst(){var A=C.lam,live=A.filter(function(l){return l.status=="levend"}),s=stats();
+ return '<div class="stat"><div><b>'+live.length+'</b>levend</div><div><b>'+live.filter(function(l){return l.geslacht&&l.geslacht.slice(-4)=="miet"}).length+'</b>mieten</div><div><b>'+live.filter(function(l){return l.geslacht&&l.geslacht.slice(-3)=="bok"}).length+'</b>bokken</div><div><b>'+(A.length-live.length)+'</b>dood/weg</div></div>'
+ +'<div class="card" style="padding:9px 12px">📉 <b>Sterfte '+s.p+'%</b> <span class="mut">('+(s.dg+s.mu+s.vr)+' van '+s.tot+')</span><div class="mut">🕯️ '+s.dg+' doodgeboren · 🪦 '+s.mu+' mummies · ⚰️ '+s.vr+' overleden voor 21 dagen</div></div>'
+ +'<div class="row"><input data-k="1" data-s="q" placeholder="🔍 Zoek nr, sanitel of moeder" value="'+esc(S.q)+'"><select data-k="1" data-s="fl" style="width:46%">'+opt({levend:"Levend",zonder:"Zonder sanitel",alle:"Alle",dood:"Dood/weg"},S.fl)+'</select></div><div id="ll">'+rLam()+'</div>'
+ +'<button class="sm bad" data-a="wipe" style="width:100%;margin-top:10px">Alle lammeren wissen (testgegevens)</button>'}
+function rPool(){var q=dig(S.pq);if(!q)return '<div class="mut" style="margin-top:6px">Typ de laatste cijfers.</div>';
+ var m=C.sanitel.filter(function(p){return !p.gebruikt&&p.nr.indexOf(q)>-1}).sort(endsFirst(q)).slice(0,12),h="";
+ m.forEach(function(p){h+='<button class="pick" data-a="assign" data-i="'+pickL+'" data-n="'+p.nr+'">🏷️ '+hl(p.nr,q)+'</button>'});
+ if(q.length>=3)h+='<button class="pick" data-a="assign" data-i="'+pickL+'" data-n="'+q+'"><span class="mut">Nummer</span> '+esc(fmtS(q))+' <span class="mut">gebruiken (niet in lijst)</span></button>';
+ return (h||'<div class="mut" style="margin-top:6px">Niets gevonden in de lijst met vrije nummers.</div>')+HINT(q)}
+async function link(l,nr){nr=dig(nr);await upd("lam",l.id,{sanitel:nr});await upd("sanitel","s"+nr,{gebruikt:l.id});
+ if(!C.geiten.some(function(k){return k.nr===nr}))await set("geiten","k"+nr,{nr:nr,cat:(l.geslacht||"").slice(-3)=="bok"?"bok":"opfok",jaar:"",geboren:l.geboren,pot:"",status:"levend",reden:"",einde:"",lam:l.id,ts:Date.now()})}
+function syncK(l,d){if(!l.sanitel)return;var k=C.geiten.filter(function(x){return x.nr===l.sanitel})[0];if(k)upd("geiten",k.id,d)}
+
+function isRed(m){return m.kleur=="rood"&&!m.opgeheven&&(!m.tot||m.tot>=today())}
+function redSet(){var s={};C.medicatie.forEach(function(m){if(isRed(m))s[m.nr]=1});return s}
+function kFilter(){var q=dig(S.kq);return C.geiten.filter(function(k){
+ if(gt=="weg"?k.status!="weg":(k.status=="weg"||k.cat!=gt))return false;
+ if(gt=="melk"&&S.kp){if(S.kp=="-"?k.pot:k.pot!==S.kp)return false}
+ return !q||k.nr.indexOf(q)>-1}).sort(byNr)}
+function rKud(){var A=kFilter(),R=redSet();return '<div class="mut" style="margin:6px 0">'+A.length+' dieren</div>'+A.slice(0,lim).map(function(k){return kRow(k,R)}).join("")+(A.length>lim?'<button class="sm" data-a="more" style="width:100%">Toon meer</button>':"")}
+function kRow(k,R){var i=k.id,weg=k.status=="weg";
+ var h='<div class="r'+(weg?" dead":"")+'"><div class="r1">'+(R[k.nr]?'<span>🔴</span>':'')+'<span>'+esc(fmtS(k.nr))+'</span><span class="tag">🎂 '+esc(age(k)||"?")+'</span>'+(k.pot?'<span class="tag">🫙 '+esc(k.pot)+'</span>':'')+'</div><div class="r2">'+(k.geboren?'📅 '+fmt(k.geboren):(k.jaar?'📅 geboortejaar '+esc(k.jaar):'📅 onbekend'))+(weg?' · '+(k.reden=="verkocht"?'🚚 verkocht/geslacht ':'🪦 overleden ')+fmt(k.einde):'')+'</div><div class="acts">';
+ if(!weg){
+  if(k.cat=="opfok")h+='<button class="sm" data-a="tomelk" data-i="'+i+'">🥛 Naar melkgeiten</button>';
+  if(k.cat=="melk")h+='<select data-k="1" data-pot="'+i+'" style="width:auto;padding:8px;font-size:14px"><option value="">🫙 Geen pot</option>'+POTS.map(function(p){return '<option'+(k.pot==p?" selected":"")+'>'+p+'</option>'}).join("")+'</select>';
+  h+='<button class="sm" data-a="kedit" data-i="'+i+'">✏️</button><button class="sm bad" data-a="kdie" data-i="'+i+'">🪦 Overleden</button><button class="sm" data-a="ksold" data-i="'+i+'">🚚 Verkocht/geslacht</button>';
+ }else h+='<button class="sm" data-a="kback" data-i="'+i+'">↩️ Herstel</button><button class="sm" data-a="kdel" data-i="'+i+'">🗑️</button>';
+ h+='</div>';
+ if(editK===i)h+='<div class="ed"><label>Sanitelnummer</label><input data-k="1" data-ek="nr" data-eid="'+i+'" inputmode="numeric" value="'+esc(k.nr)+'"><label>Geboortejaar</label><input data-k="1" data-ek="jaar" data-eid="'+i+'" inputmode="numeric" value="'+esc(k.jaar)+'"><label>Geboortedatum (optioneel)</label><input type="date" data-k="1" data-ek="geboren" data-eid="'+i+'" value="'+esc(k.geboren)+'"><label>Soort</label><select data-k="1" data-ek="cat" data-eid="'+i+'">'+opt({opfok:"Lammeren/opfok",melk:"Melkgeit",bok:"Bok"},k.cat)+'</select><button class="go" data-a="eksave" data-i="'+i+'">💾 Opslaan</button></div>';
+ return h+'</div>'}
+function potBox(v,label,n){return '<button class="sm" data-a="potf" data-v="'+v+'" style="text-align:center;padding:8px 2px;'+(gt=="melk"&&S.kp==v?"background:var(--ac);color:#fff;border-color:var(--ac)":"")+'"><b style="display:block;font-size:17px">'+n+'</b>'+label+'</button>'}
+function gOver(){var L=C.geiten,al=L.filter(function(k){return k.status!="weg"}),c=function(t){return al.filter(function(k){return k.cat==t}).length},m=al.filter(function(k){return k.cat=="melk"});
+ var h='<div class="stat"><div><b>'+c("opfok")+'</b>🍼 opfok</div><div><b>'+c("melk")+'</b>🥛 melk</div><div><b>'+c("bok")+'</b>🐐 bokken</div><div><b>'+(L.length-al.length)+'</b>🪦 weg</div></div>'
+ +'<div class="mut" style="margin:0 0 4px">🫙 Melkgeiten per pot (tik om te tonen)</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px">';
+ POTS.forEach(function(p){h+=potBox(p,p,m.filter(function(k){return k.pot==p}).length)});
+ return h+potBox("-","Zonder pot",m.filter(function(k){return !k.pot}).length)+potBox("","Alle",m.length)+'</div>'}
+function potPanel(){if(!potOpen)return '<button class="sm" data-a="potopen" style="width:100%;margin-bottom:8px">🫙 Pot in bulk toewijzen</button>';
+ return '<div class="card"><div class="row sp"><b>🫙 Pot in bulk toewijzen</b><button class="sm" data-a="potopen">✕</button></div><label>1. Kies de pot</label><div class="grid" style="grid-template-columns:1fr 1fr 1fr">'+POTS.map(function(p){return '<button class="big'+(S.bp==p?" on":"")+'" style="font-size:14px" data-a="bp" data-v="'+p+'">'+p+'</button>'}).join("")+'</div>'
+ +'<label>2a. Typ de laatste cijfers van de geiten (één per lijn)</label><textarea data-k="1" data-s="pb" rows="5" inputmode="numeric" placeholder="bv. 3054">'+esc(S.pb)+'</textarea><button class="go" data-a="pbulk">✅ Zet deze geiten in de gekozen pot</button>'
+ +'<label>2b. Of: alle geiten die nu in de lijst hieronder staan</label><button class="sm bad" data-a="pall" style="width:100%">Alle '+kFilter().length+' getoonde geiten in de gekozen pot</button><div class="mut" style="margin-top:4px">Tip: tik hierboven bv. op "Zonder pot" om enkel de geiten zonder pot te tonen.</div></div>'}
+function vGeiten(){var h=gOver()+'<input data-k="1" data-s="kq" inputmode="numeric" placeholder="🔍 Laatste cijfers" value="'+esc(S.kq)+'" style="margin-bottom:8px">';
+ if(gt=="melk"){var m=C.geiten.filter(function(k){return k.cat=="melk"&&k.status!="weg"}),o='<option value="">Alle potten ('+m.length+')</option><option value="-"'+(S.kp=="-"?" selected":"")+'>Zonder pot ('+m.filter(function(k){return !k.pot}).length+')</option>';
+  POTS.forEach(function(p){o+='<option'+(S.kp==p?" selected":"")+' value="'+p+'">'+p+' ('+m.filter(function(k){return k.pot==p}).length+')</option>'});
+  h+='<select data-k="1" data-s="kp" style="margin-bottom:8px">'+o+'</select>'+potPanel()}
+ return h+'<div id="kl">'+rKud()+'</div>'}
+function parseNums(t){var a=String(t).split(/[\n,;\t]+/).map(dig).filter(function(s){return s.length>=8});return a.filter(function(v,i){return a.indexOf(v)==i})}
+function vAdd(){var h='<div class="card"><b>➕ Geiten toevoegen</b><label>Soort</label><div class="grid" style="grid-template-columns:1fr 1fr 1fr">';
+ [["opfok","🍼 Opfok"],["melk","🥛 Melk"],["bok","🐐 Bok"]].forEach(function(x){h+='<button class="big'+(S.cat==x[0]?" on":"")+'" style="font-size:14px" data-a="cat" data-v="'+x[0]+'">'+x[1]+'</button>'});
+ h+='</div>'+(S.cat=="melk"?'<label>Pot (optioneel)</label><div class="grid" style="grid-template-columns:1fr 1fr 1fr"><button class="big'+(!S.ap?" on":"")+'" style="font-size:13px" data-a="ap" data-v="">Geen pot</button>'+POTS.map(function(p){return '<button class="big'+(S.ap==p?" on":"")+'" style="font-size:13px" data-a="ap" data-v="'+p+'">'+p+'</button>'}).join("")+'</div>':'')+'<label>Geboortejaar</label><input id="jr" data-k="1" inputmode="numeric" value="'+new Date().getFullYear()+'"><label>Sanitelnummers (één per lijn)</label><textarea id="nums" data-k="1" rows="4" placeholder="056 000320723054"></textarea><button class="go" data-a="kadd">Toevoegen</button></div>'
+ +'<div class="card"><b>🏷️ Nieuwe sanitelnummers voor lammeren</b><div class="mut">Nog vrij: '+C.sanitel.filter(function(p){return !p.gebruikt}).length+' nummers. Zo kies je later snel het juiste nummer bij een lam.</div><label>Nummers (één per lijn)</label><textarea id="pnums" data-k="1" rows="4"></textarea><button class="go" data-a="padd">Lijst importeren</button></div>';
+ return h}
+
+function medRow(m){var red=isRed(m);
+ var h='<div class="r"><div class="r1"><span>'+(m.kleur=="rood"?(red?"🔴":"⚪"):"🟢")+'</span><span>'+esc(fmtS(m.nr))+'</span><span class="tag">'+(REDEN[m.reden]||esc(m.reden))+'</span></div><div class="r2">💊 '+esc(m.product)+(m.cc?' · '+esc(m.cc)+' cc':'')+' · 📅 '+fmt(m.datum)
+ +(m.kleur=="rood"?(m.opgeheven?' · ✅ groen sinds '+fmt(m.opgeheven):(m.tot?' · rood tot '+fmt(m.tot):' · rood')):'')+'</div><div class="acts">';
+ if(red)h+='<button class="sm" data-a="regroen" data-i="'+m.id+'">✅ Weer groen</button>';
+ return h+'<button class="sm" data-a="mdel" data-i="'+m.id+'">🗑️</button></div></div>'}
+function rMedRes(){var q=dig(S.mq);if(!q)return '<div class="mut" style="margin-top:8px">Typ de laatste cijfers.</div>';
+ var m=C.geiten.filter(function(k){return k.status!="weg"&&k.nr.indexOf(q)>-1}).sort(endsFirst(q)).slice(0,20),h="";
+ m.forEach(function(k){h+='<button class="pick" data-a="mpick" data-m="'+k.nr+'">🏷️ '+hl(k.nr,q)+' <span class="mut">· '+age(k)+(k.pot?' · '+k.pot:'')+'</span></button>'});
+ if(q.length>=3&&!C.geiten.some(function(k){return k.nr===q}))h+='<button class="pick" data-a="mpick" data-m="'+q+'"><span class="mut">Nummer</span> '+esc(fmtS(q))+' <span class="mut">gebruiken (niet in lijst)</span></button>';
+ return (h||'<div class="mut" style="margin-top:8px">Geen geit gevonden.</div>')+HINT(q)}
+function vMedNieuw(){
+ if(!mSel)return (mDone?'<div class="card" style="background:#e6f7ec;border-color:#2e9d5b"><b>'+mDone+'</b></div>':'')+'<div class="card"><label>🏷️ Laatste cijfers sanitelnummer van de geit</label><input data-k="1" data-s="mq" inputmode="numeric" autocomplete="off" placeholder="bv. 3054" value="'+esc(S.mq)+'"><div id="mr">'+rMedRes()+'</div></div>';
+ var g=C.geiten.filter(function(x){return x.nr===mSel})[0]||{},names={};
+ C.producten.forEach(function(p){if(p.type=="med")names[p.naam]=1});
+ var h='<div class="card"><div class="row sp"><span>🏷️ <b>'+esc(fmtS(mSel))+'</b> <span class="mut">'+esc(age(g))+(g.pot?' · '+esc(g.pot):'')+'</span></span><button class="sm" data-a="mother">Andere geit</button></div>'
+ +'<label>💊 Product</label><div class="grid" style="grid-template-columns:1fr 1fr">'+medNames().map(function(n){return '<button class="big'+(MF.prod==n&&!MF.other?" on":"")+'" style="font-size:14px" data-a="mprod" data-v="'+esc(n)+'">'+esc(n)+'</button>'}).join("")+'</div><label>Ander product (typ de naam)</label><input data-k="1" data-mf="m.other" placeholder="Naam van een ander product" value="'+esc(MF.other)+'">'
+ +'<label>💧 Hoeveel (cc)</label><input data-k="1" data-mf="m.cc" inputmode="decimal" value="'+esc(MF.cc)+'">'
+ +'<label>Voor wat?</label><div class="grid" style="grid-template-columns:1fr 1fr 1fr">';
+ Object.keys(REDEN).forEach(function(k){h+='<button class="big'+(MF.reden==k?" on":"")+'" style="font-size:14px" data-a="mset" data-o="m" data-f="reden" data-v="'+k+'">'+REDEN[k]+'</button>'});
+ h+='</div><label>Mag ze mee gemolken worden?</label><div class="grid"><button class="big g'+(MF.kleur=="groen"?" on":"")+'" data-a="mset" data-o="m" data-f="kleur" data-v="groen">🟢 Groen</button><button class="big rd'+(MF.kleur=="rood"?" on":"")+'" data-a="mset" data-o="m" data-f="kleur" data-v="rood">🔴 Rood: niet meemelken</button></div>';
+ if(MF.kleur=="rood")h+='<label>Rood tot (optioneel)</label><input type="date" data-k="1" data-mf="m.tot" value="'+esc(MF.tot)+'">';
+ h+='<label>📅 Datum</label><input type="date" data-k="1" data-mf="m.datum" value="'+esc(MF.datum)+'"><button class="go" data-a="msave">💾 Bewaar medicatie</button></div>';
+ return h}
+function rHist(){var q=dig(S.hq),A=C.medicatie.filter(function(m){return !q||m.nr.indexOf(q)>-1}).sort(function(a,b){return (b.datum+b.ts)>(a.datum+a.ts)?1:-1});
+ return '<div class="mut" style="margin:6px 0">'+A.length+' registraties</div>'+A.slice(0,lim).map(medRow).join("")+(A.length>lim?'<button class="sm" data-a="more" style="width:100%">Toon meer</button>':"")}
+function vMed(){
+ if(mt=="nieuw")return vMedNieuw();
+ if(mt=="rood"){var R=C.medicatie.filter(isRed).sort(function(a,b){return a.datum<b.datum?1:-1});return '<div class="mut" style="margin-bottom:8px">Geiten die nu niet meegemolken mogen worden.</div>'+(R.map(medRow).join("")||'<div class="card">Geen rode geiten 🟢</div>')}
+ return '<input data-k="1" data-s="hq" inputmode="numeric" placeholder="🔍 Laatste cijfers" value="'+esc(S.hq)+'" style="margin-bottom:8px"><div id="hl">'+rHist()+'</div>'}
+
+function vVac(){
+ var names=BASEV.slice();C.producten.forEach(function(p){if(p.type=="vac"&&names.indexOf(p.naam)<0)names.push(p.naam)});
+ var h='<div class="card"><b>💉 Vaccin gegeven</b><label>Welk vaccin?</label><div class="grid">'+names.map(function(n){return '<button class="big'+(vf.vac==n&&!vf.other?" on":"")+'" data-a="vvac" data-v="'+esc(n)+'">'+esc(n)+'</button>'}).join("")+'</div>'
+ +'<label>Ander vaccin (optioneel, typ de naam)</label><input data-k="1" data-mf="v.other" value="'+esc(vf.other)+'" placeholder="naam van een ander vaccin">'
+ +'<label>Welke pot(ten)?</label><div class="grid" style="grid-template-columns:1fr 1fr 1fr">'+POTS.map(function(p){return '<button class="big'+(vf.pots.indexOf(p)>-1?" on":"")+'" data-a="vpot" data-v="'+p+'">'+p+'</button>'}).join("")+'</div><button class="sm" data-a="vallp" style="margin-top:8px">Alle potten</button>'
+ +'<label>📅 Datum</label><input type="date" data-k="1" data-mf="v.datum" value="'+esc(vf.datum)+'"><button class="go" data-a="vsave">💾 Bewaar vaccin</button></div>';
+ var vacs=names.slice();C.vaccins.forEach(function(v){if(vacs.indexOf(v.vaccin)<0)vacs.push(v.vaccin)});
+ h+='<div class="mut" style="margin:4px 0 6px"><b>Laatste vaccin per pot</b></div>';
+ POTS.forEach(function(p){h+='<div class="r"><div class="r1">🫙 '+p+'</div><div class="r2">'+vacs.map(function(n){var d="";C.vaccins.forEach(function(v){if(v.pot==p&&v.vaccin==n&&v.datum>d)d=v.datum});return esc(n)+': <b>'+(d?fmt(d):"—")+'</b>'}).join("<br>")+'</div></div>'});
+ var A=C.vaccins.slice().sort(function(a,b){return (b.datum+b.ts)>(a.datum+a.ts)?1:-1}).slice(0,40);
+ h+='<div class="mut" style="margin:10px 0 6px"><b>Geschiedenis</b></div>'+(A.map(function(v){return '<div class="r"><div class="r1">💉 '+esc(v.vaccin)+' <span class="tag">🫙 '+esc(v.pot)+'</span></div><div class="r2">📅 '+fmt(v.datum)+'</div><div class="acts"><button class="sm" data-a="vdel" data-i="'+v.id+'">🗑️</button></div></div>'}).join("")||'<div class="mut">Nog niets geregistreerd.</div>');
+ return h}
+
+/* ---- vervoer ---- */
+function srv(name){var a=[].slice.call(arguments,1);return name=="vervoerPdf"?post({fn:"vervoerPdf",id:a[0],mail:!!a[1]}):post({fn:"leesOormerk",b64:a[0]})}
+function sigPad(id,get,set){var cv=$(id),cx=cv&&cv.getContext&&cv.getContext("2d");if(!cx)return;var dr=false,lx=0,ly=0;
+ cx.lineWidth=2.5;cx.lineCap="round";cx.lineJoin="round";cx.strokeStyle="#111";cx.fillStyle="#111";
+ var cur=get();if(cur){var im=new Image();im.onload=function(){cx.drawImage(im,0,0)};im.src=cur}
+ function pos(e){var r=cv.getBoundingClientRect();return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]}
+ cv.onpointerdown=function(e){dr=true;var p=pos(e);lx=p[0];ly=p[1];cx.beginPath();cx.arc(lx,ly,1.3,0,6.3);cx.fill();try{cv.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault()};
+ cv.onpointermove=function(e){if(!dr)return;var p=pos(e);cx.beginPath();cx.moveTo(lx,ly);cx.lineTo(p[0],p[1]);cx.stroke();lx=p[0];ly=p[1];e.preventDefault()};
+ function end(){if(dr){dr=false;set(cv.toDataURL("image/png"))}}
+ cv.onpointerup=end;cv.onpointercancel=end}
+function lcount(l){return Math.max(l.items.length,parseInt(l.extra,10)||0)}
+function usedNrs(){var s={};VF.lines.forEach(function(l){l.items.forEach(function(it){if(it.nr)s[it.nr]=1})});return s}
+function usedIds(){var s={};VF.lines.forEach(function(l){l.items.forEach(function(it){if(it.id)s[it.id]=1})});return s}
+function cand(L,q){var uN=usedNrs(),uI=usedIds(),out=[],cat=L.soort=="melk"?"melk":L.soort=="lam"?"opfok":"bok";
+ C.geiten.filter(function(k){return k.status!="weg"&&k.cat==cat&&k.nr.indexOf(q)>-1&&!uN[k.nr]}).sort(endsFirst(q)).slice(0,15).forEach(function(k){out.push({t:"g",id:k.id,nr:k.nr,mo:"",txt:'🏷️ '+hl(k.nr,q)+' <span class="mut">· '+esc(age(k)||"?")+(k.pot?' · '+esc(k.pot):'')+'</span>'})});
+ if(L.soort=="bok")C.lam.filter(function(l){return l.status=="levend"&&l.geslacht=="bok"&&!l.sanitel&&String(l.moeder||"").indexOf(q)>-1&&!uI[l.id]}).slice(0,15).forEach(function(l){out.push({t:"l",id:l.id,nr:"",mo:l.moeder,txt:'♂ Bok · moeder '+hl(l.moeder,q)+' <span class="mut">· geboren '+fmt(l.geboren)+'</span>'})});
+ if(q.length>=3&&!uN[q]&&!out.some(function(o){return o.nr===q}))out.push({t:"x",id:"",nr:q,mo:"",txt:'<span class="mut">Nummer</span> '+esc(fmtS(q))+' <span class="mut">gebruiken (niet in lijst)</span>'});
+ return out}
+function rTq(){var L=VF.lines[VF.act];if(!L)return "";var q=dig(S.tq);if(!q)return '<div class="mut" style="margin-top:6px">Typ de laatste cijfers.</div>';
+ var h="";cand(L,q).forEach(function(o){h+='<button class="pick" data-a="tadd" data-ty="'+o.t+'" data-i="'+esc(o.id)+'" data-m="'+esc(o.nr)+'" data-mo="'+esc(o.mo)+'">'+o.txt+'</button>'});
+ return (h||'<div class="mut" style="margin-top:6px">Niets gevonden.</div>')+HINT(q)}
+function rTp(){var q=dig(S.tp);if(!q)return '<div class="mut" style="margin-top:6px">Typ de laatste cijfers.</div>';var uN=usedNrs(),h="";
+ C.sanitel.filter(function(p){return !p.gebruikt&&p.nr.indexOf(q)>-1&&!uN[p.nr]}).sort(endsFirst(q)).slice(0,12).forEach(function(p){h+='<button class="pick" data-a="tpick" data-m="'+p.nr+'">🏷️ '+hl(p.nr,q)+'</button>'});
+ if(q.length>=3&&!uN[q])h+='<button class="pick" data-a="tpick" data-m="'+q+'"><span class="mut">Nummer</span> '+esc(fmtS(q))+' <span class="mut">gebruiken</span></button>';
+ return (h||'<div class="mut" style="margin-top:6px">Niets gevonden in de lijst met vrije nummers.</div>')+HINT(q)}
+function vVerNieuw(){
+ var h='<div class="card"><b>🚚 Gegevens van de koper</b>'
+ +'<label>📅 Datum</label><input type="date" data-k="1" data-tf="datum" value="'+esc(VF.datum)+'">'
+ +'<label>👤 Naam koper</label><input data-k="1" data-tf="naam" value="'+esc(VF.naam)+'">'
+ +'<label>🏠 Adres koper</label><input data-k="1" data-tf="adres" value="'+esc(VF.adres)+'">'
+ +'<label>🚗 Nummerplaat</label><input data-k="1" data-tf="plaat" autocapitalize="characters" value="'+esc(VF.plaat)+'">'
+ +'<label>📍 Losplaats (optioneel)</label><input data-k="1" data-tf="losplaats" value="'+esc(VF.losplaats)+'"></div>';
+ VF.lines.forEach(function(L,j){
+  h+='<div class="card"><div class="row sp"><b>'+SOORT[L.soort]+' · '+lcount(L)+'</b><button class="sm bad" data-a="tdelline" data-j="'+j+'">✕ Verwijder</button></div>';
+  L.items.forEach(function(it,x){
+   h+='<div class="r"><div class="row sp"><span>'+(it.nr?'🏷️ '+esc(fmtS(it.nr)):'♂ Bok · moeder '+esc(fmtS(it.mo)))+'</span><span class="row">'+(it.t=="l"&&!it.nr?'<button class="sm" data-a="tasg" data-j="'+j+'" data-x="'+x+'">🏷️ Sanitel kiezen</button>':'')+'<button class="sm" data-a="tdelit" data-j="'+j+'" data-x="'+x+'">✕</button></span></div>';
+   if(VF.asg==j+"."+x)h+='<div class="ed"><label>Laatste cijfers van het sanitelnummer voor deze bok</label><input data-k="1" data-s="tp" inputmode="numeric" value="'+esc(S.tp)+'"><div id="tpr">'+rTp()+'</div></div>';
+   h+='</div>'});
+  h+='<label>Aantal dieren</label><input data-k="1" data-tl="'+j+'" inputmode="numeric" value="'+esc(L.extra)+'">'+(L.items.length?'<div class="mut" style="margin-top:4px">📝 '+L.items.length+' van '+lcount(L)+' nummers ingevoerd</div>':'<div class="mut" style="margin-top:4px">Nummers invullen is optioneel: je mag enkel het aantal ingeven.</div>');
+  h+='<button class="sm" data-a="tact" data-j="'+j+'" style="margin-top:8px">'+(VF.act==j?"Sluit zoeken":"➕ Dieren zoeken")+'</button>';
+  if(VF.act==j)h+='<div class="ed"><label>Laatste cijfers van het sanitelnummer'+(L.soort=="bok"?" of van de moeder":"")+'</label><input data-k="1" data-s="tq" inputmode="numeric" value="'+esc(S.tq)+'"><div id="tr">'+rTq()+'</div><label>Of typ meerdere nummers tegelijk (laatste cijfers, één per lijn)</label><textarea data-k="1" data-tb="1" rows="4" inputmode="numeric" placeholder="3054&#10;4821&#10;0912">'+esc(VF.bulk)+'</textarea><button class="sm" data-a="tbulk" data-j="'+j+'" style="margin-top:6px">➕ Alle nummers toevoegen</button></div>';
+  h+='</div>'});
+ h+='<div class="card"><b>➕ Soort dieren toevoegen</b><div class="grid" style="grid-template-columns:1fr 1fr 1fr;margin-top:8px">'+["melk","lam","bok"].map(function(s2){return '<button class="big" style="font-size:13px" data-a="tline" data-v="'+s2+'">'+SOORT[s2]+'</button>'}).join("")+'</div></div>';
+ var hasSig=C.instellingen.some(function(r){return r.id=="sig"&&r.data});
+ h+='<div class="card"><b>✍️ Handtekeningen</b><div style="margin-top:8px"><button class="big'+(VF.eigen?" on":"")+'" style="font-size:14px;width:100%" data-a="teigen">'+(VF.eigen?"✅":"⬜")+' Onze handtekening toevoegen</button></div>'
+ +(VF.eigen&&!hasSig?'<div class="mut" style="margin-top:6px">⚠️ Nog geen handtekening opgeslagen. Maak er een bij ✍️ Handtekening.</div>':'')
+ +'<div class="mut" style="margin-top:8px">Vakjes voor koper en losplaats staan altijd op het document.</div>'
+ +'<button class="sm" data-a="kopen" style="margin-top:8px">'+(VF.kOpen?"Verberg het tekenvak":"✍️ Koper tekent nu")+'</button>'
+ +(VF.kOpen?'<canvas class="pad" id="kpad" width="360" height="130"></canvas><button class="sm" data-a="kwis" style="margin-top:6px">Wis</button>':"")+'</div>';
+ return h+'<button class="go" data-a="tsave">📨 Maak document en mail het</button>'}
+function sumLines(d){return (d.lines||[]).map(function(l){return (l.aantal||0)+"× "+(SOORT[l.soort]||l.soort)}).join(" · ")}
+function vDocs(){var A=C.vervoer.slice().sort(function(a,b){return (b.datum+b.ts)>(a.datum+a.ts)?1:-1}),h="";
+ if(VIEW&&VIEW.full)h+='<div style="position:fixed;left:0;right:0;top:0;bottom:0;z-index:50;background:#fff;overflow:auto;padding:6px">'+(VIEW.full==1?'<div class="card" style="margin:0 0 6px"><b>📸 Maak nu een screenshot</b><div class="mut">iPhone: zijknop en volume omhoog tegelijk indrukken. Android: aan/uit en volume omlaag. Het staat daarna in je Foto’s.</div><button class="sm" data-a="thide" style="margin-top:6px">Verberg deze tekst</button></div>':'')+'<div id="fitw" style="overflow:hidden;width:100%"><iframe id="fitf" srcdoc="'+esc(VIEW.html)+'" style="width:800px;height:1130px;border:0;background:#fff;transform-origin:0 0"></iframe></div><button class="sm" data-a="tfullx" style="margin:8px 0 20px">✕ Sluit</button></div>';
+ if(VIEW)h+='<div class="card"><div class="row sp"><b>👁️ '+esc(VIEW.nr||"")+'</b><span class="row"><button class="sm" data-a="tfull">📸 Voor screenshot</button><button class="sm" data-a="tclose">✕ Sluit</button></span></div><iframe srcdoc="'+esc(VIEW.html)+'" style="width:100%;height:560px;border:2px solid var(--bd);border-radius:12px;background:#fff;margin-top:8px"></iframe></div>';
+ A.slice(0,lim).forEach(function(d){var i=d.id;
+  h+='<div class="r"><div class="r1"><span>🚚 '+esc(d.nr)+'</span><span class="tag">📅 '+fmt(d.datum)+'</span></div><div class="r2">👤 '+esc(d.naam)+(d.plaat?' · 🚗 '+esc(d.plaat):'')+'<br>'+esc(sumLines(d))+'</div><div class="acts"><button class="sm" data-a="tview" data-i="'+i+'">👁️ Bekijk</button><button class="sm" data-a="tmail" data-i="'+i+'">📧 Opnieuw mailen</button><button class="sm" data-a="tedit" data-i="'+i+'">✏️</button><button class="sm" data-a="tdel" data-i="'+i+'">🗑️</button></div>';
+  if(EDV===i)h+='<div class="ed"><label>Datum</label><input type="date" data-k="1" data-ed="datum" data-eid="'+i+'" value="'+esc(d.datum)+'"><label>Naam koper</label><input data-k="1" data-ed="naam" data-eid="'+i+'" value="'+esc(d.naam)+'"><label>Adres koper</label><input data-k="1" data-ed="adres" data-eid="'+i+'" value="'+esc(d.adres)+'"><label>Nummerplaat</label><input data-k="1" data-ed="plaat" data-eid="'+i+'" value="'+esc(d.plaat)+'"><label>Losplaats</label><input data-k="1" data-ed="losplaats" data-eid="'+i+'" value="'+esc(d.losplaats)+'"><div class="mut" style="margin-top:6px">De dieren op het document kun je hier niet wijzigen.</div><button class="go" data-a="tesave" data-i="'+i+'">💾 Opslaan</button></div>';
+  h+='</div>'});
+ return h||'<div class="card">Nog geen vervoersdocumenten.</div>'}
+function vSig(){var s=C.instellingen.filter(function(r){return r.id=="sig"})[0];
+ return '<div class="card"><b>✍️ Onze handtekening</b><div class="mut">Teken één keer. Daarna kan ze op elk vervoersdocument gezet worden.</div>'
+ +(s&&s.data?'<div class="mut" style="margin-top:8px">Opgeslagen handtekening:</div><img src="'+esc(s.data)+'" style="max-height:90px;background:#fff;border:2px solid var(--bd);border-radius:12px;padding:6px">':'<div class="mut" style="margin-top:8px">Nog geen handtekening opgeslagen.</div>')
+ +'<label>Nieuwe handtekening tekenen</label><canvas class="pad" id="spad" width="360" height="130"></canvas><div class="row" style="margin-top:8px"><button class="sm" data-a="swis">Wis</button><button class="go" style="margin:0" data-a="ssave">💾 Bewaar</button></div></div>'}
+function vVer(){return vt=="sig"?vSig():vt=="lijst"?vDocs():vVerNieuw()}
+
+function fitView(){var f=$("fitf"),w=$("fitw");if(!f||!w)return;var cw=(document.documentElement||{}).clientWidth||window.innerWidth||360,s=Math.min(1,(cw-12)/800);
+ function go(){try{var h=f.contentDocument.documentElement.scrollHeight;if(h>200)f.style.height=h+"px"}catch(x){}f.style.transform="scale("+s+")";w.style.height=(parseInt(f.style.height,10)*s)+"px"}
+ f.style.transform="scale("+s+")";w.style.height=(1130*s)+"px";f.onload=go}
+function render(f){
+ var a=document.activeElement;if(!f&&a&&a.dataset&&a.dataset.k){later=true;return}later=false;
+ ["home","lamV","geitV","medV","vacV","verV"].forEach(function(id){var on=id=="home"?view=="home":id==view+"V"||(id=="geitV"&&view=="geit");$(id).style.display=on?"":"none"});
+ $("homeb").style.display=view=="home"?"none":"";
+ $("ttl").textContent={lam:"👶 Lammerseizoen",geit:"🐐 Geiten",med:"💊 Medicatie",vac:"💉 Vaccins",ver:"🚚 Vervoer"}[view]||"🐐 De Caprinehoeve";
+ if(view=="lam"){var c=C.lam.filter(needs).length;$("ln").innerHTML=nav([["nieuw","✨ Nieuw"],["vnr","🔢 Voorl. nr"+(c?" ("+c+")":"")],["lijst","📋 Lijst"]],lt,"lt");$("lc").innerHTML=lt=="nieuw"?vNieuw():lt=="vnr"?vVnr():vLijst()}
+ if(view=="geit"){$("gn").innerHTML=nav([["opfok","🍼 Opfok"],["melk","🥛 Melk"],["bok","🐐 Bokken"],["weg","🪦 Weg"],["add","➕"]],gt,"gt");$("gc").innerHTML=gt=="add"?vAdd():vGeiten()}
+ if(view=="med"){var rc=C.medicatie.filter(isRed).length;$("mn").innerHTML=nav([["nieuw","➕ Nieuw"],["rood","🔴 Rood"+(rc?" ("+rc+")":"")],["hist","📋 Historiek"]],mt,"mt");$("mc").innerHTML=vMed()}
+ if(view=="vac")$("vc").innerHTML=vVac();
+ if(view=="ver"){var nd=C.vervoer.length;$("vn").innerHTML=nav([["nieuw","➕ Nieuw"],["lijst","📋 Documenten"+(nd?" ("+nd+")":"")],["sig","✍️ Handtekening"]],vt,"vtab");$("vv").innerHTML=vVer();
+  if(vt=="nieuw"&&VF.kOpen)sigPad("kpad",function(){return VF.kSig},function(v){VF.kSig=v});
+  if(vt=="sig")sigPad("spad",function(){return SIGTMP},function(v){SIGTMP=v});
+  if(vt=="lijst"&&VIEW&&VIEW.full)fitView()}
+ fimgs()}
+document.addEventListener("focusout",function(){if(later)setTimeout(render,80)});
+
+function setMf(t){var d=t.dataset||{};if(!d.mf)return false;var f=d.mf.split(".");(f[0]=="m"?MF:vf)[f[1]]=t.value;return true}
+document.addEventListener("input",function(e){var t=e.target,s=t.dataset&&t.dataset.s;if(t.dataset&&t.dataset.tf){VF[t.dataset.tf]=t.value;return}if(t.dataset&&t.dataset.tb!=null){VF.bulk=t.value;return}if(t.dataset&&t.dataset.tl){VF.lines[+t.dataset.tl].extra=t.value;return}if(setMf(t))return;if(!s||t.tagName=="SELECT")return;S[s]=t.value;lim=60;
+ if(s=="ms"){var fq=dig(t.value);if(fq.length>=12){var fm=C.geiten.filter(function(k){return k.status!="weg"&&k.nr.slice(-12)==fq.slice(-12)});if(fm.length==1){t.blur();sel=fm[0].nr;sex="";st="levend";draft=[];bDone="";S.ms="";return render(1)}}$("res").innerHTML=rMatches()}else if(s=="pq"){var pqd=dig(t.value);if(pqd.length>=15&&pickL){var pl=C.lam.filter(function(x){return x.id===pickL})[0];if(pl){t.blur();pickL="";S.pq="";link(pl,pqd).then(function(){toast("✅ Sanitel "+fmtS(pqd)+" gekoppeld")});return}}var p=$("pr");if(p)p.innerHTML=rPool()}else if(s=="q")$("ll").innerHTML=rLam();else if(s=="kq")$("kl").innerHTML=rKud();else if(s=="mq")$("mr").innerHTML=rMedRes();else if(s=="hq")$("hl").innerHTML=rHist();else if(s=="tq"){var q1=$("tr");if(q1)q1.innerHTML=rTq()}else if(s=="tp"){var q2=$("tpr");if(q2)q2.innerHTML=rTp()}});
+document.addEventListener("change",function(e){var t=e.target,d=t.dataset||{};if(t.id=="fotoin"){var fl=t.files&&t.files[0];if(fl)leesFoto(fl);t.value="";return}if(setMf(t))return;
+ if(d.s=="fl"){S.fl=t.value;lim=60;$("ll").innerHTML=rLam()}
+ if(d.s=="kp"){S.kp=t.value;lim=60;$("kl").innerHTML=rKud()}
+ if(d.pot)upd("geiten",d.pot,{pot:t.value})});
+
+document.addEventListener("click",async function(e){
+ var b=e.target.closest&&e.target.closest("[data-a]");if(!b)return;
+ var d=b.dataset,a=d.a,i=d.i,A=document.activeElement;if(A&&A.blur&&A.tagName!="BODY")A.blur();
+ function sure(k){if(armed===k){armed="";return true}armed=k;b.textContent="Zeker? Tik nogmaals";setTimeout(function(){if(armed===k){armed="";render(1)}},4000);return false}
+ var lam=C.lam.filter(function(x){return x.id===i})[0],k=C.geiten.filter(function(x){return x.id===i})[0];
+ if(a=="foto"){$("fotoin").click();return}
+ if(a=="go"){view=d.v;if(view=="med"){mSel="";mDone="";resetM()}if(view=="vac")resetV();if(view=="ver"){resetVF();vt="nieuw";VIEW=null;EDV=""}return render(1)}
+ if(a=="home"){view="home";return render(1)}
+ if(a=="lt"){lt=d.v;lim=60;return render(1)}
+ if(a=="gt"){gt=d.v;lim=60;S.kq="";S.kp="";return render(1)}
+ if(a=="mt"){mt=d.v;lim=60;return render(1)}
+ if(a=="more"){lim+=60;return render(1)}
+ if(a=="cat"){S.cat=d.v;return render(1)}
+ if(a=="pick"){if(d.m.length>=8&&!C.geiten.some(function(g){return g.nr===d.m}))set("geiten","k"+d.m,{nr:d.m,cat:"melk",jaar:"",geboren:"",pot:"",status:"levend",reden:"",einde:"",lam:"",ts:Date.now()});sel=d.m;sex="";st="levend";draft=[];bDone="";return render(1)}
+ if(a=="other"){if(draft.length&&!sure("other"))return;sel="";S.ms="";draft=[];sex="";st="levend";return render(1)}
+ if(a=="dadd"){if(!sex&&st=="levend")return toast("Kies eerst het geslacht");draft.push({geslacht:sex,status:st});sex="";st="levend";return render(1)}
+ if(a=="ddel"){draft.splice(+d.x,1);return render(1)}
+ if(a=="potf"){gt="melk";S.kp=d.v;S.kq="";lim=60;return render(1)}
+ if(a=="potopen"){potOpen=!potOpen;return render(1)}
+ if(a=="bp"){S.bp=d.v;return render(1)}
+ if(a=="ap"){S.ap=d.v;return render(1)}
+ if(a=="mprod"){MF.prod=d.v;MF.other="";return render(1)}
+ if(a=="tfull"){if(VIEW)VIEW.full=1;window.scrollTo(0,0);return render(1)}
+ if(a=="thide"){if(VIEW)VIEW.full=2;return render(1)}
+ if(a=="tfullx"){if(VIEW)VIEW.full=0;return render(1)}
+ if(a=="tbulk"){var BL=VF.lines[+d.j];if(!BL)return;var amb=[],nadd=0;
+  tokens(VF.bulk).forEach(function(tk){if(usedNrs()[tk])return;
+   var ex=cand(BL,tk).filter(function(o){if(o.t=="x")return false;var n2=o.t=="l"?o.mo:o.nr;return String(n2).slice(-tk.length)==tk});
+   if(ex.length==1){BL.items.push({t:ex[0].t,id:ex[0].id,nr:ex[0].nr,mo:ex[0].mo});nadd++}
+   else if(!ex.length){BL.items.push({t:"x",id:"",nr:tk,mo:""});nadd++}
+   else amb.push(tk)});
+  VF.bulk=amb.join("\n");render(1);
+  return toast(nadd+" nummer(s) toegevoegd"+(amb.length?" · meerdere dieren eindigen op "+amb.join(", ")+": typ meer cijfers":""))}
+ if(a=="sex"){sex=sex==d.v?"":d.v;return render(1)}
+ if(a=="st"){st=d.v;if(st!="levend")sex="";return render(1)}
+ if(a=="edit"){editL=editL==i?"":i;pickL="";return render(1)}
+ if(a=="pickS"){pickL=pickL==i?"":i;S.pq="";editL="";return render(1)}
+ if(a=="kedit"){editK=editK==i?"":i;return render(1)}
+ if(a=="mpick"){mSel=d.m;S.mq="";mDone="";return render(1)}
+ if(a=="mother"){mSel="";return render(1)}
+ if(a=="mset"){MF[d.f]=d.v;if(d.f=="kleur"&&d.v=="groen")MF.tot="";return render(1)}
+ if(a=="vvac"){vf.vac=d.v;vf.other="";return render(1)}
+ if(a=="vpot"){var x=vf.pots.indexOf(d.v);if(x>-1)vf.pots.splice(x,1);else vf.pots.push(d.v);return render(1)}
+ if(a=="vtab"){vt=d.v;SIGTMP="";return render(1)}
+ if(a=="tline"){VF.lines.push({soort:d.v,items:[],extra:""});VF.act=VF.lines.length-1;VF.asg="";S.tq="";return render(1)}
+ if(a=="tdelline"){VF.lines.splice(+d.j,1);VF.act=-1;VF.asg="";return render(1)}
+ if(a=="tact"){VF.act=VF.act==+d.j?-1:+d.j;S.tq="";VF.asg="";return render(1)}
+ if(a=="tadd"){var TL=VF.lines[VF.act];if(!TL)return;TL.items.push({t:d.ty,id:d.i||"",nr:d.m||"",mo:d.mo||""});S.tq="";return render(1)}
+ if(a=="tdelit"){VF.lines[+d.j].items.splice(+d.x,1);VF.asg="";return render(1)}
+ if(a=="tasg"){VF.asg=d.j+"."+d.x;S.tp="";return render(1)}
+ if(a=="tpick"){var ak=VF.asg.split(".");VF.lines[+ak[0]].items[+ak[1]].nr=d.m;VF.asg="";S.tp="";return render(1)}
+ if(a=="teigen"){VF.eigen=!VF.eigen;return render(1)}
+ if(a=="kopen"){VF.kOpen=!VF.kOpen;return render(1)}
+ if(a=="kwis"){VF.kSig="";return render(1)}
+ if(a=="swis"){SIGTMP="";return render(1)}
+ if(a=="tclose"){VIEW=null;return render(1)}
+ if(a=="tedit"){EDV=EDV==i?"":i;return render(1)}
+ if(a=="vallp"){vf.pots=vf.pots.length==POTS.length?[]:POTS.slice();return render(1)}
+ try{
+ if(a=="newmoe"){var nr=dig($("nmoe").value);if(nr.length<8)return toast("Typ het volledige sanitelnummer");
+  if(!C.geiten.some(function(g){return g.nr===nr}))await set("geiten","k"+nr,{nr:nr,cat:"melk",jaar:"",geboren:"",pot:"",status:"levend",reden:"",einde:"",lam:"",ts:Date.now()});
+  sel=nr;sex="";st="levend";render(1)}
+ else if(a=="dok"){if(bBusy)return;var items=draft.slice();if(sex||st!="levend")items.push({geslacht:sex,status:st});if(!items.length)return toast("Voeg eerst minstens één lam toe");
+  var mo=(sel.indexOf("foto:")==0&&FR[sel.slice(5)])?FR[sel.slice(5)]:sel,base=Date.now();bBusy=true;
+  bDone=esc("✅ Geboorte geregistreerd bij "+fmtS(mo)+": "+items.map(function(x){return (GL[x.geslacht]||"geslacht onbekend")+(x.status!="levend"?" ("+SL[x.status].toLowerCase()+")":"")}).join(", "));
+  sel="";S.ms="";draft=[];sex="";st="levend";render(1);window.scrollTo(0,0);
+  for(var z=0;z<items.length;z++){await set("lam",newId("l"),{moeder:mo,geslacht:items[z].geslacht,status:items[z].status,temp:"",sanitel:"",geboren:today(),einde:items[z].status=="levend"?"":today(),ts:base+z})}
+  bBusy=false;toast("✅ Geboorte bewaard")}
+
+ else if(a=="savet"){var v=dig(document.querySelector('[data-t="'+i+'"]').value).replace(/^0+/,"");if(!v)return toast("Geef een voorlopig nummer in");if(inUse(i)[v])return toast("Voorlopig nummer "+v+" is nog in gebruik");await upd("lam",i,{temp:v})}
+ else if(a=="leave")await upd("lam",i,{status:"vertrokken",einde:document.querySelector('[data-vd="'+i+'"]').value||today()});
+ else if(a=="die"){if(sure(a+i)){await upd("lam",i,{status:"overleden",einde:today()});syncK(lam,{status:"weg",reden:"overleden",einde:today()})}}
+ else if(a=="back"){await upd("lam",i,{status:"levend",einde:""});syncK(lam,{status:"levend",reden:"",einde:""})}
+ else if(a=="del"){if(sure(a+i))await del("lam",i)}
+ else if(a=="wipe"){if(sure("wipe")){var ids=C.lam.map(function(l){return l.id});for(var n=0;n<ids.length;n+=15)await Promise.all(ids.slice(n,n+15).map(function(x){return del("lam",x)}));toast(ids.length+" lammeren gewist")}}
+ else if(a=="assign"){pickL="";S.pq="";await link(C.lam.filter(function(x){return x.id===i})[0],d.n)}
+ else if(a=="esave"){var o={};document.querySelectorAll('[data-eid="'+i+'"][data-e]').forEach(function(x){o[x.dataset.e]=x.value.trim()});
+  var om=dig(o.moeder);if(om){o.moeder=om;addMoeder(om);if(String(lam.moeder).indexOf("foto")==0)fDel(String(lam.moeder).replace(/^foto\??:/,""))}else delete o.moeder;
+  o.temp=dig(o.temp).replace(/^0+/,"");if(o.temp&&inUse(i)[o.temp])return toast("Voorlopig nummer "+o.temp+" is nog in gebruik");
+  var ns=dig(o.sanitel);o.sanitel=lam.sanitel;if(o.status!="levend"&&!o.einde)o.einde=today();if(o.status=="levend")o.einde="";
+  editL="";await upd("lam",i,o);if(ns&&ns!==lam.sanitel)await link(lam,ns);else if(!ns&&lam.sanitel)await upd("lam",i,{sanitel:""});
+  if(o.status!=lam.status)syncK(Object.assign({},lam,{sanitel:ns||lam.sanitel}),o.status=="levend"?{status:"levend",reden:"",einde:""}:{status:"weg",reden:"overleden",einde:o.einde})}
+ else if(a=="pbulk"){if(!S.bp)return toast("Kies eerst de pot (stap 1)");var tk2=tokens(S.pb);if(!tk2.length)return toast("Typ eerst enkele nummers");
+  var M=C.geiten.filter(function(g){return g.cat=="melk"&&g.status!="weg"}),pids=[],nf=[],am=[];
+  tk2.forEach(function(tk){var m=M.filter(function(g){return g.nr.slice(-tk.length)==tk});if(m.length==1){if(pids.indexOf(m[0].id)<0)pids.push(m[0].id)}else if(m.length)am.push(tk);else nf.push(tk)});
+  if(pids.length)await bulkUpd("geiten",pids,{pot:S.bp});
+  S.pb=nf.concat(am).join("\n");render(1);
+  toast("✓ "+pids.length+" geiten in "+S.bp+(nf.length?" · niet gevonden: "+nf.join(", "):"")+(am.length?" · meerdere geiten, typ meer cijfers: "+am.join(", "):""))}
+ else if(a=="pall"){if(!S.bp)return toast("Kies eerst de pot (stap 1)");var FL=kFilter();if(!FL.length)return toast("Geen geiten in de lijst");
+  if(sure("pall")){await bulkUpd("geiten",FL.map(function(g){return g.id}),{pot:S.bp});toast("✓ "+FL.length+" geiten in "+S.bp)}}
+ else if(a=="tomelk")await upd("geiten",i,{cat:"melk"});
+ else if(a=="kdie"){if(sure(a+i))await upd("geiten",i,{status:"weg",reden:"overleden",einde:today()})}
+ else if(a=="ksold"){if(sure(a+i))await upd("geiten",i,{status:"weg",reden:"verkocht",einde:today()})}
+ else if(a=="kback")await upd("geiten",i,{status:"levend",reden:"",einde:""});
+ else if(a=="kdel"){if(sure(a+i))await del("geiten",i)}
+ else if(a=="eksave"){var o2={};document.querySelectorAll('[data-eid="'+i+'"][data-ek]').forEach(function(x){o2[x.dataset.ek]=x.value.trim()});o2.nr=dig(o2.nr)||k.nr;editK="";await upd("geiten",i,o2)}
+ else if(a=="kadd"){var j=dig($("jr").value),L=parseNums($("nums").value);if(!L.length)return toast("Geen geldige nummers gevonden");
+  var n1=await bulk("geiten",L.map(function(nr,x){return {id:"k"+nr,nr:nr,cat:S.cat,jaar:j,geboren:"",pot:S.cat=="melk"?S.ap:"",status:"levend",reden:"",einde:"",lam:"",ts:Date.now()+x}}));$("nums").value="";
+  if(S.cat=="melk"&&S.ap){var ex3=L.map(function(nr){return "k"+nr}).filter(function(x){return C.geiten.some(function(g){return g.id===x&&g.pot!==S.ap})});if(ex3.length)await bulkUpd("geiten",ex3,{pot:S.ap})}
+  toast(n1+" geiten toegevoegd"+(S.cat=="melk"&&S.ap?" in "+S.ap:""))}
+ else if(a=="padd"){var L2=parseNums($("pnums").value);if(!L2.length)return toast("Geen geldige nummers gevonden");
+  var n2=await bulk("sanitel",L2.map(function(nr){return {id:"s"+nr,nr:nr,gebruikt:""}}));$("pnums").value="";toast(n2+" nummers toegevoegd")}
+ else if(a=="msave"){if(mBusy)return;var prod=(MF.other.trim()||MF.prod);if(!prod)return toast("Kies of typ het product");if(!MF.reden)return toast("Kies waarvoor");if(!MF.kleur)return toast("Kies groen of rood");
+  mBusy=true;var red=MF.kleur=="rood",known=medNames().some(function(x){return x.toLowerCase()==prod.toLowerCase()}),rec={nr:mSel,datum:MF.datum||today(),product:prod,cc:MF.cc.trim(),reden:MF.reden,kleur:MF.kleur,tot:red?MF.tot:"",opgeheven:"",ts:Date.now()};
+  mDone=esc("✅ Geregistreerd: "+fmtS(mSel)+" · "+prod+(rec.cc?" · "+rec.cc+" cc":"")+" · "+(red?"🔴 niet meemelken"+(rec.tot?" tot "+fmt(rec.tot):""):"🟢 mag meegemolken worden"));
+  resetM();mSel="";S.mq="";render(1);window.scrollTo(0,0);
+  await set("medicatie",newId("m"),rec);
+  if(!known)await set("producten",newId("p"),{naam:prod,type:"med"});
+  mBusy=false;toast(red?"✓ Bewaard 🔴 niet meemelken":"✓ Medicatie bewaard 🟢")}
+ else if(a=="regroen")await upd("medicatie",i,{opgeheven:today()});
+ else if(a=="mdel"){if(sure(a+i))await del("medicatie",i)}
+ else if(a=="vsave"){var nm=(vf.other.trim()||vf.vac);if(!nm)return toast("Kies een vaccin");if(!vf.pots.length)return toast("Kies minstens één pot");
+  var dt=vf.datum||today(),ps=vf.pots.slice();
+  for(var q=0;q<ps.length;q++)await set("vaccins",newId("v"),{vaccin:nm,pot:ps[q],datum:dt,ts:Date.now()+q});
+  if(BASEV.indexOf(nm)<0&&!C.producten.some(function(p){return p.type=="vac"&&p.naam==nm}))await set("producten",newId("p"),{naam:nm,type:"vac"});
+  resetV();render(1);toast("✓ Vaccin bewaard voor "+ps.length+" pot(ten)")}
+ else if(a=="vdel"){if(sure(a+i))await del("vaccins",i)}
+ else if(a=="tsave"){if(VF.saving)return;var F=VF;
+  if(!F.naam.trim())return toast("Vul de naam van de koper in");
+  if(!F.lines.length)return toast("Voeg minstens één soort dieren toe");
+  var bad="";F.lines.forEach(function(TL2){var ex2=parseInt(TL2.extra,10)||0;if(TL2.items.length&&ex2>TL2.items.length)bad="Nog "+(ex2-TL2.items.length)+" nummer(s) in te vullen bij "+SOORT[TL2.soort]+" (aantal "+ex2+")";if(!lcount(TL2))bad="Geef bij elke soort een aantal of nummers";TL2.items.forEach(function(it){if(!it.nr)bad="Kies nog een sanitelnummer voor elke bok zonder nummer"})});
+  if(bad)return toast(bad);
+  F.saving=true;toast("⏳ Bezig met opslaan…");
+  var dt2=F.datum||today(),yr=dt2.slice(0,4),mx=0;
+  C.vervoer.forEach(function(x2){var m=String(x2.nr||"").match(/^VD-(\d{4})-(\d+)$/);if(m&&m[1]==yr&&+m[2]>mx)mx=+m[2]});
+  var dnr="VD-"+yr+"-"+("00"+(mx+1)).slice(-3),tid=newId("t");
+  var lines=F.lines.map(function(TL3){return {soort:TL3.soort,aantal:lcount(TL3),nrs:TL3.items.map(function(it){return it.nr})}});
+  for(var u=0;u<F.lines.length;u++)for(var w2=0;w2<F.lines[u].items.length;w2++){var it2=F.lines[u].items[w2];
+   if(it2.t=="g")await upd("geiten",it2.id,{status:"weg",reden:"verkocht",einde:dt2});
+   else if(it2.t=="l"){var lm=C.lam.filter(function(x3){return x3.id===it2.id})[0]||{};
+    await upd("lam",it2.id,{status:"vertrokken",einde:dt2,sanitel:it2.nr});await upd("sanitel","s"+it2.nr,{gebruikt:it2.id});
+    if(!C.geiten.some(function(g){return g.nr===it2.nr}))await set("geiten","k"+it2.nr,{nr:it2.nr,cat:"bok",jaar:"",geboren:lm.geboren||"",pot:"",status:"weg",reden:"verkocht",einde:dt2,lam:it2.id,ts:Date.now()})}}
+  await set("vervoer",tid,{nr:dnr,datum:dt2,naam:F.naam.trim(),adres:F.adres.trim(),plaat:F.plaat.trim().toUpperCase(),losplaats:F.losplaats.trim(),lines:lines,eigen:F.eigen?"1":"0",ksig:F.kSig,ts:Date.now()});
+  MAILQ.push(tid);LS.set("M",MAILQ);
+  VIEW={id:tid,nr:dnr,html:docLocal(C.vervoer.filter(function(x){return x.id===tid})[0])};vt="lijst";resetVF();render(1);window.scrollTo(0,0);
+  toast(navigator.onLine!==false?"⏳ "+dnr+" wordt opgeslagen en gemaild…":"📴 "+dnr+" bewaard. Wordt gemaild zodra er verbinding is.");flush()}
+ else if(a=="tmail"){MAILQ.push(i);LS.set("M",MAILQ);toast(navigator.onLine!==false?"⏳ Bezig met mailen…":"📴 Wordt gemaild zodra er verbinding is");flush()}
+ else if(a=="tview"){var dd=C.vervoer.filter(function(x4){return x4.id===i})[0]||{},hh=docLocal(dd);if(!dd.ksig&&dd.heeftK&&navigator.onLine!==false){try{var r3=await srv("vervoerPdf",i,false);if(r3&&r3.html)hh=r3.html}catch(e){}}VIEW={id:i,nr:dd.nr,html:hh};render(1);window.scrollTo(0,0)}
+ else if(a=="tdel"){if(sure(a+i))await del("vervoer",i)}
+ else if(a=="tesave"){var o3={};document.querySelectorAll('[data-eid="'+i+'"][data-ed]').forEach(function(x5){o3[x5.dataset.ed]=x5.value.trim()});if(o3.plaat)o3.plaat=o3.plaat.toUpperCase();EDV="";await upd("vervoer",i,o3);toast("Opgeslagen. Tik op 'Opnieuw mailen' voor een nieuw pdf.")}
+ else if(a=="ssave"){if(!SIGTMP)return toast("Teken eerst je handtekening");if(SIGTMP.length>45000)return toast("Handtekening is te groot, teken wat kleiner");await set("instellingen","sig",{data:SIGTMP});SIGTMP="";toast("✅ Handtekening bewaard")}
+ }catch(err){bBusy=false;mBusy=false;if(VF)VF.saving=false;toast("Mislukt, probeer opnieuw")}
+});
+
+resetM();resetVF();resetV();
+var c0=LS.get("C",null);if(c0){NAMES.forEach(function(n){C[n]=c0[n]||[]});loaded=true}
+var to=setTimeout(function(){if(!loaded)$("warn").style.display=""},12000);
+window.addEventListener("online",function(){online=true;flush()});
+window.addEventListener("offline",function(){online=false;showSync()});
+document.addEventListener("visibilitychange",function(){if(!document.hidden)flush()});
+setInterval(function(){if(document.hidden)return;if(Q.length||MAILQ.length||FOTOQ.length)flush();else refresh()},10000);
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+render(1);showSync();flush();refresh();
+})();
+</script>
+</body>
+</html>
