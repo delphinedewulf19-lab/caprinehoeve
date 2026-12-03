@@ -85,6 +85,8 @@ canvas.pad{width:100%;height:140px;touch-action:none;border:2px dashed var(--ac)
 #busy .bar{height:8px;border-radius:9px;background:var(--soft);overflow:hidden;margin:16px 0 10px}
 #busy .bar i{display:block;height:100%;width:40%;border-radius:9px;background:var(--ac2);animation:bar 1.3s ease-in-out infinite}
 @keyframes sp{to{transform:rotate(360deg)}}@keyframes bar{0%{margin-left:-40%}100%{margin-left:100%}}
+.dtl{display:inline;font-size:inherit;font-weight:inherit;color:inherit;margin:0}
+.dtl input{width:auto;display:inline-block;padding:3px 8px;font-size:14px;border:1.5px dashed var(--ac);border-radius:9px;background:#fff;color:var(--tx);vertical-align:middle}
 </style>
 </head>
 <body>
@@ -213,7 +215,7 @@ function rMatches(){var q=dig(S.ms),h="";if(!q)return '<div class="mut" style="m
  moeders(q).forEach(function(k){h+='<button class="pick" data-a="pick" data-m="'+k.nr+'">🥛 '+hl(k.nr,q)+' <span class="mut">· '+age(k)+' · '+cnt(k.nr)+' lam(meren)</span></button>'});
  if(q.length>=3&&!C.geiten.some(function(k){return k.nr===q}))h+='<button class="pick" data-a="pick" data-m="'+q+'"><span class="mut">Nummer</span> '+esc(q)+' <span class="mut">gebruiken (niet in lijst)</span></button>';
  return (h||'<div class="mut" style="margin-top:8px">Geen moeder gevonden.</div>')+HINT(q)}
-var fotoBusy=false;
+var fotoBusy=false,bdate="";
 function verklein(file){return new Promise(function(ok,no){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){var s=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL("image/jpeg",0.85).split(",")[1])};im.onerror=no;im.src=u})}
 function tagNr(txt){var L=String(txt||"").split(/\n/).map(function(r){return r.toUpperCase().replace(/O/g,"0").replace(/[I|]/g,"1").replace(/\s+/g,"")});
  var i,j,m;
@@ -240,7 +242,7 @@ function vNieuw(){
  if(!sel){var n=C.geiten.filter(function(k){return k.status!="weg"&&k.cat!="bok"}).length;
   return (bDone?'<div class="card" style="background:#e6f7ec;border-color:#2e9d5b"><b>'+bDone+'</b></div>':'')+'<div class="card"><label>Wie is de moeder?</label><input data-k="1" data-s="ms" inputmode="numeric" autocomplete="off" placeholder="Laatste cijfers, bv. 3054" value="'+esc(S.ms)+'"><button class="sm" data-a="foto" style="margin-top:8px;width:100%">📷 Of neem een foto van het oormerk</button><div id="res">'+rMatches()+'</div></div>'}
  if(!draft.length)draft=[{geslacht:"",status:"levend"}];
- var h='<div class="card"><div class="row sp"><span>🥛 Moeder <b>'+esc(fmtS(sel))+'</b></span><button class="sm" data-a="other">Andere moeder</button></div></div>';
+ var h='<div class="card"><div class="row sp"><span>🥛 Moeder <b>'+esc(fmtS(sel))+'</b></span><button class="sm" data-a="other">Andere moeder</button></div><label>📅 Geboortedatum</label><input type="date" data-k="1" data-bd="1" value="'+esc(bdate||today())+'" max="'+today()+'"></div>';
  draft.forEach(function(x,i){
   h+='<div class="card"><div class="row sp"><b style="font-size:19px">👶 Lam '+(i+1)+'</b>'+(draft.length>1?'<button class="sm bad" data-a="ddel" data-x="'+i+'">✕ Weg</button>':'')+'</div>';
   h+='<label>Geslacht</label><div class="grid">'+[["miet","♀ Miet"],["bok","♂ Bok"]].map(function(g){return '<button class="big'+(x.geslacht==g[0]?" on":"")+'" style="font-size:19px;min-height:64px" data-a="sex2" data-x="'+i+'" data-v="'+g[0]+'">'+g[1]+'</button>'}).join("")+'</div>';
@@ -259,14 +261,14 @@ function stats(){var A=C.lam,dg=A.filter(function(l){return l.status=="doodgebor
  vr=A.filter(function(l){return l.status=="overleden"&&l.geboren&&l.einde&&days(l.geboren,l.einde)<21}).length,tot=A.length;
  return {dg:dg,mu:mu,vr:vr,tot:tot,p:tot?Math.round((dg+mu+vr)/tot*1000)/10:0}}
 function rLam(){var q=S.q.trim().toLowerCase(),f=S.fl;
- var A=C.lam.slice().sort(function(a,b){return b.ts-a.ts}).filter(function(l){
+ var A=C.lam.slice().sort(function(a,b){return String(b.geboren||"").localeCompare(String(a.geboren||""))||b.ts-a.ts}).filter(function(l){
   if(f=="levend"&&l.status!="levend")return false;if(f=="dood"&&l.status=="levend")return false;if(f=="zonder"&&!(l.status=="levend"&&!l.sanitel))return false;
   return !q||[l.temp,l.sanitel,l.moeder].join(" ").toLowerCase().indexOf(q)>-1});
  var h='<div class="mut" style="margin:6px 0">'+A.length+' lammeren</div>'+A.slice(0,lim).map(lamRow).join("");
  return h+(A.length>lim?'<button class="sm" data-a="more" style="width:100%">Toon meer</button>':"")}
 function lamRow(l){var live=l.status=="levend",i=l.id;
  var h='<div class="r'+(live?"":" dead")+(OPENR==i||editL===i||pickL===i?" open":"")+'" data-row="'+i+'"><div class="r1">'+(l.temp?'<span>🔢 '+esc(l.temp)+'</span>':'')+(l.sanitel?'<span>🏷️ '+esc(fmtS(l.sanitel))+'</span>':'')+'<span class="tag">'+(GL[l.geslacht]||"?")+'</span><span class="tag">'+SL[l.status]+'</span></div>'
- +'<div class="r2">🍼 '+esc(fmtS(l.moeder))+' · 📅 '+fmt(l.geboren)+' ('+age(l)+')'+(l.einde?' · 🏁 '+fmt(l.einde):'')+'</div><div class="acts">';
+ +'<div class="r2">🍼 '+esc(fmtS(l.moeder))+' · <label class="dtl">📅 <input type="date" data-k="1" data-gb="'+i+'" value="'+esc(l.geboren)+'"></label> ('+age(l)+')'+(l.einde?' · 🏁 '+fmt(l.einde):'')+'</div><div class="acts">';
  h+='<button class="sm" data-a="edit" data-i="'+i+'">✏️ Wijzig</button>';
  if(live&&l.geslacht!="bok"&&!l.sanitel)h+='<button class="sm" data-a="pickS" data-i="'+i+'">🏷️ Sanitel</button>';
  if(live&&l.geslacht=="bok")h+='<input type="date" data-k="1" data-vd="'+i+'" value="'+today()+'" style="width:auto;padding:7px"><button class="sm" data-a="leave" data-i="'+i+'">🚚 Vertrokken</button>';
@@ -457,9 +459,9 @@ function render(f){
 document.addEventListener("focusout",function(){if(later)setTimeout(render,80)});
 
 function setMf(t){var d=t.dataset||{};if(!d.mf)return false;var f=d.mf.split(".");(f[0]=="m"?MF:vf)[f[1]]=t.value;return true}
-document.addEventListener("input",function(e){var t=e.target,s=t.dataset&&t.dataset.s;if(t.dataset&&t.dataset.tf){VF[t.dataset.tf]=t.value;return}if(t.dataset&&t.dataset.tb!=null){VF.bulk=t.value;return}if(t.dataset&&t.dataset.tl){VF.lines[+t.dataset.tl].extra=t.value;return}if(setMf(t))return;if(!s||t.tagName=="SELECT")return;S[s]=t.value;lim=60;
+document.addEventListener("input",function(e){var t=e.target,s=t.dataset&&t.dataset.s;if(t.dataset&&t.dataset.bd){bdate=t.value;return}if(t.dataset&&t.dataset.tf){VF[t.dataset.tf]=t.value;return}if(t.dataset&&t.dataset.tb!=null){VF.bulk=t.value;return}if(t.dataset&&t.dataset.tl){VF.lines[+t.dataset.tl].extra=t.value;return}if(setMf(t))return;if(!s||t.tagName=="SELECT")return;S[s]=t.value;lim=60;
  if(s=="ms"){var fq=dig(t.value);if(fq.length>=9){var fm=C.geiten.filter(function(k){return k.status!="weg"&&k.nr.slice(-9)==fq.slice(-9)});if(fm.length==1){t.blur();sel=fm[0].nr;sex="";st="levend";draft=[];bDone="";S.ms="";return render(1)}}$("res").innerHTML=rMatches()}else if(s=="pq"){var pqd=dig(t.value);if(pqd.length>=9&&pickL){var pl=C.lam.filter(function(x){return x.id===pickL})[0];if(pl){t.blur();pickL="";S.pq="";link(pl,pqd=pqd.slice(-9)).then(function(){toast("✅ Sanitel "+fmtS(pqd)+" gekoppeld")});return}}var p=$("pr");if(p)p.innerHTML=rPool()}else if(s=="q")$("ll").innerHTML=rLam();else if(s=="kq")$("kl").innerHTML=rKud();else if(s=="mq")$("mr").innerHTML=rMedRes();else if(s=="hq")$("hl").innerHTML=rHist();else if(s=="tq"){var q1=$("tr");if(q1)q1.innerHTML=rTq()}else if(s=="tp"){var q2=$("tpr");if(q2)q2.innerHTML=rTp()}});
-document.addEventListener("change",function(e){var t=e.target,d=t.dataset||{};if(t.id=="fotoin"){var fl=t.files&&t.files[0];if(fl)leesFoto(fl);t.value="";return}if(setMf(t))return;
+document.addEventListener("change",function(e){var t=e.target,d=t.dataset||{};if(d.gb){if(t.value){var lg=C.lam.filter(function(x){return x.id===d.gb})[0];upd("lam",d.gb,{geboren:t.value});if(lg)syncK(lg,{geboren:t.value});toast("📅 Geboortedatum aangepast")}return}if(t.id=="fotoin"){var fl=t.files&&t.files[0];if(fl)leesFoto(fl);t.value="";return}if(setMf(t))return;
  if(d.s=="fl"){S.fl=t.value;lim=60;$("ll").innerHTML=rLam()}
  if(d.s=="kp"){S.kp=t.value;lim=60;$("kl").innerHTML=rKud()}
  if(d.pot)upd("geiten",d.pot,{pot:t.value})});
@@ -529,10 +531,10 @@ document.addEventListener("click",async function(e){
   if(!C.geiten.some(function(g){return g.nr===nr}))await set("geiten","k"+nr,{nr:nr,cat:"melk",jaar:"",geboren:"",pot:"",status:"levend",reden:"",einde:"",lam:"",ts:Date.now()});
   sel=nr;sex="";st="levend";render(1)}
  else if(a=="dok"){if(bBusy)return;var items=draft.slice();if(!items.length)return toast("Voeg eerst minstens één lam toe");for(var qi=0;qi<items.length;qi++){if(items[qi].status=="levend"&&!items[qi].geslacht)return toast("Kies het geslacht van lam "+(qi+1))}
-  var mo=(sel.indexOf("foto:")==0&&FR[sel.slice(5)])?FR[sel.slice(5)]:sel,base=Date.now();bBusy=true;
+  var gbd=bdate||today();bdate="";var mo=(sel.indexOf("foto:")==0&&FR[sel.slice(5)])?FR[sel.slice(5)]:sel,base=Date.now();bBusy=true;
   bDone=esc("✅ Geboorte geregistreerd bij "+fmtS(mo)+": "+items.map(function(x){return (GL[x.geslacht]||"geslacht onbekend")+(x.status!="levend"?" ("+SL[x.status].toLowerCase()+")":"")}).join(", "));
   sel="";S.ms="";draft=[];sex="";st="levend";render(1);window.scrollTo(0,0);
-  for(var z=0;z<items.length;z++){await set("lam",newId("l"),{moeder:mo,geslacht:items[z].geslacht,status:items[z].status,temp:"",sanitel:"",geboren:today(),einde:items[z].status=="levend"?"":today(),ts:base+z})}
+  for(var z=0;z<items.length;z++){await set("lam",newId("l"),{moeder:mo,geslacht:items[z].geslacht,status:items[z].status,temp:"",sanitel:"",geboren:gbd,einde:items[z].status=="levend"?"":gbd,ts:base+z})}
   bBusy=false;toast("✅ Geboorte bewaard")}
 
  else if(a=="savet"){var v=dig(document.querySelector('[data-t="'+i+'"]').value).replace(/^0+/,"");if(!v)return toast("Geef een voorlopig nummer in");if(inUse(i)[v])return toast("Voorlopig nummer "+v+" is nog in gebruik");await upd("lam",i,{temp:v})}
