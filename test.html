@@ -710,9 +710,9 @@ function planMH(TM){var c="";["5","6","7","8","9","10","11"].forEach(function(b,
  ["4","3","2","1"].forEach(function(b,i){c+=tile(b,"grid-row:3;grid-column:"+(i+1),TM)});
  c+='<div class="fx" style="grid-row:3;grid-column:5">🥛<br>Melk&shy;automaat</div><div class="fx" style="grid-row:3;grid-column:6">🚰<br>Wasbak</div><div class="fx door" style="grid-row:3;grid-column:7">🚪<br>Ingang</div>'+tile("boord","grid-row:1/4;grid-column:8",TM);
  return '<div class="plan"><div class="pg mh">'+c+'</div></div>'}
-function planBuiten(TM){var c='<div class="fx door" style="grid-row:1/4;grid-column:1"><span style="writing-mode:vertical-rl">🚪 Inkom</span></div><div class="fx" style="grid-row:1;grid-column:2/8">🏠<br>Moederhuis</div>';
- c+=tile("12","grid-row:1;grid-column:8",TM)+tile("13","grid-row:1;grid-column:9",TM);
- ["14","15","16","17","18"].forEach(function(b,i){c+=tile(b,"grid-row:1;grid-column:"+(10+2*i)+"/"+(12+2*i),TM)});
+function planBuiten(TM){var c='<div class="fx door" style="grid-row:1/4;grid-column:1"><span style="writing-mode:vertical-rl">🚪 Inkom</span></div><div class="fx" style="grid-row:1;grid-column:2/10">🏠<br>Moederhuis</div>';
+ ["12","13","14","15"].forEach(function(b,i){c+=tile(b,"grid-row:1;grid-column:"+(10+i),TM)});
+ ["16","17","18"].forEach(function(b,i){c+=tile(b,"grid-row:1;grid-column:"+(14+2*i)+"/"+(16+2*i),TM)});
  c+='<div class="gang" style="grid-row:2;grid-column:2/20">gang</div>';
  c+=tile("bokken","grid-row:3;grid-column:2/6",TM)+tile("21","grid-row:3;grid-column:6/10",TM)+tile("20","grid-row:3;grid-column:10/14",TM)+tile("19","grid-row:3;grid-column:14/20",TM);
  return '<div class="plan"><div class="pg bu">'+c+'</div></div>'}
