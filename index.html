@@ -109,6 +109,24 @@ canvas.pad{width:100%;height:140px;touch-action:none;border:2px dashed var(--ac)
 .tv .bk{border-radius:.9vw;border-width:.2vw}.tv .bk b{font-size:2.1vw}.tv .bk span,.tv .bk i{font-size:1.15vw}.tv .fx{font-size:.95vw;border-radius:.9vw}
 .tvr{background:#fff;border-radius:1.2vw;padding:1vw 1.2vw;overflow:hidden;box-shadow:var(--sh)}
 .tvt{padding:.55vw 0;border-bottom:.1vw solid var(--bd);line-height:1.35}.tvt b{color:var(--ac2)}
+.plan{overflow-x:auto;margin:0 -4px 10px;padding:2px 4px 8px;-webkit-overflow-scrolling:touch}
+.pg{display:grid;gap:0;border:4px solid #5b3a4a;border-radius:4px;background:#fdf8fa;min-width:760px;grid-auto-rows:auto}
+.pg.mh{grid-template-columns:repeat(7,1fr) 1.5fr;grid-template-rows:minmax(130px,auto) 30px minmax(130px,auto)}
+.pg.bu{min-width:1080px;grid-template-columns:30px repeat(18,1fr);grid-template-rows:minmax(120px,auto) 30px minmax(120px,auto)}
+.cel{border:1.5px solid #8a6a79;margin:-.75px;background:#fff;padding:5px 6px;font-size:11.5px;line-height:1.3;overflow:hidden;cursor:pointer;min-width:0}
+.cel .ch{display:flex;justify-content:space-between;align-items:baseline;gap:4px;margin-bottom:3px}
+.cel .ch b{font-size:16px;color:#5b3a4a}.cel .ch span{font-weight:800;color:var(--ac2);font-size:11px;white-space:nowrap}
+.cel .cl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cel em{font-style:normal}
+.cel .ct{font-weight:700;margin-top:2px}
+.cel .co{margin-top:4px;padding:3px 5px;background:#fff6c8;border-radius:4px;color:#5a4a10;white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.cel.leeg{background:#f8f2f5}.cel.leeg .ch b{color:#c2a9b5}.cel.att{background:#fff0f7}.cel.att .ch b{color:var(--ac2)}
+.cel.bd{background:#fbf3e6}.cel.bd .ch b{font-size:13px}
+.cel.sel{outline:3px solid var(--ac2);outline-offset:-3px;position:relative;z-index:2}
+.gang{display:flex;align-items:center;justify-content:center;font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:#c4aab6;background:repeating-linear-gradient(90deg,transparent 0 16px,#f1e5eb 16px 18px)}
+.pg .fx{border-radius:0;border:1.5px solid #8a6a79;margin:-.75px;background:#efe3e9;font-size:10.5px}
+.pg .fx.door{background:#fff;border-style:dashed}
+.tv .pg{min-width:0;border-width:.3vw}.tv .pg.mh{grid-template-rows:minmax(10vw,auto) 1.6vw minmax(10vw,auto)}.tv .pg.bu{min-width:0;grid-template-columns:2vw repeat(18,1fr);grid-template-rows:minmax(8.5vw,auto) 1.6vw minmax(8.5vw,auto)}
+.tv .cel{font-size:.9vw;padding:.35vw .45vw}.tv .cel .ch b{font-size:1.4vw}.tv .cel .ch span{font-size:.9vw}.tv .gang,.tv .pg .fx{font-size:.8vw}.tv .cel.bd .ch b{font-size:1vw}
 </style>
 </head>
 <body>
@@ -655,7 +673,7 @@ var SH={vm:"☀️ Voormiddag",nm:"🌙 Namiddag/avond",beide:"🔁 Elke shift"}
 var VSCH=[[10,"Ovipast"],[20,"Autovaccin"],[30,"Ovipast"],[40,"Autovaccin"],[50,"Gheüder"]];
 function shift(){return new Date().getHours()<13?"vm":"nm"}
 function inMH(b){return /^([1-9]|10|11)$/.test(b)}
-function bakNaam(b){return b=="bokken"?"Bokken":b=="alg"?"Algemeen":"Bak "+b}
+function bakNaam(b){return b=="bokken"?"Bokken":b=="alg"?"Algemeen":b=="boord"?"Lammerboord":"Bak "+b}
 function lamsIn(b){return C.lam.filter(function(l){return l.status=="levend"&&String(l.bak||"")===b}).sort(function(a,c){return String(a.geboren).localeCompare(String(c.geboren))||a.ts-c.ts})}
 function isMiet(l){return /miet$/.test(l.geslacht||"")}
 function lname(l){if(l.temp)return "Nr "+l.temp;if(l.sanitel)return fmtS(l.sanitel);if(l.besch)return l.besch;return (isMiet(l)?"miet":"bokje")+" van "+(l.moeder=="onbekend"?"?":String(l.moeder||"").slice(-4))}
@@ -670,7 +688,7 @@ function doneRec(){return C.groepen.filter(function(g){return g.id==="done:"+tod
 function isDone(k){var r=doneRec();return !!(r&&r.k&&r.k[shift()+":"+k])}
 function setDone(k,on){var r=doneRec(),m=Object.assign({},(r&&r.k)||{});if(on)m[shift()+":"+k]=1;else delete m[shift()+":"+k];if(r)upd("groepen","done:"+today(),{k:m});else set("groepen","done:"+today(),{k:m})}
 function tasks(){var out=[],sh=shift(),td=today();
- BAKKEN.concat(["alg"]).forEach(function(b){var L=b=="alg"?[]:lamsIn(b),R=bakRec(b);
+ BAKKEN.concat(["alg","boord"]).forEach(function(b){var L=b=="alg"?[]:lamsIn(b),R=bakRec(b);
   if(inMH(b)){[1,2,3].forEach(function(n){var need=L.filter(function(l){return nextBiest(l)==n});if(need.length)out.push({b:b,k:"biest"+n,ic:"🍼",txt:n+"e biest"+(n==3?" (mieten)":""),lams:need,type:"biest",n:n})})}
   else if(L.length){var due={};L.forEach(function(l){var x=vacDue(l);if(x){(due[x[0]]=due[x[0]]||{v:x,l:[]}).l.push(l)}});Object.keys(due).forEach(function(k){var x=due[k];out.push({b:b,k:"vac"+k,ic:"💉",txt:x.v[1]+" (dag "+x.v[0]+")",lams:x.l,type:"vac",day:x.v[0]})})}
   if(L.length&&R.voed)out.push({b:b,k:"voed",ic:R.voed=="automaat"?"🤖":R.voed=="poeder"?"🥛":"🍼",txt:R.voed=="automaat"?"Automaat: drinken ze goed aan de speen?":R.voed=="poeder"?"Melkpoeder geven":"Biest geven",type:"chk"});
@@ -679,25 +697,37 @@ function tasks(){var out=[],sh=shift(),td=today();
  return out}
 function tDone(t){return t.type=="chk"&&isDone(t.b+":"+t.k)}
 function openMap(){var TM={};tasks().forEach(function(t){if(!tDone(t))(TM[t.b]=TM[t.b]||[]).push(t)});return TM}
-function tile(b,st,TM){var L=lamsIn(b),mi=L.filter(isMiet).length,bo=L.length-mi,R=bakRec(b),T=TM[b]||[],ic={};T.forEach(function(t){ic[t.ic]=1});if(R.opm)ic["📝"]=1;
- return '<button class="bk'+(L.length?"":" leeg")+(T.length?" att":"")+(stB==b?" sel":"")+'" data-a="s_bak" data-v="'+b+'" style="'+st+'"><b>'+(b=="bokken"?"Bokken":b)+'</b><span>'+(L.length?(mi?"♀"+mi+" ":"")+(bo?"♂"+bo:""):"–")+'</span><i>'+Object.keys(ic).join("")+'</i></button>'}
-function planMH(TM){var c="";["5","6","7","8","9","10","11"].forEach(function(b,i){c+=tile(b,"grid-row:1;grid-column:"+(i+1),TM)});["4","3","2","1"].forEach(function(b,i){c+=tile(b,"grid-row:2;grid-column:"+(i+1),TM)});
- c+='<div class="fx" style="grid-row:2;grid-column:5">🥛<br>Melk-<br>automaat</div><div class="fx" style="grid-row:2;grid-column:6">🚰<br>Wasbak</div><div class="fx" style="grid-row:2;grid-column:7">🚪<br>Ingang</div><div class="fx" style="grid-row:1/3;grid-column:8;writing-mode:vertical-rl">Lammerboord</div>';
- return '<div class="plan"><div class="pg" style="grid-template-columns:repeat(7,1fr) 32px">'+c+'</div></div>'}
-function planBuiten(TM){var c='<div class="fx" style="grid-row:1;grid-column:1/3">🏠 Moeder&shy;huis</div>';["12","13","14","15","16","17","18"].forEach(function(b,i){c+=tile(b,"grid-row:1;grid-column:"+(i+3),TM)});
- c+=tile("bokken","grid-row:2;grid-column:1/3",TM)+tile("21","grid-row:2;grid-column:3/5",TM)+tile("20","grid-row:2;grid-column:5/7",TM)+tile("19","grid-row:2;grid-column:7/10",TM);
- return '<div class="plan"><div class="pg" style="grid-template-columns:repeat(9,1fr)">'+c+'</div></div>'}
+function tile(b,st,TM){var L=b=="boord"?[]:lamsIn(b),mi=L.filter(isMiet).length,bo=L.length-mi,R=bakRec(b),T=TM[b]||[];
+ var h='<div class="cel'+(b=="boord"?" bd":"")+(L.length||R.opm||T.length?"":" leeg")+(T.length?" att":"")+(stB==b?" sel":"")+'" data-a="s_bak" data-v="'+b+'" style="'+st+'"><div class="ch"><b>'+(b=="bokken"?"Bokken":b=="boord"?"📋 Lammerboord":b)+'</b>'+(L.length?'<span>'+(mi?"♀"+mi+" ":"")+(bo?"♂"+bo:"")+'</span>':'')+'</div>';
+ L.slice(0,6).forEach(function(l){var nb=inMH(b)?nextBiest(l):0,vd=inMH(b)?null:vacDue(l),ic=(nb?"🍼"+nb:"")+(vd?"💉":"")+(l.ziek?"🤒":"");h+='<div class="cl">'+(isMiet(l)?"♀ ":"♂ ")+esc(lname(l))+(ic?' <em>'+ic+'</em>':'')+'</div>'});
+ if(L.length>6)h+='<div class="cl" style="color:var(--mut)">+'+(L.length-6)+' meer</div>';
+ T.filter(function(t){return t.type=="chk"&&t.k.indexOf("ziek")!==0}).forEach(function(t){h+='<div class="ct">'+t.ic+' '+esc(t.txt)+'</div>'});
+ L.filter(function(l){return l.ziek&&l.zmed}).forEach(function(l){h+='<div class="ct">💊 '+esc(lname(l))+': '+esc(l.zmed)+'</div>'});
+ if(R.opm)h+='<div class="co">📝 '+esc(R.opm)+'</div>';
+ return h+'</div>'}
+function planMH(TM){var c="";["5","6","7","8","9","10","11"].forEach(function(b,i){c+=tile(b,"grid-row:1;grid-column:"+(i+1),TM)});
+ c+='<div class="gang" style="grid-row:2;grid-column:1/8">gang</div>';
+ ["4","3","2","1"].forEach(function(b,i){c+=tile(b,"grid-row:3;grid-column:"+(i+1),TM)});
+ c+='<div class="fx" style="grid-row:3;grid-column:5">🥛<br>Melk&shy;automaat</div><div class="fx" style="grid-row:3;grid-column:6">🚰<br>Wasbak</div><div class="fx door" style="grid-row:3;grid-column:7">🚪<br>Ingang</div>'+tile("boord","grid-row:1/4;grid-column:8",TM);
+ return '<div class="plan"><div class="pg mh">'+c+'</div></div>'}
+function planBuiten(TM){var c='<div class="fx door" style="grid-row:1/4;grid-column:1"><span style="writing-mode:vertical-rl">🚪 Inkom</span></div><div class="fx" style="grid-row:1;grid-column:2/10">🏠<br>Moederhuis</div>';
+ ["12","13","14","15"].forEach(function(b,i){c+=tile(b,"grid-row:1;grid-column:"+(10+i),TM)});
+ ["16","17","18"].forEach(function(b,i){c+=tile(b,"grid-row:1;grid-column:"+(14+2*i)+"/"+(16+2*i),TM)});
+ c+='<div class="gang" style="grid-row:2;grid-column:2/20">gang</div>';
+ c+=tile("bokken","grid-row:3;grid-column:2/6",TM)+tile("21","grid-row:3;grid-column:6/10",TM)+tile("20","grid-row:3;grid-column:10/14",TM)+tile("19","grid-row:3;grid-column:14/20",TM);
+ return '<div class="plan"><div class="pg bu">'+c+'</div></div>'}
 function vStal(){if(stt=="taken")return vTaken();if(stt=="tv")return vTvInfo();
  var TM=openMap(),un=C.lam.filter(function(l){return l.status=="levend"&&!l.bak}),h="";
  if(un.length)h+='<div class="card" style="border:2px solid var(--ac)"><b>🆕 '+un.length+' lam'+(un.length>1?"meren":"")+' nog zonder bak</b><div class="mut">Tik op een bak en zet ze erin.</div></div>';
  h+='<div class="mut" style="margin:2px 0 4px"><b>🏠 Moederhuis</b></div>'+planMH(TM)+'<div class="mut" style="margin:6px 0 4px"><b>🌾 Lammerstal</b></div>'+planBuiten(TM);
- h+='<div class="mut" style="margin-top:2px">🍼 biest · 💉 vaccin · 🤒 ziek · 📝 opmerking/taak</div>';
+ h+='<div class="mut" style="margin-top:2px">🍼1/2/3 = welke biest nodig · 💉 vaccin nodig · 🤒 ziek · 📝 opmerking · ↔️ schuif opzij voor de hele stal</div>';
  if(stB)h+=bakDetail(stB);
  return h}
 function biestBtns(l){return [1,2,3].filter(function(n){return n<3||isMiet(l)}).map(function(n){var on=l["b"+n];return '<button class="lb'+(on?" ok":"")+'" data-a="s_biest" data-i="'+l.id+'" data-v="'+n+'">'+(on?"✓ ":"☐ ")+n+'e biest</button>'}).join("")}
 function vacBtns(l){return VSCH.map(function(x){var on=l["vac"+x[0]];return '<button class="lb'+(on?" ok":"")+'" style="font-size:13px" data-a="s_vac" data-i="'+l.id+'" data-v="'+x[0]+'">'+(on?"✓ ":"")+'d'+x[0]+' '+x[1]+'</button>'}).join("")}
 function bakDetail(b){var R=bakRec(b),h='<div class="card" id="bakd" style="border:2px solid var(--ac2);margin-top:12px"><div class="row sp"><b style="font-size:21px">'+bakNaam(b)+'</b><button class="sm" data-a="s_close">✕ Sluit</button></div>';
- if(b!="alg"){var L=lamsIn(b),mh=inMH(b);
+ if(b=="boord")h+='<label>📝 Notities op het lammerboord</label><textarea data-k="1" data-bo="boord" rows="5" placeholder="bv. melkpoeder bijbestellen, dierenarts dinsdag">'+esc(R.opm||"")+'</textarea>';
+ if(b!="alg"&&b!="boord"){var L=lamsIn(b),mh=inMH(b);
   h+='<label>🍼 Voeding in deze bak</label><div class="grid" style="grid-template-columns:repeat(4,1fr)">'+[["","Geen"],["biest","Biest"],["poeder","Poeder"],["automaat","Automaat"]].map(function(x){return '<button class="big'+((R.voed||"")==x[0]?" on":"")+'" style="font-size:13px;min-height:44px" data-a="s_voed" data-b="'+b+'" data-v="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div>';
   h+='<label>👶 Lammeren in deze bak ('+L.length+')</label>'+(L.length?"":'<div class="mut">Nog geen lammeren.</div>');
   L.forEach(function(l){var vn=vacNext(l);
@@ -717,7 +747,7 @@ function bakDetail(b){var R=bakRec(b),h='<div class="card" id="bakd" style="bord
 function taskRow(t){if(t.type=="biest")return '<div class="tk"><span style="font-size:24px">'+t.ic+'</span><div style="flex:1"><b>'+t.txt+'</b><div>'+t.lams.map(function(l){return '<button class="lb" data-a="s_biest" data-i="'+l.id+'" data-v="'+t.n+'">☐ '+esc(lname(l))+'</button>'}).join("")+'</div></div></div>';
  if(t.type=="vac")return '<div class="tk"><span style="font-size:24px">'+t.ic+'</span><div style="flex:1"><b>'+t.txt+'</b><div class="mut">'+t.lams.map(function(l){return esc(lname(l))}).join(", ")+'</div><button class="lb" data-a="s_tkv" data-i="'+t.lams.map(function(l){return l.id}).join(",")+'" data-v="'+t.day+'">✓ Gegeven aan '+t.lams.length+(t.lams.length>1?" lammeren":" lam")+'</button></div></div>';
  var key=t.b+":"+t.k,dn=tDone(t);return '<div class="tk'+(dn?" done":"")+'"><button class="ck" data-a="s_tk" data-v="'+esc(key)+'">'+(dn?"✓":"")+'</button><div class="tx" style="flex:1;padding-top:6px"><span style="font-size:18px">'+t.ic+'</span> '+esc(t.txt)+'</div></div>'}
-function bakSort(a,b){var o=function(x){return x=="alg"?-1:x=="bokken"?99:+x};return o(a)-o(b)}
+function bakSort(a,b){var o=function(x){return x=="alg"?-2:x=="boord"?-1:x=="bokken"?99:+x};return o(a)-o(b)}
 function vTaken(){var sh=shift(),T=tasks(),open=T.filter(function(t){return !tDone(t)}).length,by={};
  var h='<div class="card" style="background:linear-gradient(135deg,#fff,#ffe9f4)"><b style="font-size:21px">'+SH[sh]+'</b><div class="mut">'+fmt(today())+' · '+(open?open+" taken open":"alles gedaan 🎉")+'</div></div>';
  T.forEach(function(t){(by[t.b]=by[t.b]||[]).push(t)});
