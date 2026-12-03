@@ -127,6 +127,9 @@ canvas.pad{width:100%;height:140px;touch-action:none;border:2px dashed var(--ac)
 .pg .fx.door{background:#fff;border-style:dashed}
 .tv .pg{min-width:0;border-width:.3vw}.tv .pg.mh{grid-template-rows:minmax(8.3vw,auto) 1.4vw minmax(8.3vw,auto)}.tv .pg.bu{min-width:0;grid-template-columns:2vw repeat(18,1fr);grid-template-rows:minmax(6.6vw,auto) 1.4vw minmax(6.6vw,auto)}
 .tv .cel{font-size:.9vw;padding:.35vw .45vw}.tv .cel .ch b{font-size:1.4vw}.tv .cel .ch span{font-size:.9vw}.tv .gang,.tv .pg .fx{font-size:.8vw}.tv .cel.bd .ch b{font-size:1vw}
+.lr{border:1px solid var(--bd);border-radius:14px;padding:10px 12px;margin-top:8px;background:#fff}.lr .ln{font-size:17px}.lr .la{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}.lr .la .lb{margin:0}
+.lb.pr{background:var(--ac2);border-color:var(--ac2);color:#fff;font-size:15px;padding:10px 14px}.lb.zk{background:#ffe0e0;border-color:#f3b3b3;color:var(--bad)}
+details.meer{margin-top:14px;border-top:1px dashed var(--bd);padding-top:8px}details.meer summary{font-weight:800;color:var(--ac2);cursor:pointer;padding:8px 0;font-size:16px}
 </style>
 </head>
 <body>
@@ -134,14 +137,14 @@ canvas.pad{width:100%;height:140px;touch-action:none;border:2px dashed var(--ac)
 <header><img id="logo" alt="" data-a="home"><div id="ttl">De Caprinehoeve</div><span id="sync"></span><button class="sm" id="homeb" data-a="home" style="display:none">Start</button></header>
 <div id="warn" class="card" style="display:none">Nog geen gegevens op deze gsm. Open de app één keer met internet (wifi of 4G); daarna werkt ze ook zonder.</div>
 
-<div id="home"><div class="hint"><span>👋</span><div><b>Welkom!</b> Tik op wat je wilt doen.</div></div><div class="tiles">
+<div id="home"><div class="tiles">
 <button class="tile wide" data-a="go" data-v="lam"><span><i class="ico lam"></i></span><div>Geboorte invoeren<small>Moeder kiezen en lammeren noteren</small></div></button>
 <button class="tile wide" data-a="go" data-v="stal"><span><i class="ico home"></i></span><div>Lammerstal<small>Bakken, biest, ziek en taken per shift</small></div></button>
 <button class="tile" data-a="go" data-v="med"><span><i class="ico med"></i></span>Medicatie<small>Behandeling noteren</small></button>
 <button class="tile" data-a="go" data-v="vac"><span><i class="ico vac"></i></span>Vaccins<small>Per pot noteren</small></button>
 <button class="tile" data-a="go" data-v="geit"><span><i class="ico geit"></i></span>Geiten<small>Kudde en potten</small></button>
 <button class="tile" data-a="go" data-v="ver"><span><i class="ico ver"></i></span>Vervoer<small>Document maken</small></button>
-</div><div class="card" style="margin-top:14px"><b>🔔 Melding op je gsm bij een geboorte</b><div class="mut" style="margin-top:4px">1. Installeer de gratis app <b>ntfy</b> (App Store of Play Store).<br>2. Tik op <b>+</b> en abonneer op: <b style="user-select:all">caprinehoeve-g7x2k9qm4t</b><br>Klaar! Bij elke geboorte krijg je een melding.</div></div></div>
+</div><button class="go" data-a="s_wa" style="margin-top:14px;background:#25D366;border-color:#25D366">📤 Dagoverzicht naar WhatsApp</button></div>
 
 <div id="lamV" style="display:none"><nav id="ln"></nav><div id="lc"></div></div>
 <div id="geitV" style="display:none"><nav id="gn"></nav><div id="gc"></div></div>
@@ -167,7 +170,7 @@ var BASEV=["Bravoxin","Q-koortsvaccin"];
 var BASEM=["Ceporex","Tolfine","Melovem","Remadel","Emdactilyn"];
 var SOORT={melk:"🥛 Melkgeiten",lam:"🍼 Lammeren",bok:"🐐 Bokken"};
 var OPENR="",TIPS={lam_nieuw:"<b>Stap 1:</b> typ de laatste cijfers van de moeder of tik op <b>📷 Foto</b>. Tik daarna op de juiste moeder.",lam_nieuw2:"<b>Stap 2:</b> tik per lam op het <b>geslacht</b>. Tweeling? Tik op <b>Nog een lam</b>. Klaar? Tik op de groene knop <b>Geboorte opslaan</b>.",stal_plan:"Tik op een <b>bak</b> om lammeren erin te zetten, biest af te vinken, ziek te melden of een opmerking te schrijven.",stal_taken:"Dit moet er deze shift gebeuren. Tik op ☐ of op een lam als het gedaan is.",stal_tv:"Zet dit overzicht op de tv in het moederhuis.",lam_vnr:"Typ het nummer van het voorlopige oormerkje en tik op <b>Bewaar</b>.",lam_lijst:"Tik op een lam om het te wijzigen, een sanitelnummer te geven of als overleden te melden.",geit_lijst:"Tik op een geit voor acties. Tik op een pot om enkel die geiten te zien.",geit_add:"Geiten of nieuwe sanitelnummers toevoegen. Eén nummer per lijn.",med_nieuw:"<b>Stap 1:</b> typ de laatste cijfers van de geit en tik op de juiste geit.",med_nieuw2:"<b>Stap 2:</b> kies product, reden en of ze mee gemolken mag worden. Tik dan op <b>Bewaar</b>.",med_rood:"Deze geiten mogen <b>niet</b> mee gemolken worden. Tik op een geit om ze weer groen te zetten.",med_hist:"Alle behandelingen. Zoek met de laatste cijfers.",vac:"Kies het vaccin, tik op de pot(ten) en tik op <b>Bewaar vaccin</b>.",ver_nieuw:"Vul de koper in, voeg de dieren toe en tik onderaan op <b>Maak document</b>.",ver_lijst:"Tik op een document om het te bekijken of opnieuw te mailen.",ver_sig:"Teken één keer jullie handtekening met je vinger en tik op <b>Bewaar</b>."};
-function tip(k){var t=TIPS[k];return t?'<div class="hint"><span>💡</span><div>'+t+'</div></div>':''}
+function tip(k){return "";var t=TIPS[k];return t?'<div class="hint"><span>💡</span><div>'+t+'</div></div>':''}
 var vt="nieuw",VF,VIEW=null,EDV="",SIGTMP="";
 function resetVF(){VF={datum:today(),naam:"",adres:"",plaat:"",losplaats:"",lines:[],bulk:"",act:-1,asg:"",eigen:true,kOpen:false,kSig:"",saving:false}}
 var MF,vf;
@@ -493,7 +496,7 @@ function render(f){if(TVM)return tvRender();
  if(view=="geit"){$("gn").innerHTML=nav([["opfok","🍼 Opfok"],["melk","🥛 Melk"],["bok","🐐 Bokken"],["weg","🪦 Weg"],["add","➕ Toevoegen"]],gt,"gt");$("gc").innerHTML=tip("geit_"+(gt=="add"?"add":"lijst"))+(gt=="add"?vAdd():vGeiten())}
  if(view=="med"){var rc=C.medicatie.filter(isRed).length;$("mn").innerHTML=nav([["nieuw","➕ Nieuw"],["rood","🔴 Rood"+(rc?" ("+rc+")":"")],["hist","📋 Historiek"]],mt,"mt");$("mc").innerHTML=tip("med_"+(mt=="nieuw"&&mSel?"nieuw2":mt))+vMed()}
  if(view=="vac")$("vc").innerHTML=tip("vac")+vVac();
- if(view=="stal"){$("sn").innerHTML=nav([["plan","🗺️ Plattegrond"],["taken","✅ Taken"],["tv","📺 Tv"]],stt,"s_tab");$("sc").innerHTML=tip("stal_"+stt)+vStal()}
+ if(view=="stal"){var no=tasks().filter(function(t){return !tDone(t)}).length;$("sn").innerHTML=nav([["plan","🗺️ Stal"],["taken","✅ Te doen"+(no?" ("+no+")":"")]],stt,"s_tab");$("sc").innerHTML=vStal()}
  if(view=="ver"){var nd=C.vervoer.length;$("vn").innerHTML=nav([["nieuw","➕ Nieuw"],["lijst","📋 Documenten"+(nd?" ("+nd+")":"")],["sig","✍️ Tekenen"]],vt,"vtab");$("vv").innerHTML=tip("ver_"+vt)+vVer();
   if(vt=="nieuw"&&VF.kOpen)sigPad("kpad",function(){return VF.kSig},function(v){VF.kSig=v});
   if(vt=="sig")sigPad("spad",function(){return SIGTMP},function(v){SIGTMP=v});
@@ -665,6 +668,19 @@ function geboorteTxt(items){var mi=0,bo=0,do_=0;items.forEach(function(x){if(x.s
  var p=[];if(mi)p.push(mi+(mi>1?" mieten":" miet"));if(bo)p.push(bo+(bo>1?" bokken":" bok"));if(do_)p.push(do_+" dood");return p.join(", ")||"lam"}
 setInterval(flushN,30000);window.addEventListener("online",flushN);
 
+function dagTxtCore(L,G,td){var isM=function(l){return /miet$/.test(l.geslacht||"")};
+ var nm=function(l){if(l.temp)return "Nr "+l.temp;if(l.sanitel){var s=String(l.sanitel);return s.length>=9?s.slice(0,5)+" "+s.slice(5):s}if(l.besch)return l.besch;return (isM(l)?"miet":"bokje")+" van "+(l.moeder=="onbekend"?"?":String(l.moeder||"").slice(-4))};
+ var bn=function(b){return b=="boord"?"Lammerboord":b=="bokken"?"Bokken":"Bak "+b};
+ var d=td.split("-"),out=["🐐 *De Caprinehoeve – dagoverzicht "+(+d[2])+"/"+(+d[1])+"*",""];
+ var geb=L.filter(function(l){return String(l.geboren).slice(0,10)==td});
+ if(geb.length){var mi=0,bo=0,dd=0;geb.forEach(function(x){if(x.status!="levend")dd++;else if(isM(x))mi++;else bo++});var p=[];if(mi)p.push(mi+(mi>1?" mieten":" miet"));if(bo)p.push(bo+(bo>1?" bokken":" bok"));if(dd)p.push(dd+" dood");out.push("🍼 Vandaag geboren: "+p.join(", "))}else out.push("🍼 Vandaag geen geboortes");
+ var st=L.filter(function(l){return l.status=="levend"&&l.bak}),mh=st.filter(function(l){return /^([1-9]|10|11)$/.test(String(l.bak))});
+ out.push("🏠 In de stal: "+st.length+" lammeren ("+mh.length+" in het moederhuis)");
+ var bi=mh.filter(function(l){return !l.b1||!l.b2||(isM(l)&&!l.b3)}).length;if(bi)out.push("🥛 Nog biest nodig: "+bi+" lammeren");
+ var vc=L.filter(function(l){return [10,20,30,40,50].some(function(k){return String(l["vac"+k])==td})}).length;if(vc)out.push("💉 Vandaag gevaccineerd: "+vc+" lammeren");
+ var zk=st.filter(function(l){return l.ziek});if(zk.length){out.push("","🤒 *Ziek*");zk.forEach(function(l){out.push("• "+nm(l)+" ("+bn(String(l.bak))+")"+(l.ziek!="1"?": "+l.ziek:"")+(l.zmed?" → 💊 "+l.zmed:""))})}
+ var op=G.filter(function(g){return /^bak:/.test(g.id)&&g.opm});if(op.length){out.push("","📝 *Opmerkingen*");op.forEach(function(g){out.push("• "+bn(g.id.slice(4))+": "+g.opm)})}
+ return out.join("\n")}
 /* ===== Lammerstal ===== */
 var LOGO=(document.querySelector('link[rel="apple-touch-icon"]')||{}).href||"";
 var TVM=/[?&]tv/.test(location.search),stt="plan",stB="",ntT="",ntS="beide",ntD="0";
@@ -677,7 +693,10 @@ function bakNaam(b){return b=="bokken"?"Bokken":b=="alg"?"Algemeen":b=="boord"?"
 function lamsIn(b){return C.lam.filter(function(l){return l.status=="levend"&&String(l.bak||"")===b}).sort(function(a,c){return String(a.geboren).localeCompare(String(c.geboren))||a.ts-c.ts})}
 function isMiet(l){return /miet$/.test(l.geslacht||"")}
 function lname(l){if(l.temp)return "Nr "+l.temp;if(l.sanitel)return fmtS(l.sanitel);if(l.besch)return l.besch;return (isMiet(l)?"miet":"bokje")+" van "+(l.moeder=="onbekend"?"?":String(l.moeder||"").slice(-4))}
-function nextBiest(l){if(!l.b1)return 1;if(!l.b2)return 2;if(isMiet(l)&&!l.b3)return 3;return 0}
+function shk(ts){if(!ts)return "";var d=new Date(String(ts).length==16?ts+":00Z":ts);if(isNaN(d))return "";return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+(d.getHours()<13?"vm":"nm")}
+function nowShk(){return today()+shift()}
+function nextBiest(l){var n=!l.b1?1:!l.b2?2:(isMiet(l)&&!l.b3)?3:0;if(n>1&&shk(l["b"+(n-1)])==nowShk())return 0;return n}
+function gaveNow(l){for(var n=3;n>=1;n--)if(l["b"+n]&&shk(l["b"+n])==nowShk())return n;return 0}
 function ageD(l){return l.geboren?Math.max(0,days(l.geboren,today())):0}
 function vacDue(l){for(var k=0;k<VSCH.length;k++){if(!l["vac"+VSCH[k][0]])return ageD(l)>=VSCH[k][0]?VSCH[k]:null}return null}
 function vacNext(l){for(var k=0;k<VSCH.length;k++){if(!l["vac"+VSCH[k][0]])return VSCH[k]}return null}
@@ -689,13 +708,13 @@ function isDone(k){var r=doneRec();return !!(r&&r.k&&r.k[shift()+":"+k])}
 function setDone(k,on){var r=doneRec(),m=Object.assign({},(r&&r.k)||{});if(on)m[shift()+":"+k]=1;else delete m[shift()+":"+k];if(r)upd("groepen","done:"+today(),{k:m});else set("groepen","done:"+today(),{k:m})}
 function tasks(){var out=[],sh=shift(),td=today();
  BAKKEN.concat(["alg","boord"]).forEach(function(b){var L=b=="alg"?[]:lamsIn(b),R=bakRec(b);
-  if(inMH(b)){[1,2,3].forEach(function(n){var need=L.filter(function(l){return nextBiest(l)==n});if(need.length)out.push({b:b,k:"biest"+n,ic:"🍼",txt:n+"e biest"+(n==3?" (mieten)":""),lams:need,type:"biest",n:n})})}
+  if(inMH(b)){[1,2,3].forEach(function(n){var need=L.filter(function(l){return nextBiest(l)==n}),dn=L.filter(function(l){return gaveNow(l)==n});if(need.length||dn.length)out.push({b:b,k:"biest"+n,ic:"🍼",txt:n+"e biest"+(n==3?" (mieten)":""),lams:need,dn:dn,type:"biest",n:n})})}
   else if(L.length){var due={};L.forEach(function(l){var x=vacDue(l);if(x){(due[x[0]]=due[x[0]]||{v:x,l:[]}).l.push(l)}});Object.keys(due).forEach(function(k){var x=due[k];out.push({b:b,k:"vac"+k,ic:"💉",txt:x.v[1]+" (dag "+x.v[0]+")",lams:x.l,type:"vac",day:x.v[0]})})}
   if(L.length&&R.voed)out.push({b:b,k:"voed",ic:R.voed=="automaat"?"🤖":R.voed=="poeder"?"🥛":"🍼",txt:R.voed=="automaat"?"Automaat: drinken ze goed aan de speen?":R.voed=="poeder"?"Melkpoeder geven":"Biest geven",type:"chk"});
   L.filter(function(l){return l.ziek}).forEach(function(l){out.push({b:b,k:"ziek"+l.id,ic:"🤒",txt:lname(l)+": "+ziekTxt(l)+(l.zmed?" → 💊 "+l.zmed:""),type:"chk"})});
   (R.taken||[]).forEach(function(t){if(t.tot&&t.tot<td)return;if(t.van&&t.van>td)return;if(t.shift!="beide"&&t.shift!=sh)return;out.push({b:b,k:"t"+t.id,ic:"📝",txt:t.txt,type:"chk"})})});
  return out}
-function tDone(t){return t.type=="chk"&&isDone(t.b+":"+t.k)}
+function tDone(t){if(t.type=="biest")return !t.lams.length;return t.type=="chk"&&isDone(t.b+":"+t.k)}
 function openMap(){var TM={};tasks().forEach(function(t){if(!tDone(t))(TM[t.b]=TM[t.b]||[]).push(t)});return TM}
 function tile(b,st,TM){var L=b=="boord"?[]:lamsIn(b),mi=L.filter(isMiet).length,bo=L.length-mi,R=bakRec(b),T=TM[b]||[];
  var h='<div class="cel'+(b=="boord"?" bd":"")+(L.length||R.opm||T.length?"":" leeg")+(T.length?" att":"")+(stB==b?" sel":"")+'" data-a="s_bak" data-v="'+b+'" style="'+st+'"><div class="ch"><b>'+(b=="bokken"?"Bokken":b=="boord"?"📋 Lammerboord":b)+'</b>'+(L.length?'<span>'+(mi?"♀"+mi+" ":"")+(bo?"♂"+bo:"")+'</span>':'')+'</div>';
@@ -720,41 +739,45 @@ function vStal(){if(stt=="taken")return vTaken();if(stt=="tv")return vTvInfo();
  var TM=openMap(),un=C.lam.filter(function(l){return l.status=="levend"&&!l.bak}),h="";
  if(un.length)h+='<div class="card" style="border:2px solid var(--ac)"><b>🆕 '+un.length+' lam'+(un.length>1?"meren":"")+' nog zonder bak</b><div class="mut">Tik op een bak en zet ze erin.</div></div>';
  h+='<div class="mut" style="margin:2px 0 4px"><b>🏠 Moederhuis</b></div>'+planMH(TM)+'<div class="mut" style="margin:6px 0 4px"><b>🌾 Lammerstal</b></div>'+planBuiten(TM);
- h+='<div class="mut" style="margin-top:2px">🍼1/2/3 = welke biest nodig · 💉 vaccin nodig · 🤒 ziek · 📝 opmerking · ↔️ schuif opzij voor de hele stal</div>';
+ h+='<div class="mut" style="margin-top:2px">🍼 biest · 💉 vaccin · 🤒 ziek</div>';
  if(stB)h+=bakDetail(stB);
+ h+='<button class="go" data-a="s_wa" style="margin-top:14px;background:#25D366;border-color:#25D366">📤 Dagoverzicht naar WhatsApp</button>';
  return h}
 function biestBtns(l){return [1,2,3].filter(function(n){return n<3||isMiet(l)}).map(function(n){var on=l["b"+n];return '<button class="lb'+(on?" ok":"")+'" data-a="s_biest" data-i="'+l.id+'" data-v="'+n+'">'+(on?"✓ ":"☐ ")+n+'e biest</button>'}).join("")}
 function vacBtns(l){return VSCH.map(function(x){var on=l["vac"+x[0]];return '<button class="lb'+(on?" ok":"")+'" style="font-size:13px" data-a="s_vac" data-i="'+l.id+'" data-v="'+x[0]+'">'+(on?"✓ ":"")+'d'+x[0]+' '+x[1]+'</button>'}).join("")}
-function bakDetail(b){var R=bakRec(b),h='<div class="card" id="bakd" style="border:2px solid var(--ac2);margin-top:12px"><div class="row sp"><b style="font-size:21px">'+bakNaam(b)+'</b><button class="sm" data-a="s_close">✕ Sluit</button></div>';
- if(b=="boord")h+='<label>📝 Notities op het lammerboord</label><textarea data-k="1" data-bo="boord" rows="5" placeholder="bv. melkpoeder bijbestellen, dierenarts dinsdag">'+esc(R.opm||"")+'</textarea>';
- if(b!="alg"&&b!="boord"){var L=lamsIn(b),mh=inMH(b);
-  h+='<label>🍼 Voeding in deze bak</label><div class="grid" style="grid-template-columns:repeat(4,1fr)">'+[["","Geen"],["biest","Biest"],["poeder","Poeder"],["automaat","Automaat"]].map(function(x){return '<button class="big'+((R.voed||"")==x[0]?" on":"")+'" style="font-size:13px;min-height:44px" data-a="s_voed" data-b="'+b+'" data-v="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div>';
-  h+='<label>👶 Lammeren in deze bak ('+L.length+')</label>'+(L.length?"":'<div class="mut">Nog geen lammeren.</div>');
-  L.forEach(function(l){var vn=vacNext(l);
-   h+='<div class="r" style="padding-right:12px;cursor:auto"><div class="r1">'+esc(lname(l))+' <span class="tag">'+(GL[l.geslacht]||"?")+'</span>'+(l.ziek?'<span class="tag" style="background:#ffe0e0;color:var(--bad)">🤒 '+esc(ziekTxt(l))+'</span>':'')+'</div><div class="r2">geboren '+fmt(l.geboren)+' ('+age(l)+')'+(!mh&&vn?' · volgend vaccin: '+vn[1]+' op dag '+vn[0]:'')+'</div>';
-   h+='<div>'+(mh?biestBtns(l):vacBtns(l))+'</div>';
-   if(/bok$/.test(l.geslacht||"")&&!l.temp&&!l.sanitel)h+='<input data-k="1" data-sb="'+l.id+'" placeholder="Beschrijving, bv. zwarte kop" value="'+esc(l.besch||"")+'" style="margin-top:8px;padding:9px;font-size:15px">';
-   h+='<div class="row" style="margin-top:8px;flex-wrap:wrap"><button class="sm'+(l.ziek?"":" bad")+'" data-a="s_ziek" data-i="'+l.id+'">'+(l.ziek?"💚 Weer gezond":"🤒 Ziek melden")+'</button><select data-k="1" data-mv="'+l.id+'" style="width:auto;flex:1;padding:9px;font-size:14px"><option value="">➡️ Verplaats naar…</option>'+BAKKEN.filter(function(x){return x!==b}).map(function(x){return '<option value="'+x+'">'+bakNaam(x)+'</option>'}).join("")+'<option value="-">Uit de stal</option></select></div>';
-   if(l.ziek)h+='<div class="ed"><label>Wat scheelt er?</label><input data-k="1" data-zk="'+l.id+'" value="'+esc(l.ziek=="1"?"":l.ziek)+'" placeholder="bv. diarree, hoest"><label>💊 Medicatie / behandeling</label><input data-k="1" data-zm="'+l.id+'" value="'+esc(l.zmed||"")+'" placeholder="bv. 2 ml Tolfine voormiddag"></div>';
-   h+='</div>'});
-  var un=C.lam.filter(function(l){return l.status=="levend"&&!l.bak});
-  if(un.length)h+='<label>➕ In deze bak zetten</label><div>'+un.map(function(l){return '<button class="lb" data-a="s_put" data-i="'+l.id+'" data-b="'+b+'">+ '+esc(lname(l))+' '+(GL[l.geslacht]||"")+'</button>'}).join("")+'</div>';
-  h+='<label>📝 Opmerking bij deze bak</label><textarea data-k="1" data-bo="'+b+'" rows="2" placeholder="bv. lam met witte vlek drinkt slecht">'+esc(R.opm||"")+'</textarea>';
- }
- h+='<label>📋 Eigen taken'+(b=="alg"?" (algemeen)":" voor deze bak")+'</label>'+((R.taken||[]).map(function(t){return '<div class="row sp" style="margin-bottom:6px"><span>'+esc(t.txt)+' <span class="mut">· '+SH[t.shift]+(t.tot?" · t/m "+fmt(t.tot):"")+'</span></span><button class="sm" data-a="s_tdel" data-b="'+b+'" data-v="'+t.id+'">🗑️</button></div>'}).join("")||'<div class="mut">Nog geen eigen taken.</div>');
- h+='<input data-k="1" id="ntx" placeholder="bv. medicatiepoeder in automaat" value="'+esc(ntT)+'" style="margin-top:8px"><div class="grid" style="grid-template-columns:1fr 1fr 1fr;margin-top:8px">'+["vm","nm","beide"].map(function(x){return '<button class="big'+(ntS==x?" on":"")+'" style="font-size:12px;min-height:44px" data-a="s_nts" data-v="'+x+'">'+SH[x]+'</button>'}).join("")+'</div><div class="grid" style="grid-template-columns:1fr 1fr 1fr;margin-top:8px">'+[["0","Enkel vandaag"],["2","3 dagen"],["6","1 week"]].map(function(x){return '<button class="big'+(ntD==x[0]?" on":"")+'" style="font-size:12px;min-height:44px" data-a="s_ntd" data-v="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div><button class="go" data-a="s_tadd" data-b="'+b+'">➕ Taak toevoegen</button>';
+function lamAct(l,mh){
+ if(mh){var g=gaveNow(l),n=nextBiest(l);if(g)return '<button class="lb ok" data-a="s_biest" data-i="'+l.id+'" data-v="'+g+'">✓ '+g+'e biest</button>';if(n)return '<button class="lb pr" data-a="s_biest" data-i="'+l.id+'" data-v="'+n+'">🍼 '+n+'e biest geven</button>';return '<span class="mut">✓ biest klaar</span>'}
+ var x=vacDue(l);if(x)return '<button class="lb pr" data-a="s_vac" data-i="'+l.id+'" data-v="'+x[0]+'">💉 '+x[1]+' geven</button>';
+ for(var k=0;k<VSCH.length;k++)if(l["vac"+VSCH[k][0]]==today())return '<button class="lb ok" data-a="s_vac" data-i="'+l.id+'" data-v="'+VSCH[k][0]+'">✓ '+VSCH[k][1]+'</button>';
+ var vn=vacNext(l);return '<span class="mut">'+(vn?'💉 '+vn[1]+' op dag '+vn[0]:'✓ alle vaccins')+'</span>'}
+function takenBox(b){var R=bakRec(b);
+ return '<label>📋 Extra taken'+(b=="boord"?" (algemeen)":"")+'</label>'+((R.taken||[]).map(function(t){return '<div class="row sp" style="margin-bottom:6px"><span>'+esc(t.txt)+' <span class="mut">· '+(t.shift=="beide"?"elke shift":"enkel "+fmt(t.van)+" "+(t.shift=="vm"?"vm":"nm"))+'</span></span><button class="sm" data-a="s_tdel" data-b="'+b+'" data-v="'+t.id+'">🗑️</button></div>'}).join(""))
+ +'<input data-k="1" id="ntx" placeholder="bv. medicatiepoeder in automaat" value="'+esc(ntT)+'"><div class="grid" style="grid-template-columns:1fr 1fr;margin-top:8px"><button class="big" style="font-size:14px;min-height:46px" data-a="s_tadd" data-b="'+b+'" data-m="1">➕ Enkel deze shift</button><button class="big" style="font-size:14px;min-height:46px" data-a="s_tadd" data-b="'+b+'" data-m="x">➕ Elke shift</button></div>'}
+function bakDetail(b){var R=bakRec(b),h='<div class="card" id="bakd" style="border:2px solid var(--ac2);margin-top:12px"><div class="row sp"><b style="font-size:22px">'+bakNaam(b)+'</b><button class="sm" data-a="s_close">✕ Sluit</button></div>';
+ if(b=="boord"||b=="alg"){h+='<label>📝 Notities op het lammerboord</label><textarea data-k="1" data-bo="'+b+'" rows="5" placeholder="bv. melkpoeder bijbestellen, dierenarts dinsdag">'+esc(R.opm||"")+'</textarea>'+takenBox(b);return h+'</div>'}
+ var L=lamsIn(b),mh=inMH(b);
+ if(!L.length)h+='<div class="mut" style="margin:10px 0">Nog geen lammeren in deze bak.</div>';
+ L.forEach(function(l){h+='<div class="lr"><div class="ln">'+(isMiet(l)?"♀ ":"♂ ")+'<b>'+esc(lname(l))+'</b> <span class="mut" style="font-size:14px">'+age(l)+'</span></div><div class="la">'+lamAct(l,mh)+'<button class="lb'+(l.ziek?" zk":"")+'" data-a="s_ziek" data-i="'+l.id+'">'+(l.ziek?"🤒 Ziek (tik = gezond)":"🤒 Ziek?")+'</button></div>'
+  +(l.ziek?'<input data-k="1" data-zk="'+l.id+'" value="'+esc(l.ziek=="1"?"":l.ziek)+'" placeholder="Wat scheelt er? Welke medicatie?" style="margin-top:8px;padding:10px;font-size:15px">'+(l.zmed?'<input data-k="1" data-zm="'+l.id+'" value="'+esc(l.zmed)+'" style="margin-top:6px;padding:10px;font-size:15px">':''):'')+'</div>'});
+ var un=C.lam.filter(function(l){return l.status=="levend"&&!l.bak});
+ if(un.length)h+='<label>➕ Zet in deze bak</label><div>'+un.map(function(l){return '<button class="lb" data-a="s_put" data-i="'+l.id+'" data-b="'+b+'">+ '+esc(lname(l))+' '+(GL[l.geslacht]||"")+'</button>'}).join("")+'</div>';
+ h+='<label>📝 Opmerking</label><textarea data-k="1" data-bo="'+b+'" rows="2" placeholder="bv. lam met witte vlek drinkt slecht">'+esc(R.opm||"")+'</textarea>';
+ h+='<details class="meer"><summary>⚙️ Meer: voeding, verplaatsen, taken</summary>';
+ h+='<label>🍼 Voeding</label><div class="grid" style="grid-template-columns:repeat(4,1fr)">'+[["","Geen"],["biest","Biest"],["poeder","Poeder"],["automaat","Automaat"]].map(function(x){return '<button class="big'+((R.voed||"")==x[0]?" on":"")+'" style="font-size:13px;min-height:44px" data-a="s_voed" data-b="'+b+'" data-v="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div>';
+ if(L.length){h+='<label>➡️ Verplaatsen</label>'+L.map(function(l){return '<div class="row" style="margin-bottom:6px;align-items:center"><span style="flex:1">'+esc(lname(l))+'</span><select data-k="1" data-mv="'+l.id+'" style="width:auto;padding:8px;font-size:14px"><option value="">naar…</option>'+BAKKEN.filter(function(x){return x!==b}).map(function(x){return '<option value="'+x+'">'+bakNaam(x)+'</option>'}).join("")+'<option value="-">Uit de stal</option></select></div>'}).join("");
+  var nb=L.filter(function(l){return /bok$/.test(l.geslacht||"")&&!l.temp&&!l.sanitel});
+  if(nb.length)h+='<label>✏️ Beschrijving bokjes</label>'+nb.map(function(l){return '<input data-k="1" data-sb="'+l.id+'" placeholder="bv. zwarte kop" value="'+esc(l.besch||"")+'" style="margin-bottom:6px;padding:9px;font-size:15px">'}).join("")}
+ h+=takenBox(b)+'</details>';
  return h+'</div>'}
-function taskRow(t){if(t.type=="biest")return '<div class="tk"><span style="font-size:24px">'+t.ic+'</span><div style="flex:1"><b>'+t.txt+'</b><div>'+t.lams.map(function(l){return '<button class="lb" data-a="s_biest" data-i="'+l.id+'" data-v="'+t.n+'">☐ '+esc(lname(l))+'</button>'}).join("")+'</div></div></div>';
+function taskRow(t){if(t.type=="biest")return '<div class="tk'+(t.lams.length?"":" done")+'"><span style="font-size:24px">'+t.ic+'</span><div style="flex:1"><b>'+t.txt+'</b><div>'+t.lams.map(function(l){return '<button class="lb" data-a="s_biest" data-i="'+l.id+'" data-v="'+t.n+'">☐ '+esc(lname(l))+'</button>'}).join("")+(t.dn||[]).map(function(l){return '<button class="lb ok" data-a="s_biest" data-i="'+l.id+'" data-v="'+t.n+'">✓ '+esc(lname(l))+'</button>'}).join("")+'</div></div></div>';
  if(t.type=="vac")return '<div class="tk"><span style="font-size:24px">'+t.ic+'</span><div style="flex:1"><b>'+t.txt+'</b><div class="mut">'+t.lams.map(function(l){return esc(lname(l))}).join(", ")+'</div><button class="lb" data-a="s_tkv" data-i="'+t.lams.map(function(l){return l.id}).join(",")+'" data-v="'+t.day+'">✓ Gegeven aan '+t.lams.length+(t.lams.length>1?" lammeren":" lam")+'</button></div></div>';
  var key=t.b+":"+t.k,dn=tDone(t);return '<div class="tk'+(dn?" done":"")+'"><button class="ck" data-a="s_tk" data-v="'+esc(key)+'">'+(dn?"✓":"")+'</button><div class="tx" style="flex:1;padding-top:6px"><span style="font-size:18px">'+t.ic+'</span> '+esc(t.txt)+'</div></div>'}
 function bakSort(a,b){var o=function(x){return x=="alg"?-2:x=="boord"?-1:x=="bokken"?99:+x};return o(a)-o(b)}
-function vTaken(){var sh=shift(),T=tasks(),open=T.filter(function(t){return !tDone(t)}).length,by={};
- var h='<div class="card" style="background:linear-gradient(135deg,#fff,#ffe9f4)"><b style="font-size:21px">'+SH[sh]+'</b><div class="mut">'+fmt(today())+' · '+(open?open+" taken open":"alles gedaan 🎉")+'</div></div>';
+function vTaken(){var sh=shift(),T=tasks(),by={};
+ var h='<div class="mut" style="margin:0 0 8px;font-size:16px"><b>'+SH[sh]+'</b> · '+fmt(today())+'</div>';
  T.forEach(function(t){(by[t.b]=by[t.b]||[]).push(t)});
- Object.keys(by).sort(bakSort).forEach(function(b){var R=bakRec(b);h+='<div style="margin:12px 0 6px"><b style="font-size:17px">'+bakNaam(b)+'</b>'+(R.opm?' <span class="mut">· 📝 '+esc(R.opm)+'</span>':'')+'</div>'+by[b].map(taskRow).join("")});
- if(!T.length)h+='<div class="card">Geen taken voor deze shift 🎉</div>';
- h+='<button class="sm" data-a="s_bak" data-v="alg" style="width:100%;padding:14px;margin-top:10px">➕ Algemene taak toevoegen</button>';
- if(stB=="alg")h+=bakDetail("alg");
+ Object.keys(by).sort(bakSort).forEach(function(b){h+='<div style="margin:14px 0 6px"><b style="font-size:18px">'+bakNaam(b)+'</b></div>'+by[b].map(taskRow).join("")});
+ if(!T.length)h+='<div class="card">Niets te doen deze shift 🎉</div>';
  return h}
 function vTvInfo(){var u=location.href.split("?")[0].split("#")[0]+"?tv=1";
  return '<div class="card"><b>📺 Tv-scherm</b><div style="margin-top:8px">Een groot overzicht met de plattegrond en de taken van deze shift. Het ververst vanzelf en werkt ook zonder internet (dan met de laatst bekende gegevens).</div><a class="go" style="display:block;text-align:center;text-decoration:none" href="'+u+'" target="_blank">📺 Open tv-scherm</a></div>'
@@ -784,7 +807,8 @@ document.addEventListener("click",function(e){var bt=e.target.closest&&e.target.
  if(a=="s_put"){upd("lam",d.i,{bak:d.b});return}
  if(a=="s_nts"){ntS=d.v;return render(1)}
  if(a=="s_ntd"){ntD=d.v;return render(1)}
- if(a=="s_tadd"){var tx=(ntT||"").trim();if(!tx)return toast("Typ eerst de taak");var R=bakRec(d.b),tk=(R.taken||[]).slice(),e2=new Date();e2.setDate(e2.getDate()+(+ntD||0));tk.push({id:newId("k"),txt:tx,shift:ntS,van:today(),tot:e2.getFullYear()+"-"+pad(e2.getMonth()+1)+"-"+pad(e2.getDate())});bakSave(d.b,{taken:tk});ntT="";toast("📋 Taak toegevoegd");return}
+ if(a=="s_tadd"){var tx=(ntT||"").trim();if(!tx)return toast("Typ eerst de taak");var R=bakRec(d.b),tk=(R.taken||[]).slice();tk.push(d.m=="1"?{id:newId("k"),txt:tx,shift:shift(),van:today(),tot:today()}:{id:newId("k"),txt:tx,shift:"beide",van:today(),tot:""});bakSave(d.b,{taken:tk});ntT="";toast("📋 Taak toegevoegd");return}
+ if(a=="s_wa"){window.open("https://wa.me/?text="+encodeURIComponent(dagTxtCore(C.lam,C.groepen,today())),"_blank");return}
  if(a=="s_tdel"){var R2=bakRec(d.b);bakSave(d.b,{taken:(R2.taken||[]).filter(function(t){return t.id!==d.v})});return}
  if(a=="s_tk"){setDone(d.v,!isDone(d.v));return}
  if(a=="s_tkv"){d.i.split(",").forEach(function(id){var o5={};o5["vac"+d.v]=today();upd("lam",id,o5)});toast("💉 Vaccin genoteerd");return}
