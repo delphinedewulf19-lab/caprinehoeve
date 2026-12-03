@@ -128,7 +128,7 @@ function today(){var d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)
 function fmt(d){return d?String(d).split("-").reverse().join("/"):""}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function dig(s){return String(s||"").replace(/\D/g,"")}
-function fmtS(n){if(String(n).indexOf("foto")==0)return String(n).indexOf("foto?")==0?"📷 foto niet leesbaar":"📷 foto (wordt gelezen)";n=dig(n);return n.length==15?n.slice(0,3)+" "+n.slice(3):n}
+function fmtS(n){if(String(n).indexOf("foto")==0)return String(n).indexOf("foto?")==0?"📷 foto niet leesbaar":"📷 foto (wordt gelezen)";n=dig(n);return n.length==15?n.slice(0,3)+" "+n.slice(3):n.length==9?n.slice(0,5)+" "+n.slice(5):n}
 function newId(p){return p+Date.now().toString(36)+Math.floor(Math.random()*46656).toString(36)}
 function days(a,b){return Math.round((new Date(b)-new Date(a))/864e5)}
 function age(r){var n=new Date();if(r.geboren){var d=Math.max(0,days(r.geboren,today()));if(d<60)return d+" d";var m=Math.floor(d/30.44);return m<24?m+" mnd":Math.floor(m/12)+" jaar"}
@@ -208,7 +208,14 @@ function rMatches(){var q=dig(S.ms),h="";if(!q)return '<div class="mut" style="m
  return (h||'<div class="mut" style="margin-top:8px">Geen moeder gevonden.</div>')+HINT(q)}
 var fotoBusy=false;
 function verklein(file){return new Promise(function(ok,no){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){var s=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL("image/jpeg",0.85).split(",")[1])};im.onerror=no;im.src=u})}
-function fotoKand(txt){var out=[];String(txt||"").split(/\n/).forEach(function(r){var d=r.replace(/[Oo]/g,"0").replace(/[Il|]/g,"1").replace(/[^\d]/g,"");if(d.length>=3)out.push(d)});var all=String(txt||"").replace(/[^\d]/g,"");if(all.length>=3&&out.indexOf(all)<0)out.push(all);return out}
+function tagNr(txt){var L=String(txt||"").split(/\n/).map(function(r){return r.toUpperCase().replace(/O/g,"0").replace(/[I|]/g,"1").replace(/\s+/g,"")});
+ var i,j,m;
+ for(i=0;i<L.length;i++){m=L[i].match(/BE(\d{5,})/);if(m){var d=m[1];if(d.length>=9)return d.slice(0,9);if(d.length==5){for(j=i+1;j<L.length;j++){var f=L[j].replace(/\D/g,"");if(f.length==4)return d+f}}}}
+ var runs=[];L.forEach(function(r){var d=r.replace(/\D/g,"");if(d.length>=3)runs.push(d)});
+ var nine=runs.filter(function(d){return d.length==9})[0];if(nine)return nine;
+ var p5=runs.filter(function(d){return d.length==5})[0],f4=runs.filter(function(d){return d.length==4})[0];if(p5&&f4)return p5+f4;
+ return runs.sort(function(a,b){return b.length-a.length})[0]||""}
+function fotoKand(txt){var n=tagNr(txt);return n?[n]:[]}
 async function leesFoto(file){if(fotoBusy)return;fotoBusy=true;toast("⏳ Foto wordt gelezen…");
  try{var b=await verklein(file),txt;
   try{if(navigator.onLine===false)throw 0;txt=await srv("leesOormerk",b)}
@@ -307,7 +314,7 @@ function vGeiten(){var h=gOver()+'<input data-k="1" data-s="kq" inputmode="numer
 function parseNums(t){var a=String(t).split(/[\n,;\t]+/).map(dig).filter(function(s){return s.length>=8});return a.filter(function(v,i){return a.indexOf(v)==i})}
 function vAdd(){var h='<div class="card"><b>➕ Geiten toevoegen</b><label>Soort</label><div class="grid" style="grid-template-columns:1fr 1fr 1fr">';
  [["opfok","🍼 Opfok"],["melk","🥛 Melk"],["bok","🐐 Bok"]].forEach(function(x){h+='<button class="big'+(S.cat==x[0]?" on":"")+'" style="font-size:14px" data-a="cat" data-v="'+x[0]+'">'+x[1]+'</button>'});
- h+='</div>'+(S.cat=="melk"?'<label>Pot (optioneel)</label><div class="grid" style="grid-template-columns:1fr 1fr 1fr"><button class="big'+(!S.ap?" on":"")+'" style="font-size:13px" data-a="ap" data-v="">Geen pot</button>'+POTS.map(function(p){return '<button class="big'+(S.ap==p?" on":"")+'" style="font-size:13px" data-a="ap" data-v="'+p+'">'+p+'</button>'}).join("")+'</div>':'')+'<label>Geboortejaar</label><input id="jr" data-k="1" inputmode="numeric" value="'+new Date().getFullYear()+'"><label>Sanitelnummers (één per lijn)</label><textarea id="nums" data-k="1" rows="4" placeholder="056 000320723054"></textarea><button class="go" data-a="kadd">Toevoegen</button></div>'
+ h+='</div>'+(S.cat=="melk"?'<label>Pot (optioneel)</label><div class="grid" style="grid-template-columns:1fr 1fr 1fr"><button class="big'+(!S.ap?" on":"")+'" style="font-size:13px" data-a="ap" data-v="">Geen pot</button>'+POTS.map(function(p){return '<button class="big'+(S.ap==p?" on":"")+'" style="font-size:13px" data-a="ap" data-v="'+p+'">'+p+'</button>'}).join("")+'</div>':'')+'<label>Geboortejaar</label><input id="jr" data-k="1" inputmode="numeric" value="'+new Date().getFullYear()+'"><label>Sanitelnummers (één per lijn)</label><textarea id="nums" data-k="1" rows="4" placeholder="BE 220602467"></textarea><button class="go" data-a="kadd">Toevoegen</button></div>'
  +'<div class="card"><b>🏷️ Nieuwe sanitelnummers voor lammeren</b><div class="mut">Nog vrij: '+C.sanitel.filter(function(p){return !p.gebruikt}).length+' nummers. Zo kies je later snel het juiste nummer bij een lam.</div><label>Nummers (één per lijn)</label><textarea id="pnums" data-k="1" rows="4"></textarea><button class="go" data-a="padd">Lijst importeren</button></div>';
  return h}
 
@@ -441,7 +448,7 @@ document.addEventListener("focusout",function(){if(later)setTimeout(render,80)})
 
 function setMf(t){var d=t.dataset||{};if(!d.mf)return false;var f=d.mf.split(".");(f[0]=="m"?MF:vf)[f[1]]=t.value;return true}
 document.addEventListener("input",function(e){var t=e.target,s=t.dataset&&t.dataset.s;if(t.dataset&&t.dataset.tf){VF[t.dataset.tf]=t.value;return}if(t.dataset&&t.dataset.tb!=null){VF.bulk=t.value;return}if(t.dataset&&t.dataset.tl){VF.lines[+t.dataset.tl].extra=t.value;return}if(setMf(t))return;if(!s||t.tagName=="SELECT")return;S[s]=t.value;lim=60;
- if(s=="ms"){var fq=dig(t.value);if(fq.length>=12){var fm=C.geiten.filter(function(k){return k.status!="weg"&&k.nr.slice(-12)==fq.slice(-12)});if(fm.length==1){t.blur();sel=fm[0].nr;sex="";st="levend";draft=[];bDone="";S.ms="";return render(1)}}$("res").innerHTML=rMatches()}else if(s=="pq"){var pqd=dig(t.value);if(pqd.length>=15&&pickL){var pl=C.lam.filter(function(x){return x.id===pickL})[0];if(pl){t.blur();pickL="";S.pq="";link(pl,pqd).then(function(){toast("✅ Sanitel "+fmtS(pqd)+" gekoppeld")});return}}var p=$("pr");if(p)p.innerHTML=rPool()}else if(s=="q")$("ll").innerHTML=rLam();else if(s=="kq")$("kl").innerHTML=rKud();else if(s=="mq")$("mr").innerHTML=rMedRes();else if(s=="hq")$("hl").innerHTML=rHist();else if(s=="tq"){var q1=$("tr");if(q1)q1.innerHTML=rTq()}else if(s=="tp"){var q2=$("tpr");if(q2)q2.innerHTML=rTp()}});
+ if(s=="ms"){var fq=dig(t.value);if(fq.length>=9){var fm=C.geiten.filter(function(k){return k.status!="weg"&&k.nr.slice(-9)==fq.slice(-9)});if(fm.length==1){t.blur();sel=fm[0].nr;sex="";st="levend";draft=[];bDone="";S.ms="";return render(1)}}$("res").innerHTML=rMatches()}else if(s=="pq"){var pqd=dig(t.value);if(pqd.length>=9&&pickL){var pl=C.lam.filter(function(x){return x.id===pickL})[0];if(pl){t.blur();pickL="";S.pq="";link(pl,pqd=pqd.slice(-9)).then(function(){toast("✅ Sanitel "+fmtS(pqd)+" gekoppeld")});return}}var p=$("pr");if(p)p.innerHTML=rPool()}else if(s=="q")$("ll").innerHTML=rLam();else if(s=="kq")$("kl").innerHTML=rKud();else if(s=="mq")$("mr").innerHTML=rMedRes();else if(s=="hq")$("hl").innerHTML=rHist();else if(s=="tq"){var q1=$("tr");if(q1)q1.innerHTML=rTq()}else if(s=="tp"){var q2=$("tpr");if(q2)q2.innerHTML=rTp()}});
 document.addEventListener("change",function(e){var t=e.target,d=t.dataset||{};if(t.id=="fotoin"){var fl=t.files&&t.files[0];if(fl)leesFoto(fl);t.value="";return}if(setMf(t))return;
  if(d.s=="fl"){S.fl=t.value;lim=60;$("ll").innerHTML=rLam()}
  if(d.s=="kp"){S.kp=t.value;lim=60;$("kl").innerHTML=rKud()}
