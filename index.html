@@ -363,7 +363,7 @@ function lamRow(l){var live=l.status=="levend",i=l.id;
  +'<div class="r2">🍼 '+esc(fmtS(l.moeder))+' · <label class="dtl">📅 <input type="date" data-k="1" data-gb="'+i+'" value="'+esc(l.geboren)+'"></label> ('+age(l)+')'+(l.einde?' · 🏁 '+fmt(l.einde):'')+'</div><div class="acts">';
  h+='<button class="sm" data-a="edit" data-i="'+i+'">✏️ Wijzig</button>';
  if(live&&l.geslacht!="bok"&&!l.sanitel)h+='<button class="sm" data-a="pickS" data-i="'+i+'">🏷️ Sanitel</button>';
- if(live&&l.geslacht=="bok")h+='<input type="date" data-k="1" data-vd="'+i+'" value="'+today()+'" style="width:auto;padding:7px"><button class="sm" data-a="leave" data-i="'+i+'">🚚 Vertrokken</button>';
+ if(live&&l.geslacht=="bok")h+='<input type="date" data-k="1" data-vd="'+i+'" value="'+today()+'" style="width:auto;padding:7px"><select data-k="1" data-vr="'+i+'" style="width:auto;padding:7px"><option>Slacht</option><option>Bokkenmesterij</option><option>Anders</option></select><button class="sm" data-a="leave" data-i="'+i+'">🚚 Vertrokken</button>';
  h+=live?'<button class="sm bad" data-a="die" data-i="'+i+'">🪦 Overleden</button>':'<button class="sm" data-a="back" data-i="'+i+'">↩️ Herstel</button>';
  h+='<button class="sm" data-a="del" data-i="'+i+'">🗑️ Verwijder</button></div>';
  if(pickL===i)h+='<div class="ed"><label>Laatste cijfers van het nieuwe sanitelnummer</label><input data-k="1" data-s="pq" inputmode="numeric" placeholder="bv. 3054" value="'+esc(S.pq)+'"><div id="pr">'+rPool()+'</div></div>';
@@ -632,7 +632,7 @@ document.addEventListener("click",async function(e){
   bBusy=false;toast("✅ Geboorte bewaard");notify("🍼 Nieuwe geboorte",geboorteTxt(items)+" · moeder "+(fmtS(mo)||"onbekend")+" · "+fmt(gbd))}
 
  else if(a=="savet"){var v=dig(document.querySelector('[data-t="'+i+'"]').value).replace(/^0+/,"");if(!v)return toast("Geef een voorlopig nummer in");if(inUse(i)[v])return toast("Voorlopig nummer "+v+" is nog in gebruik");await upd("lam",i,{temp:v})}
- else if(a=="leave")await upd("lam",i,{status:"vertrokken",einde:document.querySelector('[data-vd="'+i+'"]').value||today()});
+ else if(a=="leave")await upd("lam",i,{status:"vertrokken",einde:document.querySelector('[data-vd="'+i+'"]').value||today(),afvoer:(document.querySelector('[data-vr="'+i+'"]')||{}).value||"Slacht"});
  else if(a=="die"){if(sure(a+i)){await upd("lam",i,{status:"overleden",einde:today()});syncK(lam,{status:"weg",reden:"overleden",einde:today()})}}
  else if(a=="back"){await upd("lam",i,{status:"levend",einde:""});syncK(lam,{status:"levend",reden:"",einde:""})}
  else if(a=="del"){if(sure(a+i))await del("lam",i)}
@@ -692,7 +692,7 @@ document.addEventListener("click",async function(e){
   for(var u=0;u<F.lines.length;u++)for(var w2=0;w2<F.lines[u].items.length;w2++){var it2=F.lines[u].items[w2];
    if(it2.t=="g")await upd("geiten",it2.id,{status:"weg",reden:"verkocht",einde:dt2});
    else if(it2.t=="l"){var lm=C.lam.filter(function(x3){return x3.id===it2.id})[0]||{};
-    await upd("lam",it2.id,{status:"vertrokken",einde:dt2,sanitel:it2.nr});await upd("sanitel","s"+it2.nr,{gebruikt:it2.id});
+    await upd("lam",it2.id,{status:"vertrokken",einde:dt2,sanitel:it2.nr,afvoer:"Slacht"});await upd("sanitel","s"+it2.nr,{gebruikt:it2.id});
     if(!C.geiten.some(function(g){return g.nr===it2.nr}))await set("geiten","k"+it2.nr,{nr:it2.nr,cat:"bok",jaar:"",geboren:lm.geboren||"",pot:"",status:"weg",reden:"verkocht",einde:dt2,lam:it2.id,ts:Date.now()})}}
   await set("vervoer",tid,{nr:dnr,datum:dt2,naam:F.naam.trim(),adres:F.adres.trim(),plaat:F.plaat.trim().toUpperCase(),losplaats:F.losplaats.trim(),lines:lines,eigen:F.eigen?"1":"0",ksig:F.kSig,ts:Date.now()});
   MAILQ.push(tid);LS.set("M",MAILQ);
