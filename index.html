@@ -175,6 +175,8 @@ body.tvb2{margin:0;background:#fdf6f9;overflow:hidden}
 .hs2{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.hs2 div{text-align:center;background:var(--soft);border-radius:12px;padding:6px 2px;font-size:12px;font-weight:700;color:var(--mut)}.hs2 b{display:block;font-size:20px;color:var(--tx)}
 .tvx .tc{margin-left:auto;display:flex;gap:1.2vw;align-items:baseline;font-size:1.2vw;background:rgba(255,255,255,.25);border-radius:.8vw;padding:.6vh 1.1vw;white-space:nowrap}.tvx .tc b{font-size:1.8vw}.tvx .tc small{font-size:1vw;opacity:.9}
 .tvx .tt{margin-left:1.2vw}
+.kaf{margin-top:auto;background:#22c55e;color:#fff;border-radius:8px;padding:6px 7px;font-weight:800;display:flex;flex-direction:column;gap:2px}.kaf .t{font-size:15px}.kaf div{font-size:13px}.kaf .w{background:#fff;color:#15803d;border-radius:6px;padding:2px 5px}
+.tvx .kaf{border-radius:.6vw;padding:.5vw .6vw;gap:.2vw}.tvx .kaf .t{font-size:1.55vw}.tvx .kaf div{font-size:1.3vw}.tvx .kaf .w{border-radius:.4vw;padding:.15vw .4vw}
 </style>
 </head>
 <body>
@@ -774,11 +776,16 @@ function cellBU(b,st){var R=bakRec(b),s=vacState(R),any=Object.keys(s.v).length,
  if(any&&s.nx===null)h+='<div class="kv">🎉 alle vaccins</div>';
  h+=lines(R.vn,"📝","kx")+lines(R.zk,"🤒","kz");
  return h+'</div>'}
+var AFV="2026-12-22RPG 2026-12-29R 2027-01-05RPG 2027-01-12RK 2027-01-19RPG 2027-01-26R 2027-02-02RPG 2027-02-09RK 2027-02-16RPG 2027-02-23R 2027-03-02RPG 2027-03-09RK 2027-03-16RPG 2027-03-23R 2027-03-30RPG 2027-04-06RK 2027-04-13RPG 2027-04-20R 2027-04-27RPG 2027-05-04RK 2027-05-11RPG 2027-05-18R 2027-05-25RPG 2027-06-01RK 2027-06-08RPG 2027-06-15R 2027-06-22RPG 2027-06-29RK 2027-07-06RPG 2027-07-13R 2027-07-20RPG 2027-07-27RK 2027-08-03RPG 2027-08-10R 2027-08-17RPG 2027-08-24RK 2027-08-31RPG 2027-09-07R 2027-09-14RPG 2027-09-21RK 2027-09-28RPG 2027-10-05R 2027-10-12RPG 2027-10-19RK 2027-10-26RPG 2027-11-02R 2027-11-09RPG 2027-11-16RK 2027-11-23RPG 2027-11-30R 2027-12-07RPG 2027-12-14RK 2027-12-21RPG 2027-12-28R".split(" ");
+var AFL={R:"⚪ Restafval",P:"🔵 PMD",G:"🟤 GFT",K:"📦 Papier & karton"};
+function afvalHtml(){var t=today(),x=null;for(var i=0;i<AFV.length;i++){if(AFV[i].slice(0,10)>=t){x=AFV[i];break}}if(!x)return "";
+ var d=x.slice(0,10),n=dDiff(t,d),p=d.split("-");
+ return '<div class="kaf"><div class="t">🗑️ Afval: di '+(+p[2])+'/'+(+p[1])+'</div>'+(n==1?'<div class="w">⚠️ Vanavond buiten zetten!</div>':n==0?'<div class="w">Vandaag ophaling</div>':'')+x.slice(10).split("").map(function(k){return '<div>'+AFL[k]+'</div>'}).join("")+'</div>'}
 function planMH(){var c="";["5","6","7","8","9","10","11"].forEach(function(b,i){c+=cellMH(b,"grid-row:1;grid-column:"+(i+1))});
  c+='<div class="kg" style="grid-row:2;grid-column:1/8">gang</div>';
  ["4","3","2","1"].forEach(function(b,i){c+=cellMH(b,"grid-row:3;grid-column:"+(i+1))});
  c+='<div class="kf" style="grid-row:3;grid-column:5">🥛<br>Melk&shy;automaat</div><div class="kf" style="grid-row:3;grid-column:6">🚰<br>Wasbak</div><div class="kf door" style="grid-row:3;grid-column:7">🚪<br>Ingang</div>';
- var R=bakRec("boord");c+='<div class="kc bd'+(stB=="boord"?" sel":"")+'" data-a="s_bak" data-v="boord" style="grid-row:1/4;grid-column:8"><div class="kn">📋 Lammerboord</div>'+(R.opm?'<div class="kb">'+esc(R.opm)+'</div>':(TVM?'':'<div class="mut">Tik om iets op te schrijven</div>'))+'</div>';
+ var R=bakRec("boord");c+='<div class="kc bd'+(stB=="boord"?" sel":"")+'" data-a="s_bak" data-v="boord" style="grid-row:1/4;grid-column:8"><div class="kn">📋 Lammerboord</div>'+(R.opm?'<div class="kb">'+esc(R.opm)+'</div>':(TVM?'':'<div class="mut">Tik om iets op te schrijven</div>'))+afvalHtml()+'</div>';
  return '<div class="kw"><div class="kpl mh">'+c+'</div></div>'}
 function planBU(){var c='<div class="kf door" style="grid-row:1/4;grid-column:1"><span style="writing-mode:vertical-rl">🚪 Inkom</span></div><div class="kf" style="grid-row:1;grid-column:2/6">🏠<br>Moederhuis</div>';
  ["12","13","14","15"].forEach(function(b,i){c+=cellBU(b,"grid-row:1;grid-column:"+(6+i))});
