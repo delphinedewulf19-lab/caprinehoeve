@@ -177,6 +177,11 @@ body.tvb2{margin:0;background:#fdf6f9;overflow:hidden}
 .tvx .tt{margin-left:1.2vw}
 .kaf{margin-top:auto;background:#22c55e;color:#fff;border-radius:8px;padding:6px 7px;font-weight:800;display:flex;flex-direction:column;gap:2px}.kaf .t{font-size:15px}.kaf div{font-size:13px}.kaf .w{background:#fff;color:#15803d;border-radius:6px;padding:2px 5px}
 .tvx .kaf{border-radius:.6vw;padding:.5vw .6vw;gap:.2vw}.tvx .kaf .t{font-size:1.55vw}.tvx .kaf div{font-size:1.3vw}.tvx .kaf .w{border-radius:.4vw;padding:.15vw .4vw}
+#gebV{font-size:19px}#gebV label{font-size:19px}#gebV .mut{font-size:16px}
+#gebV input[data-s="ms"]{font-size:32px;font-weight:800;letter-spacing:2px;text-align:center;padding:16px}
+#gebV .pick{font-size:26px;font-weight:800;padding:16px 14px;line-height:1.25}#gebV .pick .mut{font-size:15px;font-weight:600}
+#gebV [data-a="sex2"]{font-size:21px!important;min-height:58px!important}#gebV [data-a="st2"]{font-size:16px!important;min-height:42px!important}
+#gebV input[type="date"]{font-size:20px}
 </style>
 </head>
 <body>
@@ -336,7 +341,7 @@ function vNieuw(){
  if(!sel){var n=C.geiten.filter(function(k){return k.status!="weg"&&k.cat!="bok"}).length;
   return (bDone?'<div class="card" style="background:#e6f7ec;border-color:#2e9d5b"><b>'+bDone+'</b></div>':'')+'<div class="card"><label>Typ het nummer van het moederdier of trek een foto van het nummer</label><input data-k="1" data-s="ms" inputmode="numeric" autocomplete="off" placeholder="Laatste cijfers, bv. 3054" value="'+esc(S.ms)+'"><button class="sm" data-a="foto" style="margin-top:8px;width:100%">📷 Trek een foto van het nummer</button><button class="sm" data-a="pick" data-m="onbekend" style="margin-top:8px;width:100%">❓ Moeder onbekend</button><div id="res">'+rMatches()+'</div></div>'}
  if(!draft.length)draft=[{geslacht:"",status:"levend"}];
- var h='<div class="card"><div class="row sp"><span>🥛 Moeder <b style="font-size:20px">'+esc(fmtS(sel))+'</b></span><button class="sm" data-a="other" style="font-weight:800">← Terug</button></div>'+(sel=="onbekend"?'':'<div style="color:#c62828;font-weight:800;margin-top:4px">⚠️ Controleer het nummer nog eens!</div>')+'<label>📅 Geboortedatum</label><input type="date" data-k="1" data-bd="1" value="'+esc(bdate||today())+'" max="'+today()+'"></div>';
+ var h='<div class="card"><div class="row sp"><span>🥛 Moeder <b style="font-size:34px;letter-spacing:1px;display:block;line-height:1.1;margin-top:2px">'+esc(fmtS(sel))+'</b></span><button class="sm" data-a="other" style="font-weight:800">← Terug</button></div>'+(sel=="onbekend"?'':'<div style="color:#c62828;font-weight:800;margin-top:4px">⚠️ Controleer het nummer nog eens!</div>')+'<label>📅 Geboortedatum</label><input type="date" data-k="1" data-bd="1" value="'+esc(bdate||today())+'" max="'+today()+'"></div>';
  var CL=["#ff4fa8","#3b82f6","#f59e0b","#16a34a","#8b5cf6"];
  draft.forEach(function(x,i){var c=CL[i%5],ok=x.geslacht||x.status!="levend";
   h+='<div class="card" style="border-left:8px solid '+c+';padding:10px 12px;margin-bottom:10px"><div class="row sp" style="margin-bottom:6px;align-items:center"><b style="font-size:18px;color:'+c+'">Lam '+(i+1)+'</b>'+(ok?'<span style="font-weight:800;color:var(--ok)">✓ '+(x.status!="levend"?SL[x.status]:GL[x.geslacht])+'</span>':'<span style="color:var(--bad);font-weight:800;font-size:14px">kies geslacht ↓</span>')+(draft.length>1?'<button class="sm bad" data-a="ddel" data-x="'+i+'" style="padding:4px 10px">✕</button>':'')+'</div>';
