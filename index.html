@@ -753,69 +753,106 @@ function homeStats(){var A=C.lam,lv=A.filter(function(l){return l.status=="leven
 /* ===== Onthoornen + sanitel koppelen ===== */
 var OT=null,hrnBusy=false;try{OT=JSON.parse(localStorage.getItem("cap_OT")||"null")}catch(x){}
 function otSave(){try{localStorage.setItem("cap_OT",JSON.stringify(OT))}catch(x){}}
-if(!OT||!OT.nrs)OT={nrs:[],tmp:[],datum:""};
-function otNrs(txt){var t=String(txt||"").toUpperCase().replace(/[OQD]/g,"0").replace(/[IL|]/g,"1").replace(/B\s*E/g," ");
+function otNew(){OT={nrs:[],tmp:[],datum:"",on:false,pos:0}}
+if(!OT||!OT.nrs)otNew();
+function otNrs(txt){var t=String(txt||"").toUpperCase().replace(/(\d)[OQ](?=\d)/g,"$10").replace(/(\d)[IL|](?=\d)/g,"$11");
  var tk=t.split(/\D+/).filter(Boolean),out=[],i=0;
  while(i<tk.length){var a=tk[i];
   if(a.length==9){out.push(a);i++;continue}
   if(a.length>9&&a.length%9==0){for(var j=0;j<a.length;j+=9)out.push(a.slice(j,j+9));i++;continue}
   if(a.length<9&&i+1<tk.length&&a.length+tk[i+1].length==9){out.push(a+tk[i+1]);i+=2;continue}
   i++}
- var pre={};out.forEach(function(n){pre[n.slice(0,5)]=(pre[n.slice(0,5)]||0)+1});
+ var pre={};out.forEach(function(n){pre[n.slice(1,6)]=(pre[n.slice(1,6)]||0)+1});
  var best=Object.keys(pre).sort(function(a,b){return pre[b]-pre[a]})[0];
- if(out.length>=3)out=out.filter(function(n){return n.slice(0,5)==best});
+ if(out.length>=3)out=out.filter(function(n){return n.slice(1,6)==best});
  return out.filter(function(n,k){return out.indexOf(n)==k})}
+function otP(nr){nr=String(nr||"");return nr.length==9?nr.charAt(0)+" "+nr.slice(1):nr}
 function otBokken(){return C.lam.filter(function(l){return l.status=="levend"&&!l.sanitel&&l.geslacht=="bok"}).sort(function(a,b){return String(a.geboren).localeCompare(String(b.geboren))})}
 function otLam(t){if(String(t||"").indexOf("b:")==0){var id=String(t).slice(2);return id?C.lam.filter(function(l){return l.id===id&&l.status=="levend"&&!l.sanitel})[0]||null:null}t=dig(t||"").replace(/^0+/,"");if(!t)return null;return C.lam.filter(function(l){return l.status=="levend"&&!l.sanitel&&String(l.temp)===t})[0]||null}
 function otTodo(){return C.lam.filter(function(l){return l.status=="levend"&&!l.sanitel&&/^(miet|ki-miet|ki-bok)$/.test(l.geslacht||"")}).sort(function(a,b){return (+a.temp||1e9)-(+b.temp||1e9)})}
-function otWat(l){if(l.geslacht=="bok")return "♂ Bok (houden) · sanitel + Ovipast (niet onthoornen)";return l.geslacht=="ki-bok"?"♂ KI-bok · sanitel + Ovipast (niet onthoornen)":(l.geslacht=="ki-miet"?"♀ KI-miet":"♀ Miet")+" · onthoornen + Ovipast"}
-function otMatch(i){var v=OT.tmp[i]||"";if(v.indexOf("b:")==0){var lb=otLam(v);if(!lb)return '<span class="mut">kies welk bokje</span>';var db=OT.tmp.filter(function(x){return x===v}).length>1;return '<span style="color:'+(db?"var(--bad)":"var(--ok)")+';font-weight:800">'+(db?"⚠️ 2× gekozen · ":"✓ ")+otWat(lb)+'</span>'}if(!dig(v))return '<span class="mut">typ voorl. nr</span>';var l=otLam(v);
- if(!l)return '<span style="color:var(--bad);font-weight:800">Nr '+esc(dig(v))+' niet gevonden</span>';
- var d=OT.tmp.filter(function(x){return dig(x||"").replace(/^0+/,"")===dig(v).replace(/^0+/,"")}).length>1;
- return '<span style="color:'+(d?"var(--bad)":"var(--ok)")+';font-weight:800">'+(d?"⚠️ 2× gebruikt · ":"✓ ")+otWat(l)+'</span>'}
-function vOnth(){var h='<div class="card"><div class="row sp" style="align-items:center"><b style="font-size:20px">✂️ Onthoornen</b><input type="date" data-k="1" data-otd="1" value="'+esc(OT.datum||today())+'" max="'+today()+'" style="width:auto;padding:8px;font-size:16px"></div>'
- +'<div class="mut" style="margin-top:6px">Mieten en KI-mieten: onthoornd + sanitel + 💉 Ovipast. KI-bokken en bokken die je houdt: enkel sanitel + 💉 Ovipast. Voor een bokje zonder voorlopig nummer tik je op <b>♂ Bok</b>.</div>'
- +'<div style="display:flex;gap:14px;align-items:center;margin-top:14px"><button class="sm" data-a="hrn_foto" aria-label="Foto van de sanitelnummers" style="width:120px;height:120px;font-size:64px;padding:0;flex:none;display:flex;align-items:center;justify-content:center;border-radius:24px">📷</button><div style="font-size:16px">Trek een foto van het <b>papier met de sanitelnummers</b>. Enkel de cijfers worden gebruikt, zonder BE.</div></div>'
- +'<details style="margin-top:10px"><summary class="mut" style="cursor:pointer">Of typ het eerste nummer zelf</summary><div class="row" style="margin-top:8px"><input data-k="1" id="otst" inputmode="numeric" placeholder="eerste nummer" style="flex:2"><input data-k="1" id="otan" inputmode="numeric" placeholder="aantal" style="flex:1"><button class="sm" data-a="hrn_gen">Maak</button></div></details></div>';
- if(OT.nrs.length){h+='<div style="color:#c62828;font-weight:800;margin:4px 2px 8px">⚠️ Controleer de nummers met het papier!</div>';
-  OT.nrs.forEach(function(nr,i){h+='<div class="card otr"><div class="row" style="align-items:center;gap:8px;flex-wrap:wrap"><input data-k="1" data-otn="'+i+'" inputmode="numeric" value="'+esc(nr)+'" style="flex:1 1 100%;font-size:26px;font-weight:800;padding:10px;letter-spacing:2px;text-align:center">'+(String(OT.tmp[i]||"").indexOf("b:")==0?'<select data-k="1" data-otb="'+i+'" style="flex:1;min-width:0;font-size:15px;padding:10px"><option value="">♂ kies bokje…</option>'+otBokken().map(function(l){return '<option value="'+l.id+'"'+(OT.tmp[i]=="b:"+l.id?" selected":"")+'>van '+esc(String(l.moeder||"?").slice(-4))+' · '+fmt(l.geboren)+(l.besch?' · '+esc(l.besch):'')+'</option>'}).join("")+'</select>':'<input data-k="1" data-ott="'+i+'" inputmode="numeric" placeholder="voorl. nr" value="'+esc(OT.tmp[i]||"")+'" style="flex:1;min-width:0;font-size:24px;font-weight:800;padding:10px;text-align:center">')+'<button class="sm" data-a="hrn_bok" data-x="'+i+'" style="padding:8px 8px;font-size:14px">'+(String(OT.tmp[i]||"").indexOf("b:")==0?"🔢":"♂ Bok")+'</button><button class="sm bad" data-a="hrn_del" data-x="'+i+'" style="padding:8px 10px">✕</button></div><div id="otm'+i+'" style="margin-top:6px;font-size:15px">'+otMatch(i)+'</div></div>'});
-  h+='<button class="sm" data-a="hrn_add" style="width:100%;padding:12px;border-style:dashed">➕ Volgend nummer</button>';
-  h+='<button class="go" data-a="hrn_ok" style="background:#2e9d5b;min-height:64px;font-size:19px;margin-top:22px">✅ Opslaan: koppelen + onthoornd + Ovipast</button>';
-  h+='<button class="sm" data-a="hrn_clr" style="width:100%;margin-top:12px">🗑️ Nummerlijst wissen</button>'}
- var T=otTodo();
- h+='<div class="card" style="margin-top:14px"><b>Nog zonder sanitelnummer ('+T.length+')</b><div style="margin-top:6px">'+(T.length?T.map(function(l){return '<span class="tag" style="display:inline-block;margin:3px;font-size:15px">'+(l.temp?"Nr "+esc(l.temp):"geen voorl. nr")+' '+(l.geslacht=="ki-bok"?"♂KI":l.geslacht=="ki-miet"?"♀KI":"♀")+'</span>'}).join(""):'<span class="mut">Alles gekoppeld 👍</span>')+'</div></div>';
- return h}
+function otKort(l){return (l.temp?"Nr "+l.temp:"bokje van "+String(l.moeder||"?").slice(-4))+" "+(l.geslacht=="bok"?"♂":l.geslacht=="ki-bok"?"♂KI":l.geslacht=="ki-miet"?"♀KI":"♀")}
+function otWat(l){if(l.geslacht=="bok")return "♂ Bok (houden) · sanitel + Ovipast";return l.geslacht=="ki-bok"?"♂ KI-bok · sanitel + Ovipast":(l.geslacht=="ki-miet"?"♀ KI-miet":"♀ Miet")+" · onthoornen + Ovipast"}
+function otDubbel(i){var l=otLam(OT.tmp[i]);if(!l)return false;for(var k=0;k<OT.tmp.length;k++){if(k!=i){var o=otLam(OT.tmp[k]);if(o&&o.id===l.id)return true}}return false}
+function otMatch(i){var v=OT.tmp[i]||"",bk=v.indexOf("b:")==0;
+ if(bk&&v=="b:")return '<span class="mut">kies welk bokje</span>';
+ if(!bk&&!dig(v))return '<span class="mut">typ het voorlopig nummer</span>';
+ var l=otLam(v);if(!l)return '<span style="color:var(--bad);font-weight:800">❌ Nr '+esc(dig(v))+' niet gevonden</span>';
+ var d=otDubbel(i);return '<span style="color:'+(d?"var(--bad)":"var(--ok)")+';font-weight:800">'+(d?"⚠️ al gebruikt bij een ander nummer · ":"✓ ")+otWat(l)+'</span>'}
+function vOnth(){
+ if(!OT.on){var T=otTodo();
+  return '<div class="card" style="text-align:center"><div style="font-size:52px">✂️</div><b style="font-size:22px">Onthoornen</b>'
+  +'<div class="mut" style="margin:8px 0 14px">Mieten en KI-mieten: onthoornd + sanitel + 💉 Ovipast.<br>KI-bokken en bokken die je houdt: sanitel + 💉 Ovipast.</div>'
+  +'<button class="go" data-a="hrn_start" style="background:#2e9d5b;min-height:70px;font-size:22px;margin-top:0">▶️ Start sessie</button></div>'
+  +'<div class="card"><b>Nog zonder sanitelnummer ('+T.length+')</b><div style="margin-top:6px">'+(T.length?T.map(function(l){return '<span class="tag" style="display:inline-block;margin:3px;font-size:15px">'+esc(otKort(l))+'</span>'}).join(""):'<span class="mut">Alles gekoppeld 👍</span>')+'</div></div>'}
+ var top='<div class="row sp" style="margin-bottom:8px;align-items:center"><b style="font-size:18px">✂️ Sessie</b><input type="date" data-k="1" data-otd="1" value="'+esc(OT.datum||today())+'" max="'+today()+'" style="width:auto;padding:6px;font-size:15px"><button class="sm" data-a="hrn_stop">✕ Stop</button></div>';
+ if(!OT.nrs.length)return top+'<div class="card" style="text-align:center"><b style="font-size:19px">Trek een foto van het papier met de sanitelnummers</b>'
+  +'<button class="sm" data-a="hrn_foto" aria-label="Foto van de sanitelnummers" style="width:160px;height:160px;font-size:86px;padding:0;margin:16px auto;display:flex;align-items:center;justify-content:center;border-radius:28px">📷</button>'
+  +'<div class="mut">Enkel de cijfers worden gebruikt, zonder BE.</div>'
+  +'<button class="sm" data-a="hrn_gen" style="width:100%;margin-top:14px;padding:12px">⌨️ Of typ de nummers zelf</button></div>';
+ var n=OT.nrs.length,p=OT.pos;
+ if(p>=n){var ok=0,h='';OT.nrs.forEach(function(nr,i){var l=otLam(OT.tmp[i]);if(l&&!otDubbel(i))ok++;
+   h+='<div class="r" data-a="hrn_ga" data-x="'+i+'" style="padding:10px 12px;display:flex;justify-content:space-between;gap:8px"><b>'+esc(otP(nr))+'</b><span style="font-weight:800;color:'+(l?(otDubbel(i)?"var(--bad)":"var(--ok)"):"var(--mut)")+'">'+(l?esc(otKort(l)):"— overgeslagen")+'</span></div>'});
+  return top+'<div class="card" style="text-align:center"><b style="font-size:21px">Klaar! '+ok+' van '+n+' ingevuld</b><div class="mut">Tik op een lijn om ze aan te passen.</div></div>'+h
+   +'<button class="sm" data-a="hrn_add" style="width:100%;padding:12px;border-style:dashed;margin-top:6px">➕ Nog een nummer</button>'
+   +'<button class="go" data-a="hrn_ok" style="background:#2e9d5b;min-height:68px;font-size:20px;margin-top:22px">✅ Opslaan ('+ok+' lammeren)</button>'
+   +'<button class="sm" data-a="hrn_ga" data-x="'+(n-1)+'" style="width:100%;margin-top:12px">◀ Terug</button>'}
+ var bk=String(OT.tmp[p]||"").indexOf("b:")==0;
+ var h2=top+'<div class="mut" style="text-align:center;font-weight:800">Nummer '+(p+1)+' van '+n+'</div><div class="wbar" style="margin:6px 0 10px"><i style="width:'+Math.round((p+1)/n*100)+'%"></i></div>'
+  +'<div class="card" style="text-align:center"><div class="mut">Sanitelnummer'+(dig(OT.nrs[p]).length==9?' · op papier: <b>BE '+esc(otP(OT.nrs[p]))+'</b>':'')+'</div><input data-k="1" data-otn="'+p+'" inputmode="numeric" value="'+esc(OT.nrs[p])+'" placeholder="9 cijfers" style="font-size:34px;font-weight:900;text-align:center;letter-spacing:2px;padding:8px;border-color:transparent;background:transparent">'
+  +'<div style="color:#c62828;font-weight:800;font-size:14px">⚠️ Controleer met het papier</div>'
+  +'<div class="mut" style="margin-top:14px">'+(bk?"Welk bokje?":"Voorlopig nummer")+'</div>'
+  +(bk?'<select data-k="1" data-otb="'+p+'" style="font-size:17px;padding:12px;margin-top:6px"><option value="">♂ kies bokje…</option>'+otBokken().map(function(l){return '<option value="'+l.id+'"'+(OT.tmp[p]=="b:"+l.id?" selected":"")+'>van '+esc(String(l.moeder||"?").slice(-4))+' · '+fmt(l.geboren)+(l.besch?' · '+esc(l.besch):'')+'</option>'}).join("")+'</select>'
+   :'<input data-k="1" id="otcur" data-ott="'+p+'" inputmode="numeric" enterkeyhint="next" autocomplete="off" value="'+esc(OT.tmp[p]||"")+'" style="font-size:44px;font-weight:900;text-align:center;padding:12px;margin-top:6px">')
+  +'<div id="otm'+p+'" style="margin-top:10px;font-size:17px;min-height:24px">'+otMatch(p)+'</div></div>'
+  +'<div class="grid" style="grid-template-columns:1fr 2fr;gap:10px;margin-top:6px"><button class="big" data-a="hrn_prev" style="min-height:62px;font-size:18px">◀</button><button class="big on" data-a="hrn_next" style="min-height:62px;font-size:20px;background:#2e9d5b;border-color:#2e9d5b">Volgende ▶</button></div>'
+  +'<div class="grid" style="grid-template-columns:1fr 1fr;gap:10px;margin-top:10px"><button class="sm" data-a="hrn_bok" style="padding:12px">'+(bk?"🔢 Voorlopig nr":"♂ Bok houden")+'</button><button class="sm" data-a="hrn_skip" style="padding:12px">⏭ Overslaan</button></div>';
+ return h2}
+function otGo(p){OT.pos=Math.max(0,p);otSave();render(1);window.scrollTo(0,0);var c=$("otcur");if(c){try{c.focus();c.select()}catch(x){}}}
+function otNext(){var p=OT.pos,v=OT.tmp[p]||"",ni=document.querySelector('[data-otn="'+p+'"]');if(ni)OT.nrs[p]=dig(ni.value);
+ if((dig(v)||String(v).indexOf("b:")==0)&&dig(OT.nrs[p]).length!=9)return toast("Het sanitelnummer moet 9 cijfers hebben (zonder BE)");
+ if(String(v).indexOf("b:")==0){if(v=="b:")return toast("Kies het bokje of tik op ⏭ Overslaan")}
+ else if(dig(v)&&!otLam(v))return toast("❌ Voorlopig nummer "+dig(v)+" niet gevonden");
+ if(otDubbel(p))return toast("⚠️ Dit lam staat al bij een ander nummer");
+ otGo(p+1)}
 async function otLees(file){if(fotoBusy)return;fotoBusy=true;busy("📷 Sanitelnummers worden gelezen…","<b style='color:#c62828;font-size:17px'>⚠️ Controleer de nummers nog eens!</b>");
  try{var b=await verklein(file),txt;
-  try{if(navigator.onLine===false)throw 0;txt=await srv("leesOormerk",b)}catch(x){toast("📴 Geen internet: foto lezen lukt niet. Typ het eerste nummer zelf.");return}
-  var N=otNrs(txt);if(!N.length){toast("Geen nummers gevonden. Probeer opnieuw of typ het eerste nummer.");return}
-  var add=N.filter(function(n){return OT.nrs.indexOf(n)<0});add.forEach(function(n){OT.nrs.push(n);OT.tmp.push("")});
-  if(!OT.datum)OT.datum=today();otSave();render(1);toast("✅ "+add.length+" nummers gevonden – controleer ze!")}
+  try{if(navigator.onLine===false)throw 0;txt=await srv("leesOormerk",b)}catch(x){toast("📴 Geen internet: foto lezen lukt niet. Typ de nummers zelf.");return}
+  var N=otNrs(txt);if(!N.length){toast("Geen nummers gevonden. Probeer opnieuw of typ de nummers zelf.");return}
+  N.forEach(function(nr){if(OT.nrs.indexOf(nr)<0){OT.nrs.push(nr);OT.tmp.push("")}});
+  toast("✅ "+N.length+" nummers gevonden");fotoBusy=false;busy(0);otGo(0);return}
  catch(e){toast("Foto lezen mislukt, probeer opnieuw")}finally{fotoBusy=false;busy(0)}}
 document.addEventListener("change",function(e){var t=e.target;
  if(t.id=="fotoin"&&view=="lam"&&lt=="onth"){e.stopImmediatePropagation();var f=t.files&&t.files[0];t.value="";if(f)otLees(f);return}
- var d=t.dataset||{};if(d.otd){OT.datum=t.value;otSave();return}if(d.otb!==undefined){OT.tmp[+d.otb]="b:"+t.value;otSave();for(var i2=0;i2<OT.nrs.length;i2++){var m2=$("otm"+i2);if(m2)m2.innerHTML=otMatch(i2)}return}if(d.otn!==undefined){OT.nrs[+d.otn]=dig(t.value);otSave();return}},true);
-document.addEventListener("input",function(e){var d=e.target.dataset||{};if(d.ott!==undefined){OT.tmp[+d.ott]=e.target.value;otSave();for(var i=0;i<OT.nrs.length;i++){var m=$("otm"+i);if(m)m.innerHTML=otMatch(i)}}});
+ var d=t.dataset||{};if(d.otd){OT.datum=t.value;otSave();return}
+ if(d.otb!==undefined){OT.tmp[+d.otb]="b:"+t.value;otSave();var m=$("otm"+d.otb);if(m)m.innerHTML=otMatch(+d.otb);return}
+ if(d.otn!==undefined){OT.nrs[+d.otn]=dig(t.value);otSave();return}},true);
+document.addEventListener("input",function(e){var d=e.target.dataset||{};if(d.ott!==undefined){OT.tmp[+d.ott]=e.target.value;otSave();var m=$("otm"+d.ott);if(m)m.innerHTML=otMatch(+d.ott)}});
+document.addEventListener("keydown",function(e){if(e.target&&e.target.id=="otcur"&&e.key=="Enter"){e.preventDefault();otNext()}});
 document.addEventListener("click",function(e){var bt=e.target.closest&&e.target.closest("[data-a]");if(!bt)return;var d=bt.dataset,a=d.a||"";if(a.indexOf("hrn_")!==0)return;
  if(a=="hrn_go"){view="lam";lt="onth";window.scrollTo(0,0);return render(1)}
+ if(a=="hrn_start"){OT.on=true;if(!OT.datum)OT.datum=today();OT.pos=0;otSave();return render(1)}
+ if(a=="hrn_stop"){if(OT.tmp.some(function(x){return x})&&!confirm("Sessie stoppen? Wat nog niet opgeslagen is, gaat verloren."))return;otNew();otSave();return render(1)}
  if(a=="hrn_foto"){$("fotoin").click();return}
- if(a=="hrn_gen"){var s=dig(($("otst")||{}).value||""),n=+dig(($("otan")||{}).value||"")||1;if(s.length!=9)return toast("Typ het volledige nummer (9 cijfers)");for(var k=0;k<Math.min(n,200);k++){var x=String(+s+k);while(x.length<9)x="0"+x;if(OT.nrs.indexOf(x)<0){OT.nrs.push(x);OT.tmp.push("")}}if(!OT.datum)OT.datum=today();otSave();return render(1)}
- if(a=="hrn_add"){var last=OT.nrs[OT.nrs.length-1]||"";if(!last)return;var y=String(+last+1);while(y.length<9)y="0"+y;OT.nrs.push(y);OT.tmp.push("");otSave();return render(1)}
- if(a=="hrn_bok"){var xi=+d.x;OT.tmp[xi]=String(OT.tmp[xi]||"").indexOf("b:")==0?"":"b:";otSave();return render(1)}
- if(a=="hrn_del"){OT.nrs.splice(+d.x,1);OT.tmp.splice(+d.x,1);otSave();return render(1)}
- if(a=="hrn_clr"){if(!confirm("Nummerlijst wissen?"))return;OT={nrs:[],tmp:[],datum:""};otSave();return render(1)}
+ if(a=="hrn_gen"){OT.nrs.push("");OT.tmp.push("");return otGo(OT.nrs.length-1)}
+ if(a=="hrn_next")return otNext();
+ if(a=="hrn_prev")return otGo(OT.pos-1);
+ if(a=="hrn_skip"){OT.tmp[OT.pos]="";return otGo(OT.pos+1)}
+ if(a=="hrn_ga")return otGo(+d.x);
+ if(a=="hrn_add"){OT.nrs.push("");OT.tmp.push("");return otGo(OT.nrs.length-1)}
+ if(a=="hrn_bok"){var xi=OT.pos;OT.tmp[xi]=String(OT.tmp[xi]||"").indexOf("b:")==0?"":"b:";return otGo(xi)}
  if(a=="hrn_ok"){if(hrnBusy)return;var rows=[],seenL={},seenN={},err="";
   OT.nrs.forEach(function(nr,i){var l=otLam(OT.tmp[i]);if(!l||!nr)return;nr=dig(nr);
-   if(nr.length!=9)err="Nummer "+nr+" heeft geen 9 cijfers";else if(seenL[l.id])err=(l.temp?"Voorlopig nr "+l.temp:"Hetzelfde bokje")+" staat 2 keer";else if(seenN[nr]||C.lam.some(function(z){return z.sanitel===nr}))err="Sanitelnummer "+fmtS(nr)+" is al gebruikt";
+   if(nr.length!=9)err="Nummer "+nr+" heeft geen 9 cijfers";else if(seenL[l.id])err=otKort(l)+" staat 2 keer";else if(seenN[nr]||C.lam.some(function(z){return z.sanitel===nr}))err="Sanitelnummer "+otP(nr)+" is al gebruikt";
    seenL[l.id]=1;seenN[nr]=1;rows.push([nr,l,i])});
-  if(err)return toast("⚠️ "+err);if(!rows.length)return toast("Typ eerst bij een nummer het voorlopig nummer");
+  if(err)return toast("⚠️ "+err);if(!rows.length)return toast("Er is nog niets ingevuld");
   var dt=OT.datum||today(),nO=rows.filter(function(r){return !/bok$/.test(r[1].geslacht||"")}).length;
   if(!confirm(rows.length+" lammeren koppelen aan hun sanitelnummer, "+nO+" onthoornen en bij allemaal Ovipast noteren ("+fmt(dt)+")?"))return;
   hrnBusy=true;busy("💾 Lammeren worden gekoppeld…");
   (async function(){try{for(var q=0;q<rows.length;q++){var nr=rows[q][0],l=rows[q][1],kb=/bok$/.test(l.geslacht||"");
      await link(l,nr);if(!C.sanitel.some(function(p){return p.nr===nr}))await set("sanitel","s"+nr,{nr:nr,gebruikt:l.id});
      await upd("lam",l.id,{temp:"",voorlopig:l.temp,ovipast:dt,onthoornd:kb?"":dt})}
-    var done={};rows.forEach(function(r){done[r[2]]=1});var N2=[],T2=[];OT.nrs.forEach(function(n,i){if(!done[i]){N2.push(n);T2.push(OT.tmp[i])}});OT.nrs=N2;OT.tmp=T2;otSave();
+    var done={};rows.forEach(function(r){done[r[2]]=1});var N2=[],T2=[];OT.nrs.forEach(function(n,i){if(!done[i]){N2.push(n);T2.push(OT.tmp[i])}});
+    if(N2.length){OT.nrs=N2;OT.tmp=T2;OT.pos=N2.length}else otNew();otSave();
     toast("✅ "+rows.length+" lammeren gekoppeld"+(nO?", "+nO+" onthoornd":"")+" + Ovipast")}
    catch(x){toast("Opslaan mislukt, probeer opnieuw")}finally{hrnBusy=false;busy(0);render(1)}})();return}
 });
