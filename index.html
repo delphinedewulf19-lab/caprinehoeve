@@ -730,12 +730,12 @@ function geboorteTxt(items){var mi=0,bo=0,do_=0;items.forEach(function(x){if(x.s
 setInterval(flushN,30000);window.addEventListener("online",flushN);
 
 function dagTxtCore(L,G,td){
- var MHB=["1","2","3","4","5","6","7","8","9","10","11"],BUB=["12","13","14","15","16","17","18","19","20","21","bokken"];
+ var MHB=["1","2","3","4","5","6","7","8","9","10","11"],BUB=["12","14","16","17","18","19","20","21","bokken"];
  var MO={b1m:"1e biest miet",b1b:"1e biest bok",b2m:"2e biest miet",b2b:"2e biest bok",b3m:"3e biest miet",poe:"melkpoederfles",aut:"automaatmelk"};
  var VA=[["v10","Autovaccin",10],["v20","Bravoxin",20],["v30","Autovaccin",30],["v40","Bravoxin",40],["v50","Gheüder",50]];
  var isM=function(l){return /miet$/.test(l.geslacht||"")};
  var rec=function(b){return G.filter(function(g){return g.id==="bak:"+b})[0]||{}};
- var bn=function(b){return b=="bokken"?"Bokken":(+b<=11?"Bak ":"Kot ")+b};
+ var bn=function(b){return b=="bokken"?"Bokken":(+b<=11?"Bak ":"Kot ")+(b=="12"?"12-13":b=="14"?"14-15":b)};
  var ad=function(ds,n){var x=new Date(ds+"T12:00:00");x.setDate(x.getDate()+n);var p=function(k){return (k<10?"0":"")+k};return x.getFullYear()+"-"+p(x.getMonth()+1)+"-"+p(x.getDate())};
  var tm=ad(td,1),d=td.split("-"),out=["🐐 *De Caprinehoeve – dagoverzicht "+(+d[2])+"/"+(+d[1])+"*",""];
  var geb=L.filter(function(l){return String(l.geboren).slice(0,10)==td});
@@ -922,13 +922,13 @@ document.addEventListener("click",function(e){var bt=e.target.closest&&e.target.
 /* ===== Lammerstal ===== */
 var LOGO=(document.querySelector('link[rel="apple-touch-icon"]')||{}).href||"";
 var TVM=/[?&]tv/.test(location.search),TVS=/[?&]tv=2/.test(location.search)?2:1,TVR=/[?&]tv=w/.test(location.search),stt="mh",stB="",stW=-1;
-var MHB=["1","2","3","4","5","6","7","8","9","10","11"],BUB=["12","13","14","15","16","17","18","19","20","21","bokken"];
+var MHB=["1","2","3","4","5","6","7","8","9","10","11"],BUB=["12","14","16","17","18","19","20","21","bokken"];
 var SH={vm:"☀️ Voormiddag",nm:"🌙 Namiddag/avond"};
 var MOPT=[["b1m","1e biest miet"],["b1b","1e biest bok"],["b2m","2e biest miet"],["b2b","2e biest bok"],["b3m","3e biest miet"],["poe","Melkpoederfles"],["aut","Automaatmelk"]];
 var MK=MOPT.map(function(x){return x[0]});
 var VAC=[["v10","Autovaccin",10],["v20","Bravoxin",20],["v30","Autovaccin",30],["v40","Bravoxin",40],["v50","Gheüder",50]];
 function shift(){return new Date().getHours()<13?"vm":"nm"}
-function bn(b){return b=="bokken"?"Bokken":b=="boord"?"Lammerboord":(+b<=11?"Bak ":"Kot ")+b}
+function bn(b){return b=="bokken"?"Bokken":b=="boord"?"Lammerboord":(+b<=11?"Bak ":"Kot ")+(b=="12"?"12-13":b=="14"?"14-15":b)}
 function mopt(k){for(var i=0;i<MOPT.length;i++)if(MOPT[i][0]==k)return MOPT[i][1];return k}
 function sd(ds){var p=String(ds).split("-");return p.length==3?(+p[2])+"/"+(+p[1]):ds}
 function addD(ds,n){var d=new Date(ds+"T12:00:00");d.setDate(d.getDate()+n);return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
@@ -945,7 +945,7 @@ function cellMH(b,st){var R=bakRec(b),m=R.m||[],h='<div class="kc'+(m.length||R.
  m.forEach(function(k){h+='<div class="kp">'+(k=="aut"?"🤖 ":k=="poe"?"🥛 ":"🍼 ")+esc(mopt(k))+'</div>'});
  h+=lines(R.opm,"⚠️","kx")+lines(R.zk,"🤒","kz");
  return h+'</div>'}
-function cellBU(b,st){var R=bakRec(b),s=vacState(R),any=Object.keys(s.v).length,h='<div class="kc'+(any||R.gb||R.vn||R.zk?"":" leeg")+(stB==b?" sel":"")+'" data-a="s_bak" data-v="'+b+'" style="'+st+'"><div class="kn">'+(b=="bokken"?"Bokken":b)+'</div>';
+function cellBU(b,st){var R=bakRec(b),s=vacState(R),any=Object.keys(s.v).length,h='<div class="kc'+(any||R.gb||R.vn||R.zk?"":" leeg")+(stB==b?" sel":"")+'" data-a="s_bak" data-v="'+b+'" style="'+st+'"><div class="kn">'+(b=="bokken"?"Bokken":b=="12"?"12-13":b=="14"?"14-15":b)+'</div>';
  if(R.gb)h+='<div class="kd">🐣 '+sd(R.gb)+' · dag '+Math.max(0,dDiff(R.gb,today()))+'</div>';
  VAC.forEach(function(x){if(s.v[x[0]])h+='<div class="kv">✓ '+x[1]+' <span>'+sd(s.v[x[0]])+'</span></div>'});
  if(s.nx!==null&&(any||R.gb)){var n=s.due?dDiff(today(),s.due):99;h+='<div class="kv nx'+(n<=0?" due":n<=3?" soon":"")+'">➡️ '+VAC[s.nx][1]+(s.due?' <span>'+sd(s.due)+(n<=3?' · '+cntTxt(n):'')+'</span>':'')+'</div>'}
@@ -964,7 +964,7 @@ function planMH(){var c="";["5","6","7","8","9","10","11"].forEach(function(b,i)
  var R=bakRec("boord");c+='<div class="kc bd'+(stB=="boord"?" sel":"")+'" data-a="s_bak" data-v="boord" style="grid-row:1/4;grid-column:8"><div class="kn">📋 Lammerboord</div>'+(R.opm?'<div class="kb">'+esc(R.opm)+'</div>':(TVM?'':'<div class="mut">Tik om iets op te schrijven</div>'))+afvalHtml()+'</div>';
  return '<div class="kw"><div class="kpl mh">'+c+'</div></div>'}
 function planBU(){var c='<div class="kf door" style="grid-row:1/4;grid-column:1"><span style="writing-mode:vertical-rl">🚪 Inkom</span></div><div class="kf" style="grid-row:1;grid-column:2/6">🏠<br>Moederhuis</div>';
- ["12","13","14","15"].forEach(function(b,i){c+=cellBU(b,"grid-row:1;grid-column:"+(6+i))});
+ c+=cellBU("12","grid-row:1;grid-column:6/8")+cellBU("14","grid-row:1;grid-column:8/10");
  ["16","17","18"].forEach(function(b,i){c+=cellBU(b,"grid-row:1;grid-column:"+(10+2*i)+"/"+(12+2*i))});
  c+='<div class="kg" style="grid-row:2;grid-column:2/16">gang</div>';
  c+=cellBU("bokken","grid-row:3;grid-column:2/5")+cellBU("21","grid-row:3;grid-column:5/8")+cellBU("20","grid-row:3;grid-column:8/11")+cellBU("19","grid-row:3;grid-column:11/16");
