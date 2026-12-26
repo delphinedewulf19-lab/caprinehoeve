@@ -203,6 +203,7 @@ body.tvb2{margin:0;background:#fdf6f9;overflow:hidden}
 
 <div id="lamV" style="display:none"><nav id="ln"></nav><div id="lc"></div></div>
 <div id="gebV" style="display:none"><div id="bc"></div></div>
+<div id="hrnV" style="display:none"><nav id="hn"></nav><div id="hc"></div></div>
 <div id="geitV" style="display:none"><nav id="gn"></nav><div id="gc"></div></div>
 <div id="medV" style="display:none"><nav id="mn"></nav><div id="mc"></div></div>
 <div id="vacV" style="display:none"><div id="vc"></div></div>
@@ -355,7 +356,7 @@ function vNieuw(){
  var m=C.lam.filter(function(l){return l.moeder===sel}).sort(function(a,b){return a.ts-b.ts});
  if(m.length)h+='<div class="mut" style="margin-top:10px"><b>Al eerder ingevoerd bij deze moeder:</b></div>'+m.map(function(l){return '<div class="mut">• '+(GL[l.geslacht]||"geslacht onbekend")+' – '+SL[l.status]+(l.temp?' · voorl. nr '+esc(l.temp):'')+'</div>'}).join("");
  return h+'</div>'}
-function vVnr(){var L=C.lam.filter(needs).sort(function(a,b){return a.ts-b.ts}),h='<div class="mut" style="margin-bottom:8px">Levende lammeren zonder voorlopig nummer (geen gewone bokken).</div>';
+function vVnr(){var VR=C.lam.filter(function(l){return l.temp&&(l.sanitel||l.status!="levend")}).length;var L=C.lam.filter(needs).sort(function(a,b){return a.ts-b.ts}),h=(VR?'<div class="card" style="border:2px solid var(--ok)"><b>🔓 '+VR+' voorlopige nummers kunnen weer vrij</b><div class="mut">Die lammeren hebben al een sanitelnummer of zijn weg.</div><button class="go" data-a="hrn_vrij" style="margin-top:10px;min-height:50px;font-size:17px">🔓 Voorlopige nummers vrijgeven</button></div>':'')+'<div class="mut" style="margin-bottom:8px">Levende lammeren zonder voorlopig nummer (geen gewone bokken).</div>';
  L.forEach(function(l){h+='<div class="card"><div class="row sp"><b>'+GL[l.geslacht]+'</b><span class="mut">🍼 '+esc(fmtS(l.moeder))+' · '+fmt(l.geboren)+'</span></div><div class="row" style="margin-top:8px"><input data-k="1" data-t="'+l.id+'" inputmode="numeric" placeholder="Voorlopig nummer"><button class="sm" data-a="savet" data-i="'+l.id+'">Bewaar</button></div></div>'});
  return h+(L.length?"":'<div class="card">Alle lammeren hebben een voorlopig nummer 👍</div>')}
 function stats(){var A=C.lam,dg=A.filter(function(l){return l.status=="doodgeboren"}).length,mu=A.filter(function(l){return l.status=="mummie"}).length,
@@ -363,6 +364,7 @@ function stats(){var A=C.lam,dg=A.filter(function(l){return l.status=="doodgebor
  return {dg:dg,mu:mu,vr:vr,tot:tot,p:tot?Math.round((dg+mu+vr)/tot*1000)/10:0}}
 function rLam(){var q=S.q.trim().toLowerCase(),f=S.fl;
  var A=C.lam.slice().sort(function(a,b){return String(b.geboren||"").localeCompare(String(a.geboren||""))||b.ts-a.ts}).filter(function(l){
+  if(S.gs&&l.geslacht!==S.gs)return false;
   if(f=="levend"&&l.status!="levend")return false;if(f=="dood"&&l.status=="levend")return false;if(f=="zonder"&&!(l.status=="levend"&&!l.sanitel))return false;
   return !q||[l.temp,l.sanitel,l.moeder].join(" ").toLowerCase().indexOf(q)>-1});
  var h='<div class="mut" style="margin:6px 0">'+A.length+' lammeren</div>'+A.slice(0,lim).map(lamRow).join("");
@@ -382,7 +384,7 @@ function lamRow(l){var live=l.status=="levend",i=l.id;
 function vLijst(){var A=C.lam,live=A.filter(function(l){return l.status=="levend"}),s=stats();
  return '<div class="stat"><div><b>'+live.length+'</b>levend</div><div><b>'+live.filter(function(l){return l.geslacht&&l.geslacht.slice(-4)=="miet"}).length+'</b>mieten</div><div><b>'+live.filter(function(l){return l.geslacht&&l.geslacht.slice(-3)=="bok"}).length+'</b>bokken</div><div><b>'+(A.length-live.length)+'</b>dood/weg</div></div>'
  +'<div class="card" style="padding:9px 12px">📉 <b>Sterfte '+s.p+'%</b> <span class="mut">('+(s.dg+s.mu+s.vr)+' van '+s.tot+')</span><div class="mut">🕯️ '+s.dg+' doodgeboren · 🪦 '+s.mu+' mummies · ⚰️ '+s.vr+' overleden voor 21 dagen</div></div>'
- +'<div class="row"><input data-k="1" data-s="q" placeholder="🔍 Zoek nr, sanitel of moeder" value="'+esc(S.q)+'"><select data-k="1" data-s="fl" style="width:46%">'+opt({levend:"Levend",zonder:"Zonder sanitel",alle:"Alle",dood:"Dood/weg"},S.fl)+'</select></div><div id="ll">'+rLam()+'</div>'
+ +'<div class="row"><input data-k="1" data-s="q" placeholder="🔍 Zoek nr, sanitel of moeder" value="'+esc(S.q)+'"><select data-k="1" data-s="fl" style="width:46%">'+opt({levend:"Levend",zonder:"Zonder sanitel",alle:"Alle",dood:"Dood/weg"},S.fl)+'</select></div>'+gsChips()+'<div id="ll">'+rLam()+'</div>'
  }
 function rPool(){var q=dig(S.pq);if(!q)return '<div class="mut" style="margin-top:6px">Typ de laatste cijfers.</div>';
  var m=C.sanitel.filter(function(p){return !p.gebruikt&&p.nr.indexOf(q)>-1}).sort(endsFirst(q)).slice(0,12),h="";
@@ -545,11 +547,12 @@ function fitView(){var f=$("fitf"),w=$("fitw");if(!f||!w)return;var cw=(document
  f.style.transform="scale("+s+")";w.style.height=(1130*s)+"px";f.onload=go}
 function render(f){if(TVM)return tvRender();
  var a=document.activeElement;if(!f&&a&&a.dataset&&a.dataset.k){later=true;return}later=false;
- ["home","lamV","gebV","geitV","medV","vacV","verV","stalV"].forEach(function(id){var on=id=="home"?view=="home":id==view+"V"||(id=="geitV"&&view=="geit");$(id).style.display=on?"":"none"});
+ ["home","lamV","gebV","hrnV","geitV","medV","vacV","verV","stalV"].forEach(function(id){var on=id=="home"?view=="home":id==view+"V"||(id=="geitV"&&view=="geit");$(id).style.display=on?"":"none"});
  $("homeb").style.display=view=="home"?"none":"";if(view=="home")$("hst").innerHTML=homeStats();
- $("bnav").innerHTML=[["home","Start"],["geb","Geboorte"],["lam","Lammeren"],["stal","Stal"],["geit","Geiten"],["med","Medicatie"]].map(function(x){return '<button class="'+(view==x[0]?"on":"")+'" data-a="'+(x[0]=="home"?"home":"go")+'" data-v="'+x[0]+'">'+(x[0]=="home"?'<span><img src="'+LOGO+'" style="width:30px;height:30px;border-radius:9px"></span>':(x[0]=="lam"?'<span style="font-size:25px;line-height:1">📋</span>':'<span><i class="ico '+(x[0]=="stal"?"home":x[0]=="geb"?"lam":x[0])+'"></i></span>'))+x[1]+'</button>'}).join("");
- $("ttl").textContent={geb:"Geboorte",lam:"Lammeren",geit:"Geiten",med:"Medicatie",vac:"Vaccins",ver:"Vervoer",stal:"Lammerstal"}[view]||"De Caprinehoeve";
- if(view=="lam"){var c=C.lam.filter(needs).length;if(lt=="nieuw")lt="vnr";$("ln").innerHTML=nav([["vnr","🔢 Voorl."+(c?" ("+c+")":"")],["snr","🏷️ Sanitel"],["onth","✂️ Onthoorn"],["lijst","📋 Lijst"]],lt,"lt");$("lc").innerHTML=(lt=="vnr"?vVnr():lt=="snr"?vSnr():lt=="onth"?vOnth():vLijst())}
+ $("bnav").innerHTML=[["home","Start"],["geb","Geboorte"],["lam","Lammeren"],["hrn","Onthoorn"],["stal","Stal"],["geit","Geiten"],["med","Medicatie"]].map(function(x){return '<button class="'+(view==x[0]?"on":"")+'" data-a="'+(x[0]=="home"?"home":"go")+'" data-v="'+x[0]+'">'+(x[0]=="home"?'<span><img src="'+LOGO+'" style="width:30px;height:30px;border-radius:9px"></span>':(x[0]=="lam"?'<span style="font-size:25px;line-height:1">📋</span>':x[0]=="hrn"?'<span style="font-size:25px;line-height:1">✂️</span>':'<span><i class="ico '+(x[0]=="stal"?"home":x[0]=="geb"?"lam":x[0])+'"></i></span>'))+x[1]+'</button>'}).join("");
+ $("ttl").textContent={hrn:"Onthoornen",geb:"Geboorte",lam:"Lammeren",geit:"Geiten",med:"Medicatie",vac:"Vaccins",ver:"Vervoer",stal:"Lammerstal"}[view]||"De Caprinehoeve";
+ if(view=="lam"){var c=C.lam.filter(needs).length;if(lt!="lijst")lt="vnr";$("ln").innerHTML=nav([["vnr","🔢 Voorlopige nummers"+(c?" ("+c+")":"")],["lijst","📋 Lijst"]],lt,"lt");$("lc").innerHTML=(lt=="vnr"?vVnr():vLijst())}
+ if(view=="hrn"){$("hn").innerHTML=nav([["snr","🏷️ Sanitelnummers"],["onth","✂️ Sessie"]],HLT,"hrn_tab");$("hc").innerHTML=(HLT=="snr"?vSnr():vOnth())}
  if(view=="geb"){$("bc").innerHTML=vNieuw()}
  if(view=="geit"){$("gn").innerHTML=nav([["opfok","🍼 Opfok"],["melk","🥛 Melk"],["bok","🐐 Bokken"],["weg","🪦 Weg"],["add","➕ Toevoegen"]],gt,"gt");$("gc").innerHTML=tip("geit_"+(gt=="add"?"add":"lijst"))+(gt=="add"?vAdd():vGeiten())}
  if(view=="med"){var rc=C.medicatie.filter(isRed).length;$("mn").innerHTML=nav([["nieuw","➕ Nieuw"],["rood","🔴 Rood"+(rc?" ("+rc+")":"")],["hist","📋 Historiek"]],mt,"mt");$("mc").innerHTML=tip("med_"+(mt=="nieuw"&&mSel?"nieuw2":mt))+vMed()}
@@ -752,7 +755,8 @@ function homeStats(){var A=C.lam,lv=A.filter(function(l){return l.status=="leven
  return '<div class="card hs"><div class="mut" style="margin-bottom:6px"><b>🐐 Dit seizoen</b></div><div class="hs1"><div><b>'+lv.length+'</b>lammeren</div><div><b>'+mi+'</b>♀ mieten<small>'+pc(mi,lv.length)+'%</small></div><div><b>'+bo+'</b>♂ bokken<small>'+pc(bo,lv.length)+'%</small></div><div><b>'+pc(dd,tot)+'%</b>sterfte<small>'+dd+' van '+tot+'</small></div></div>'
  +'<div class="mut" style="margin:10px 0 6px"><b>🫙 Melkgeiten per pot</b> ('+m.length+')</div><div class="hs2">'+POTS.map(function(p){return '<div>'+p+'<b>'+m.filter(function(k){return k.pot==p}).length+'</b></div>'}).join("")+'</div></div>'}
 /* ===== Onthoornen + sanitel koppelen ===== */
-var OT=null,hrnBusy=false;try{OT=JSON.parse(localStorage.getItem("cap_OT")||"null")}catch(x){}
+var OT=null,hrnBusy=false,HLT="onth";
+function gsChips(){return '<div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0">'+[["","Alle"],["miet","♀ Mieten"],["bok","♂ Bokken"],["ki-miet","♀ KI-mieten"],["ki-bok","♂ KI-bokken"]].map(function(x){var on=(S.gs||"")==x[0];return '<button class="sm" data-a="hrn_gs" data-v="'+x[0]+'" style="padding:7px 10px;'+(on?"background:var(--ac2);color:#fff;border-color:var(--ac2)":"")+'">'+x[1]+'</button>'}).join("")+'</div>'}try{OT=JSON.parse(localStorage.getItem("cap_OT")||"null")}catch(x){}
 function otSave(){try{localStorage.setItem("cap_OT",JSON.stringify(OT))}catch(x){}}
 function otNew(){OT={nrs:[],tmp:[],datum:"",on:false,pos:0}}
 if(!OT||!OT.nrs)otNew();
@@ -861,18 +865,21 @@ async function otLees(file){if(fotoBusy)return;fotoBusy=true;busy("📷 Saniteln
   toast("✅ "+N.length+" nummers gevonden");fotoBusy=false;busy(0);otGo(0);return}
  catch(e){toast("Foto lezen mislukt, probeer opnieuw")}finally{fotoBusy=false;busy(0)}}
 document.addEventListener("change",function(e){var t=e.target;
- if(t.id=="fotoin"&&view=="lam"&&lt=="snr"){e.stopImmediatePropagation();var f2=t.files&&t.files[0];t.value="";if(f2)otLeesPool(f2);return}
- if(t.id=="fotoin"&&view=="lam"&&lt=="onth"){e.stopImmediatePropagation();var f=t.files&&t.files[0];t.value="";if(f)otLees(f);return}
+ if(t.id=="fotoin"&&view=="hrn"&&HLT=="snr"){e.stopImmediatePropagation();var f2=t.files&&t.files[0];t.value="";if(f2)otLeesPool(f2);return}
+ if(t.id=="fotoin"&&view=="hrn"&&HLT=="onth"){e.stopImmediatePropagation();var f=t.files&&t.files[0];t.value="";if(f)otLees(f);return}
  var d=t.dataset||{};if(d.otd){OT.datum=t.value;otSave();return}
  if(d.otb!==undefined){OT.tmp[+d.otb]="b:"+t.value;otSave();var m=$("otm"+d.otb);if(m)m.innerHTML=otMatch(+d.otb);return}
  if(d.otn!==undefined){OT.nrs[+d.otn]=dig(t.value);otSave();return}},true);
 document.addEventListener("input",function(e){var d=e.target.dataset||{};if(d.ott!==undefined){OT.tmp[+d.ott]=e.target.value;otSave();var m=$("otm"+d.ott);if(m)m.innerHTML=otMatch(+d.ott)}});
 document.addEventListener("keydown",function(e){if(e.target&&e.target.id=="otcur"&&e.key=="Enter"){e.preventDefault();otNext()}});
 document.addEventListener("click",function(e){var bt=e.target.closest&&e.target.closest("[data-a]");if(!bt)return;var d=bt.dataset,a=d.a||"";if(a.indexOf("hrn_")!==0)return;
- if(a=="hrn_go"){view="lam";lt="onth";window.scrollTo(0,0);return render(1)}
+ if(a=="hrn_go"){view="hrn";HLT="onth";window.scrollTo(0,0);return render(1)}
  if(a=="hrn_start"){var P=pool();if(!P.length)return toast("Lees eerst sanitelnummers in");OT={nrs:P,tmp:P.map(function(){return ""}),vad:P.map(function(){return ""}),datum:today(),on:true,pos:0};return otGo(0)}
- if(a=="hrn_tosnr"){lt="snr";window.scrollTo(0,0);return render(1)}
- if(a=="hrn_tostart"){lt="onth";window.scrollTo(0,0);return render(1)}
+ if(a=="hrn_tab"){HLT=d.v;window.scrollTo(0,0);return render(1)}
+ if(a=="hrn_gs"){S.gs=d.v;lim=60;return render(1)}
+ if(a=="hrn_vrij"){var LV=C.lam.filter(function(l){return l.temp&&(l.sanitel||l.status!="levend")});if(!LV.length)return toast("Geen voorlopige nummers om vrij te geven");if(!confirm(LV.length+" voorlopige nummers vrijgeven? Die lammeren hebben al een sanitelnummer of zijn weg."))return;LV.forEach(function(l){upd("lam",l.id,{temp:"",voorlopig:l.temp})});toast("🔓 "+LV.length+" voorlopige nummers zijn weer vrij");return}
+ if(a=="hrn_tosnr"){HLT="snr";window.scrollTo(0,0);return render(1)}
+ if(a=="hrn_tostart"){HLT="onth";window.scrollTo(0,0);return render(1)}
  if(a=="hrn_sfoto"){$("fotoin").click();return}
  if(a=="hrn_sadd"){var sn=dig(($("snin")||{}).value||"");if(sn.length!=9)return toast("Typ het volledige nummer: 9 cijfers, zonder BE");bulk("sanitel",[{id:"s"+sn,nr:sn,gebruikt:""}]).then(function(k){toast(k?"➕ Toegevoegd":"Dat nummer staat er al")});return}
  if(a=="hrn_sdel"){if(!confirm("Nummer "+otP(d.v)+" verwijderen?"))return;del("sanitel","s"+d.v);return}
